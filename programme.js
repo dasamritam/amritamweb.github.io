@@ -30,19 +30,20 @@
     if (wide.matches) {
       const curve = (x0, y0, x1, y1) => { const m = (x0 + x1) / 2; return `M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`; };
       tools.forEach(t => { const r = pos(t); W.push({ e: el('path', 'wire', curve(r.x + r.w, r.y + r.h / 2, c.x, my)), k: t.dataset.k, side: 0 }); });
-      doms.forEach(t => { const r = pos(t); W.push({ e: el('path', 'wire', curve(c.x + c.w, my, r.x, r.y + r.h / 2)), k: t.dataset.k, side: 1 }); });
+      doms.forEach(t => { const r = pos(t); W.push({ e: el('path', 'wire app', curve(c.x + c.w, my, r.x, r.y + r.h / 2)), k: t.dataset.k, side: 1 }); });
       const a = pos($('.doms')), b = pos($('.tools')), y = Math.max(a.y + a.h, b.y + b.h), x1 = a.x + a.w / 2, x0 = b.x + b.w / 2, yb = y + 35;
       back = el('path', 'w-back', `M${x1} ${y + 6}V${yb}H${x0}V${y + 12}`);
       el('path', 'w-head', `M${x0 - 5} ${y + 13}L${x0} ${y + 4}L${x0 + 5} ${y + 13}Z`);
     }
-    trace = el('path', 'w-trace', d);
-    if (!calm.matches) { comet = el('path', 'w-comet', d); W.forEach(w => { w.dot = el('circle', 'w-dot'); w.dot.setAttribute('r', 2.6); }); if (back) { back.dot = el('circle', 'w-dot'); back.dot.setAttribute('r', 2.6); } }
+    const def = el('defs', ''); def.innerHTML = ['trace', 'comet'].map(k => `<linearGradient id="line-${k}" gradientUnits="userSpaceOnUse" x1="${c.x}" x2="${c.x + c.w}" y1="0" y2="0"><stop class="${k}-0" offset=".3"/><stop class="${k}-1" offset=".75"/></linearGradient>`).join('');
+    trace = el('path', 'w-trace', d); trace.style.stroke = 'url(#line-trace)';
+    if (!calm.matches) { comet = el('path', 'w-comet', d); comet.style.stroke = 'url(#line-comet)'; W.forEach(w => { w.dot = el('circle', w.side ? 'w-dot app' : 'w-dot'); w.dot.setAttribute('r', 2.6); }); if (back) { back.dot = el('circle', 'w-dot'); back.dot.setAttribute('r', 2.6); } }
     else comet = null;
     W.forEach(w => { w.len = w.e.getTotalLength(); }); trace.len = trace.getTotalLength(); if (back) back.len = back.getTotalLength();
   }
 
   // ── where each opening label has to travel ──
-  const goal = ['t1', 't2', 't3', 'fault'];
+  const goal = ['t1', 't2', 't3', 't4'];
   let fly = [];
   function aim() {
     const g = grid.getBoundingClientRect(), h = $('#hero').getBoundingClientRect();
@@ -60,7 +61,7 @@
     cue.style.opacity = 1 - ss(0, .07, p);
     nodes.forEach((n, i) => {
       const t = ss(.05, .42, p); n.style.transform = `translate(${fly[i].x * t}px,${fly[i].y * t}px)`;
-      n.style.opacity = 1 - ss(.38, .47, p); n.style.pointerEvents = p > .04 ? 'none' : '';
+      n.style.opacity = 1 - ss(.38, .47, p); n.style.setProperty('--mini', 1 - ss(0, .12, p)); n.style.pointerEvents = p > .04 ? 'none' : '';
     });
     tools.forEach((t, i) => { t.parentNode.style.opacity = ss(.36 + .015 * i, .48 + .015 * i, p); });
     const o = ss(.14, .44, p); core.style.clipPath = o < 1 ? `inset(${(1 - o) * 50}% 0)` : ''; core.style.opacity = ss(.13, .17, p);
@@ -68,7 +69,7 @@
     $('.prog-lab.th').style.opacity = ss(.4, .5, p); $('.prog-lab.ap').style.opacity = ss(.62, .72, p);
     W.forEach((w, i) => { const k = w.side ? ss(.62, .78, p) : ss(.44, .6, p); w.e.style.strokeDasharray = k < 1 ? `${w.len * k} ${w.len}` : ''; w.e.style.visibility = k ? '' : 'hidden'; });
     const t = ss(.34, .62, p); trace.style.strokeDasharray = t < 1 ? `${trace.len * t} ${trace.len}` : ''; trace.style.visibility = t ? '' : 'hidden';
-    doms.forEach((t, i) => { const last = i === 6, k = last ? ss(.38, .5, p) : ss(.64 + .014 * i, .78 + .014 * i, p); t.parentNode.style.opacity = k; t.parentNode.style.transform = last ? '' : `translateX(${-14 * (1 - k)}px)`; });
+    doms.forEach((t, i) => { const k = ss(.64 + .014 * i, .78 + .014 * i, p); t.parentNode.style.opacity = k; t.parentNode.style.transform = `translateX(${-14 * (1 - k)}px)`; });
     const f = ss(.8, .92, p); $$('.w-back,.w-head', svg).forEach(e => { e.style.opacity = f; }); $('.prog-back').style.opacity = f;
     prog.classList.toggle('live', p > .7);
     window.heroLines = 1 - ss(.25, .42, p);
@@ -101,17 +102,18 @@
   }
 
   // ── pointing at a box: what it is, where it leads, its own animation in the middle ──
-  const gif = $('.core-gif'), now = $('.core-now'), all = [...tools, ...doms];
+  const screen = $('.core-screen'), now = $('.core-now'), all = [...tools, ...doms];
   function show(b) {
     const tool = b.classList.contains('tool'), k = b.dataset.k;
     const kin = x => x === b || (tool ? (x.dataset.tools || '').split(' ').includes(k) : b.dataset.tools.split(' ').includes(x.dataset.k));
     all.forEach(x => { x.classList.toggle('on', kin(x)); x.classList.toggle('off', !kin(x)); });
     W.forEach(w => { const h = kin(all.find(x => x.dataset.k === w.k)); w.e.classList.toggle('on', h); w.e.classList.toggle('off', !h); });
     now.innerHTML = ''; const t = document.createElement('b'); t.textContent = b.dataset.tag; now.append(t, b.dataset.text); core.classList.add('reading');
-    const g = b.dataset.gif; if (g && !gif.src.endsWith(g)) gif.src = g;
+    const g = b.dataset.drawing; screen.textContent = '';
+    if (g) { const c = document.createElement('canvas'); if (!tool) c.className = 'app'; screen.append(c); Drawings.mount(c, g, { big: true }); }
     [core, grid].forEach(e => e.classList.toggle('showing', !!g));
   }
-  function clear() { all.forEach(x => x.classList.remove('on', 'off')); W.forEach(w => w.e.classList.remove('on', 'off')); core.classList.remove('reading', 'showing'); grid.classList.remove('showing'); }
+  function clear() { all.forEach(x => x.classList.remove('on', 'off')); W.forEach(w => w.e.classList.remove('on', 'off')); core.classList.remove('reading', 'showing'); grid.classList.remove('showing'); screen.textContent = ''; }
   all.forEach(b => {
     b.addEventListener('mouseenter', () => show(b)); b.addEventListener('mouseleave', clear);
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { if (pinned() && want() < .95) toDrawing('instant'); show(b); } }); b.addEventListener('blur', clear);
@@ -142,12 +144,12 @@
     const pr = (X, Y, Z) => { const p = X * ca - Y * sa, q = X * sa + Y * ca, z = q * ce - Z * se, k = 6 / (6 + z); return [w / 2 + p * S * k, h / 2 - (Z * ce + q * se) * S * k, z]; };
     const V = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(v => pr(...v));
     const far = V.reduce((m, v, i) => v[2] > V[m][2] ? i : m, 0);
-    const edge = (i, j) => { const hid = i === far || j === far; x.strokeStyle = `rgba(208,138,79,${hid ? .3 * open : .3 + .35 * open})`; x.beginPath(); x.moveTo(V[i][0], V[i][1]); x.lineTo(V[j][0], V[j][1]); x.stroke(); };
+    const edge = (i, j) => { const hid = i === far || j === far; x.strokeStyle = `rgba(${theme.accent},${hid ? .3 * open : .3 + .35 * open})`; x.beginPath(); x.moveTo(V[i][0], V[i][1]); x.lineTo(V[j][0], V[j][1]); x.stroke(); };
     // the field inside, back to front
     if (open > .01) for (let j = 0; j <= 22; j++) {
       const v = 1 - j / 11; x.beginPath();
       for (let i = 0; i <= 44; i++) { const u = -1 + i / 22, q = pr(u, v, bumps(u, v, T) * 1.5); x[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }
-      x.strokeStyle = `rgba(208,138,79,${open * (.22 + .68 * j / 22)})`; x.lineWidth = 1.2; x.stroke();
+      x.strokeStyle = `rgba(${theme.accent},${open * (.22 + .68 * j / 22)})`; x.lineWidth = 1.2; x.stroke();
     }
     // the three walls that face the reader hide it until they turn clear
     [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].filter(f => !f.includes(far)).forEach((f, n) => {
@@ -156,5 +158,6 @@
     });
     x.lineWidth = 1; [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(e => edge(...e));
   }
+  addEventListener('themechange', () => { if (calm.matches) requestAnimationFrame(box); });
   new IntersectionObserver(e => { if (e[0].isIntersecting) { if (!bf) bf = requestAnimationFrame(box); } else { cancelAnimationFrame(bf); bf = 0; } }).observe(sec);
 })();

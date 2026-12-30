@@ -11,6 +11,13 @@
   <link rel="apple-touch-icon"          href="apple-touch-icon.png" />
   <meta name="description" content="Amritam Das — Assistant Professor of Control Systems at TU Eindhoven. Physics-informed learning, control of PDEs, passivity theory, and applications from fusion to neuroengineering." />
 
+  <meta name="theme-color" content="#090D1B" />
+
+  <!-- Light or dark, decided before the first paint: the visitor's own choice if there is one, otherwise the device setting -->
+  <script>
+    { let t; try { t = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,35 +36,57 @@
     ================================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Colours. Every colour of the page has its name here, once for dark and once for light.
+       accent: theory and links. second: applications. hot: highlights inside the drawings.
+       ink-accent and second-ink: the same two on the sections that are always light.
+       Names that end in -rgb hold three numbers, for use inside rgba(). */
+
+    /* dark: hydrogen. Deep space, and the two visible lines of a hydrogen plasma (486 nm blue, 656 nm red) */
     :root {
-      --dark:       #0A0B10;
-      --dark-surf:  #11131B;
-      --dark-card:  rgba(17,19,27,0.96);
-      --ink:        #181A22;
-      --ink-mid:    #4A4C56;
-      --copper:     #D08A4F;
-      --copper-mid: #B8743D;
-      --copper-dim: rgba(208,138,79,0.25);
-      --copper-faint: rgba(208,138,79,0.08);
-      --text-hi:    #ECE7DC;
-      --text-lo:    rgba(236,231,220,0.62);
-      --light:      #F4F1EB;
-      --light-2:    #ECE7DD;
+      color-scheme: dark;
+      --ground: #090D1B;  --ground-rgb: 9,13,27;  --ground-2: #0F1528;  --ground-hover: #16203A;
+      --card-rgb: 15,21,40;  --lift-rgb: 255,255,255;
+      --text-hi: #E8EEF8;  --text-rgb: 229,236,247;  --text-lo: rgba(229,236,247,0.64);
+      --accent: #54C7EC;  --accent-rgb: 84,199,236;  --accent-mid: #3AA6CB;
+      --second: #FF6F7D;  --second-rgb: 255,111,125;
+      --hot: #C8F0FF;  --hot-rgb: 200,240,255;  --second-hot: #FFD3D6;  --second-hot-rgb: 255,211,214;
+      --light: #F4F6FA;  --light-2: #E6EBF4;  --ink: #10182C;  --ink-mid: #45506A;
+      --ink-accent: #0B5F80;  --ink-accent-rgb: 11,95,128;  --ink-accent-deep: #07435B;
+      --second-ink: #AE2540;  --second-ink-rgb: 174,37,64;
+      --card-shadow: none;
+
+      --card: rgb(var(--card-rgb));
+      --accent-dim: rgba(var(--accent-rgb),0.25);
+      --accent-faint: rgba(var(--accent-rgb),0.08);
       --display:    'Space Grotesk', system-ui, sans-serif;
       --sans:       'Inter', system-ui, sans-serif;
       --mono:       'DM Mono', 'Courier New', monospace;
+    }
+    /* light: daylight. Paper, ink and scarlet, with blue for the applications */
+    :root[data-theme=light] {
+      color-scheme: light;
+      --ground: #F6F6F3;  --ground-rgb: 246,246,243;  --ground-2: #ECECE7;  --ground-hover: #FFFFFF;
+      --card-rgb: 255,255,255;  --lift-rgb: 0,0,0;
+      --text-hi: #14161D;  --text-rgb: 24,26,34;  --text-lo: rgba(24,26,34,0.7);
+      --accent: #C81919;  --accent-rgb: 200,25,25;  --accent-mid: #A51414;
+      --second: #1C4E80;  --second-rgb: 28,78,128;
+      --hot: #7E0B0B;  --hot-rgb: 126,11,11;  --second-hot: #0E2F52;  --second-hot-rgb: 14,47,82;
+      --light: #F6F6F3;  --light-2: #ECECE7;  --ink: #181A22;  --ink-mid: #4A4C56;
+      --ink-accent: #B01515;  --ink-accent-rgb: 176,21,21;  --ink-accent-deep: #7E0B0B;
+      --second-ink: #1C4E80;  --second-ink-rgb: 28,78,128;
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
 
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--sans);
-      background: var(--dark);
+      background: var(--ground);
       color: var(--text-hi);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    ::selection { background: var(--copper-dim); }
+    ::selection { background: var(--accent-dim); }
 
     /* ================================================================
        UTILITY
@@ -74,7 +103,7 @@
       font-size: 0.69rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--copper);
+      color: var(--accent);
     }
 
     /* scroll reveal */
@@ -104,18 +133,18 @@
       border-bottom: 1px solid transparent;
     }
     nav.scrolled {
-      background: rgba(10,11,16,0.88);
+      background: rgba(var(--ground-rgb),0.88);
       backdrop-filter: blur(16px);
-      border-color: rgba(208,138,79,0.12);
+      border-color: rgba(var(--accent-rgb),0.12);
     }
     .nav-left  { display: flex; align-items: center; gap: 2.5rem; }
-    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
 
     .nav-name {
       font-family: var(--mono);
       font-size: 0.7rem;
       letter-spacing: 0.18em;
-      color: var(--copper);
+      color: var(--accent);
       text-transform: uppercase;
       text-decoration: none;
     }
@@ -143,9 +172,16 @@
       text-transform: uppercase;
       transition: color 0.2s;
     }
-    .nav-icon:hover { color: var(--copper); }
+    .nav-icon:hover { color: var(--accent); }
 
     .nav-icon svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+    /* light or dark (theme.js) */
+    .theme-switch { width: 40px; height: 40px; margin: -10px -12px -10px 0.8rem; padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--text-lo); cursor: pointer; transition: color 0.2s; }
+    .theme-switch:hover { color: var(--accent); }
+    .theme-switch svg { grid-area: 1 / 1; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-switch .moon, [data-theme=light] .theme-switch .sun { display: none; }
+    [data-theme=light] .theme-switch .moon { display: block; }
 
     /* Mobile hamburger menu */
     .hamburger {
@@ -181,9 +217,9 @@
       top: 60px;
       left: 0;
       right: 0;
-      background: rgba(10,11,16,0.98);
+      background: rgba(var(--ground-rgb),0.98);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(208,138,79,0.12);
+      border-bottom: 1px solid rgba(var(--accent-rgb),0.12);
       z-index: 190;
       flex-direction: column;
       padding: 1.5rem 2rem;
@@ -206,7 +242,7 @@
       display: block;
     }
     .mobile-menu a:hover, .mobile-menu li a:hover {
-      color: var(--copper);
+      color: var(--accent);
     }
 
     @media (min-width: 1080px) and (max-width: 1240px) { .nav-left { gap: 1.8rem; } .nav-links { gap: 1.35rem; } .nav-links a, .nav-logo { white-space: nowrap; } .nav-right a:first-child { display: none; } }
@@ -215,6 +251,7 @@
       .nav-left { gap: 1rem; }
       .nav-links { display: none; }
       .nav-right { display: none; }
+      .theme-switch { margin: -10px 0.5rem -10px auto; }
       nav { padding: 1.4rem 2rem; }
     }
 
@@ -227,7 +264,7 @@
       height: 100vh;
       min-height: 600px;
       overflow: hidden;
-      background: var(--dark);
+      background: var(--ground);
     }
 
     #bg-canvas {
@@ -262,7 +299,7 @@
       font-size: 0.69rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--copper);
+      color: var(--accent);
       margin-top: 0.9rem;
     }
     .hero-inst {
@@ -290,7 +327,7 @@
       font-family: var(--mono);
       font-size: 0.69rem;
       letter-spacing: 0.18em;
-      color: var(--copper);
+      color: var(--accent);
     }
     .t-node-label {
       font-family: var(--display);
@@ -304,7 +341,7 @@
     .t-node-dot {
       width: 5px; height: 5px;
       border-radius: 50%;
-      background: var(--copper);
+      background: var(--accent);
       margin-top: 0.3rem;
       position: relative;
     }
@@ -313,7 +350,7 @@
       position: absolute;
       inset: -5px;
       border-radius: 50%;
-      border: 1px solid rgba(208,138,79,0.45);
+      border: 1px solid rgba(var(--accent-rgb),0.45);
       animation: node-pulse 2.8s ease-in-out infinite;
     }
     @keyframes node-pulse {
@@ -324,7 +361,7 @@
     .t-node:nth-child(3) .t-node-dot::after { animation-delay: 1.4s; }
     .t-node:nth-child(4) .t-node-dot::after { animation-delay: 2.1s; }
 
-    .t-node:hover .t-node-label { color: var(--copper); }
+    .t-node:hover .t-node-label { color: var(--accent); }
 
     /* right-aligned nodes */
     .t-node.right .t-node-inner { align-items: flex-end; }
@@ -335,9 +372,10 @@
       position: absolute;
       top: calc(100% + 0.8rem);
       left: 0;
-      width: 270px;
-      background: var(--dark-card);
-      border: 1px solid rgba(208,138,79,0.2);
+      width: 300px; max-width: 88vw;
+      background: var(--card);
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(var(--accent-rgb),0.2);
       backdrop-filter: blur(20px);
       opacity: 0;
       transform: translateY(6px) scale(0.98);
@@ -352,27 +390,21 @@
     .t-node.bottom:hover .t-card, .t-node.bottom:focus-visible .t-card { transform: none; }
     .t-node:hover .t-card, .t-node:focus-visible .t-card { opacity: 1; transform: none; pointer-events: auto; }
 
-    .t-card-img {
-      width: 100%; height: 155px;
-      object-fit: contain;
-      background: var(--dark);
-      filter: brightness(0.80) saturate(0.9);
-      display: block;
-    }
+    .t-card-img { display: block; width: 100%; height: 200px; background: var(--ground); }
     
     .t-card-body { padding: 1.1rem 1.2rem 1.2rem; }
     .t-card-tag {
       font-family: var(--mono);
       font-size: 0.69rem;
       letter-spacing: 0.18em;
-      color: var(--copper);
+      color: var(--accent);
       text-transform: uppercase;
       margin-bottom: 0.6rem;
     }
     .t-card-papers { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
     .t-card-papers li {
       font-size: 0.71rem;
-      color: rgba(236,231,220,0.7);
+      color: rgba(var(--text-rgb),0.7);
       line-height: 1.4;
       padding-left: 0.9rem;
       position: relative;
@@ -380,13 +412,13 @@
     .t-card-papers li::before {
       content: '—';
       position: absolute; left: 0;
-      color: var(--copper); font-size: 0.69rem;
+      color: var(--accent); font-size: 0.69rem;
       top: 0.05em;
     }
     .t-card-venue {
       font-family: var(--mono);
       font-size: 0.69rem;
-      color: var(--copper);
+      color: var(--accent);
       opacity: 0.75;
       margin-left: 0.25rem;
     }
@@ -408,7 +440,7 @@
     }
     .scroll-line {
       width: 1px; height: 36px;
-      background: linear-gradient(to bottom, var(--copper), transparent);
+      background: linear-gradient(to bottom, var(--accent), transparent);
       animation: line-drop 2.2s ease-in-out infinite;
     }
     @keyframes line-drop {
@@ -422,7 +454,7 @@
        ABOUT
     ================================================================ */
     .about {
-      background: var(--dark);
+      background: var(--ground);
       padding: 9rem 0;
     }
     .about-grid {
@@ -447,7 +479,7 @@
       position: absolute;
       bottom: -1.4rem; right: -1.4rem;
       width: 55%; height: 55%;
-      border: 1px solid rgba(208,138,79,0.25);
+      border: 1px solid rgba(var(--accent-rgb),0.25);
       z-index: -1;
     }
 
@@ -464,7 +496,7 @@
     .about-text {
       font-size: 0.95rem;
       line-height: 1.85;
-      color: rgba(236,231,220,0.65);
+      color: rgba(var(--text-rgb),0.65);
       margin-bottom: 1.2rem;
     }
     .about-text strong { color: var(--text-hi); font-weight: 500; }
@@ -478,7 +510,7 @@
       font-weight: 700;
       font-size: 2.4rem;
       letter-spacing: -0.04em;
-      color: var(--copper);
+      color: var(--accent);
       line-height: 1;
     }
     .stat-lbl {
@@ -500,21 +532,21 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 0.45rem 1.1rem;
-      border: 1px solid rgba(208,138,79,0.35);
-      color: var(--copper);
+      border: 1px solid rgba(var(--accent-rgb),0.35);
+      color: var(--accent);
       text-decoration: none;
       transition: background 0.2s, color 0.2s;
     }
-    .pill:hover { background: var(--copper); color: var(--dark); }
+    .pill:hover { background: var(--accent); color: var(--ground); }
 
     /* ================================================================
        MANIFESTO
     ================================================================ */
     .manifesto {
-      background: var(--dark-surf);
+      background: var(--ground-2);
       padding: 9rem 0;
-      border-top: 1px solid rgba(208,138,79,0.08);
-      border-bottom: 1px solid rgba(208,138,79,0.08);
+      border-top: 1px solid rgba(var(--accent-rgb),0.08);
+      border-bottom: 1px solid rgba(var(--accent-rgb),0.08);
       overflow: hidden;
       position: relative;
     }
@@ -530,11 +562,11 @@
       color: var(--text-hi);
       margin: 1.2rem 0 3rem;
     }
-    .manifesto-heading em { color: var(--copper); font-style: normal; }
+    .manifesto-heading em { color: var(--accent); font-style: normal; }
     .manifesto-body {
       font-size: 1.05rem;
       line-height: 1.9;
-      color: rgba(236,231,220,0.65);
+      color: rgba(var(--text-rgb),0.65);
       margin-bottom: 1.6rem;
     }
     .manifesto-body strong { color: var(--text-hi); font-weight: 500; }
@@ -545,7 +577,7 @@
       line-height: 1.5;
       letter-spacing: -0.01em;
       color: var(--text-hi);
-      border-left: 2px solid var(--copper);
+      border-left: 2px solid var(--accent);
       padding-left: 2rem;
       margin: 3rem 0;
       opacity: 0.88;
@@ -560,22 +592,22 @@
     .manifesto-thrust {
       display: flex; gap: 1rem; align-items: flex-start;
       padding: 1.2rem 1.4rem;
-      border: 1px solid rgba(208,138,79,0.14);
+      border: 1px solid rgba(var(--accent-rgb),0.14);
       transition: border-color 0.25s, background 0.25s;
     }
     .manifesto-thrust:hover {
-      border-color: rgba(208,138,79,0.4);
-      background: var(--copper-faint);
+      border-color: rgba(var(--accent-rgb),0.4);
+      background: var(--accent-faint);
     }
     .mthrust-num {
       font-family: var(--mono);
       font-size: 0.69rem;
       letter-spacing: 0.18em;
-      color: var(--copper);
+      color: var(--accent);
       flex-shrink: 0;
       padding-top: 0.1rem;
     }
-    .manifesto-thrust .glyph { color: var(--copper); }
+    .manifesto-thrust .glyph { color: var(--accent); }
     .manifesto-thrusts > a { display: grid; }
     .mthrust-title {
       font-size: 0.88rem;
@@ -592,7 +624,7 @@
     /* ================================================================
        BRIDGE dark → light
     ================================================================ */
-    .bridge { height: 5rem; background: linear-gradient(to bottom, var(--dark-surf), var(--light)); }
+    .bridge { height: 5rem; background: linear-gradient(to bottom, var(--ground-2), var(--light)); }
 
     /* ================================================================
        RESEARCH SECTIONS
@@ -614,12 +646,12 @@
       font-weight: 700;
       font-size: clamp(4rem, 7vw, 7rem);
       line-height: 0.9;
-      color: rgba(184,116,61,0.2);
+      color: rgba(var(--ink-accent-rgb),0.2);
       flex-shrink: 0;
       user-select: none;
     }
     .research-title-block {}
-    .research-label { color: #8B4A1C; margin-bottom: 0.5rem; }
+    .research-label { color: var(--ink-accent); margin-bottom: 0.5rem; }
     .research-title {
       font-family: var(--display);
       font-weight: 700;
@@ -651,18 +683,18 @@
       transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
     }
     .paper-card:hover {
-      border-color: #8B4A1C;
+      border-color: var(--ink-accent);
       transform: translateY(-3px);
       box-shadow: 0 8px 24px rgba(0,0,0,0.07);
     }
-    .paper-card.feat { border-top-color: #8B4A1C; }
+    .paper-card.feat { border-top-color: var(--ink-accent); }
 
     .paper-venue {
       font-family: var(--mono);
       font-size: 0.69rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #8B4A1C;
+      color: var(--ink-accent);
       display: block;
       margin-bottom: 0.7rem;
     }
@@ -688,8 +720,8 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 0.18rem 0.6rem;
-      background: rgba(139,74,28,0.1);
-      color: #8B4A1C;
+      background: rgba(var(--ink-accent-rgb),0.1);
+      color: var(--ink-accent);
       margin-bottom: 0.9rem;
     }
     .paper-link {
@@ -697,7 +729,7 @@
       font-size: 0.69rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #8B4A1C;
+      color: var(--ink-accent);
       text-decoration: none;
       display: inline-flex; align-items: center; gap: 0.35rem;
       transition: gap 0.2s;
@@ -710,7 +742,7 @@
     .partnerships {
       background: var(--light-2);
       padding: 8rem 0;
-      border-top: 1px solid rgba(139,74,28,0.12);
+      border-top: 1px solid rgba(var(--ink-accent-rgb),0.12);
     }
     .partnerships-header {
       display: flex;
@@ -749,11 +781,11 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      border: 1px solid rgba(139,74,28,0.1);
+      border: 1px solid rgba(var(--ink-accent-rgb),0.1);
       transition: border-color 0.22s, box-shadow 0.22s;
     }
     .partner-card:hover {
-      border-color: rgba(139,74,28,0.35);
+      border-color: rgba(var(--ink-accent-rgb),0.35);
       box-shadow: 0 6px 20px rgba(0,0,0,0.06);
     }
     .partner-logo-wrap {
@@ -773,7 +805,7 @@
       font-size: 0.69rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #8B4A1C;
+      color: var(--ink-accent);
     }
     .partner-name {
       font-weight: 600;
@@ -817,11 +849,11 @@
       font-size: 0.69rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #8B4A1C;
+      color: var(--ink-accent);
       text-decoration: none;
       transition: gap 0.2s, color 0.2s;
     }
-    .partner-paper-btn:hover { gap: 0.62rem; color: #6B3414; }
+    .partner-paper-btn:hover { gap: 0.62rem; color: var(--ink-accent-deep); }
 
     /* ── paper preview popup ───────────────────────────────────────── */
     /* paper preview popup — white card */
@@ -831,7 +863,7 @@
       left: 0;
       width: 260px;
       background: #fff;
-      border: 1px solid rgba(139,74,28,0.16);
+      border: 1px solid rgba(var(--ink-accent-rgb),0.16);
       box-shadow: 0 16px 44px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.06);
       opacity: 0;
       transform: translateY(6px) scale(0.98);
@@ -848,14 +880,14 @@
     }
     .ppc-venue {
       display: block;
-      background: rgba(139,74,28,0.07);
-      border-bottom: 1px solid rgba(139,74,28,0.12);
+      background: rgba(var(--ink-accent-rgb),0.07);
+      border-bottom: 1px solid rgba(var(--ink-accent-rgb),0.12);
       padding: 0.35rem 0.85rem;
       font-family: var(--mono);
       font-size: 0.69rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: #8B4A1C;
+      color: var(--ink-accent);
     }
     .ppc-title {
       display: block;
@@ -908,10 +940,10 @@
       gap: 2rem;
       align-items: center;
       padding: 1.6rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(var(--lift-rgb),0.05);
       transition: background 0.2s;
     }
-    .award-item:hover { background: rgba(255,255,255,0.02); margin: 0 -2rem; padding: 1.6rem 2rem; }
+    .award-item:hover { background: rgba(var(--lift-rgb),0.02); margin: 0 -2rem; padding: 1.6rem 2rem; }
     .award-year {
       font-family: var(--mono);
       font-size: 0.69rem;
@@ -935,8 +967,8 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 0.3rem 0.8rem;
-      border: 1px solid rgba(208,138,79,0.4);
-      color: var(--copper);
+      border: 1px solid rgba(var(--accent-rgb),0.4);
+      color: var(--accent);
       white-space: nowrap;
     }
     @media (max-width: 700px) {
@@ -949,9 +981,9 @@
        RECENT PUBLICATIONS & NEWS
     ================================================================ */
     .recent {
-      background: var(--dark-surf);
+      background: var(--ground-2);
       padding: 8rem 0;
-      border-top: 1px solid rgba(208,138,79,0.08);
+      border-top: 1px solid rgba(var(--accent-rgb),0.08);
     }
     .recent-grid {
       display: grid;
@@ -975,11 +1007,11 @@
       grid-template-columns: 90px 1fr 110px;
       gap: 1.5rem;
       padding: 1.4rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(var(--lift-rgb),0.05);
       align-items: start;
       transition: background 0.2s;
     }
-    .rpaper:hover { background: rgba(255,255,255,0.02); }
+    .rpaper:hover { background: rgba(var(--lift-rgb),0.02); }
     .rpaper-year {
       font-family: var(--mono);
       font-size: 0.69rem;
@@ -993,13 +1025,13 @@
       margin-bottom: 0.25rem;
     }
     .rpaper-title a { color: inherit; text-decoration: none; transition: color 0.2s; }
-    .rpaper-title a:hover { color: var(--copper); }
+    .rpaper-title a:hover { color: var(--accent); }
     .rpaper-authors { font-size: 0.74rem; color: var(--text-lo); }
     .rpaper-venue {
       font-family: var(--mono);
       font-size: 0.69rem;
       letter-spacing: 0.1em;
-      color: var(--copper);
+      color: var(--accent);
       text-align: right;
       padding-top: 0.15rem;
     }
@@ -1025,19 +1057,19 @@
       flex-direction: column;
       gap: 0.3rem;
       padding: 1.2rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(var(--lift-rgb),0.05);
     }
     .news-date {
       font-family: var(--mono);
       font-size: 0.69rem;
       letter-spacing: 0.15em;
-      color: var(--copper);
+      color: var(--accent);
       text-transform: uppercase;
     }
     .news-text {
       font-size: 0.82rem;
       line-height: 1.55;
-      color: rgba(236,231,220,0.65);
+      color: rgba(var(--text-rgb),0.65);
     }
     .news-text strong { color: var(--text-hi); font-weight: 500; }
 
@@ -1051,20 +1083,20 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 0.65rem 1.6rem;
-      border: 1px solid rgba(208,138,79,0.4);
-      color: var(--copper);
+      border: 1px solid rgba(var(--accent-rgb),0.4);
+      color: var(--accent);
       text-decoration: none;
       transition: background 0.2s, color 0.2s;
     }
-    .scholar-btn:hover { background: var(--copper); color: var(--dark); }
+    .scholar-btn:hover { background: var(--accent); color: var(--ground); }
 
     /* ================================================================
        FOOTER
     ================================================================ */
     footer {
-      background: var(--dark);
+      background: var(--ground);
       padding: 6rem 0 3rem;
-      border-top: 1px solid rgba(208,138,79,0.12);
+      border-top: 1px solid rgba(var(--accent-rgb),0.12);
     }
     .footer-grid {
       display: grid;
@@ -1095,7 +1127,7 @@
       font-size: 0.69rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--copper);
+      color: var(--accent);
       margin-bottom: 1.4rem;
     }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
@@ -1107,7 +1139,7 @@
     }
     .footer-links a:hover { color: var(--text-hi); }
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.05);
+      border-top: 1px solid rgba(var(--lift-rgb),0.05);
       padding-top: 2rem;
       display: flex;
       justify-content: space-between;
@@ -1137,8 +1169,8 @@
       position: absolute;
       inset: -40%;
       background-image:
-        linear-gradient(rgba(208,138,79,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(208,138,79,0.06) 1px, transparent 1px);
+        linear-gradient(rgba(var(--accent-rgb),0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb),0.06) 1px, transparent 1px);
       background-size: 54px 54px;
       animation: tron-drift 20s linear infinite;
     }
@@ -1148,8 +1180,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(208,138,79,0.14) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(208,138,79,0.14) 1px, transparent 1px);
+        linear-gradient(rgba(var(--accent-rgb),0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb),0.14) 1px, transparent 1px);
       background-size: 216px 216px;
     }
     @keyframes tron-drift {
@@ -1163,7 +1195,7 @@
       background: radial-gradient(
         ellipse 72% 72% at 50% 50%,
         transparent 35%,
-        rgba(10,11,16,0.78) 100%
+        rgba(var(--ground-rgb),0.78) 100%
       );
     }
     /* Subtle horizontal scan line */
@@ -1174,13 +1206,13 @@
       background: linear-gradient(
         to right,
         transparent 0%,
-        rgba(208,138,79,0.18) 30%,
-        rgba(208,138,79,0.32) 50%,
-        rgba(208,138,79,0.18) 70%,
+        rgba(var(--accent-rgb),0.18) 30%,
+        rgba(var(--accent-rgb),0.32) 50%,
+        rgba(var(--accent-rgb),0.18) 70%,
         transparent 100%
       );
       animation: tron-scan 8s ease-in-out infinite;
-      box-shadow: 0 0 14px 3px rgba(208,138,79,0.1);
+      box-shadow: 0 0 14px 3px rgba(var(--accent-rgb),0.1);
     }
     @keyframes tron-scan {
       0%   { top: -2%; opacity: 0; }
@@ -1221,6 +1253,10 @@
       am.das@tue.nl
     </a>
   </div>
+  <button class="theme-switch" id="theme-switch" type="button">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>
+  </button>
   <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
     <span></span>
     <span></span>
@@ -1236,7 +1272,7 @@
   <a href="#partnerships">Partnerships</a>
   <a href="#awards">Recognition</a>
   <a href="#recent">Publications &amp; News</a>
-  <hr style="border: none; border-top: 1px solid rgba(208,138,79,0.2); margin: 0.5rem 0;">
+  <hr style="border: none; border-top: 1px solid rgba(var(--accent-rgb),0.2); margin: 0.5rem 0;">
   <a href="https://www.tue.nl/en/research/researchers/amritam-das" target="_blank">TU/e Profile</a>
   <a href="mailto:am.das@tue.nl">Email: am.das@tue.nl</a>
 </div>
@@ -1263,77 +1299,77 @@
     <span class="hero-inst">Eindhoven University of Technology</span>
   </div>
 
-  <!-- Node 01: Control of PDEs (upper-left) -->
+  <!-- The four corners are the four tools of the drawing below; each label travels into its own box on scroll. Upper left -->
   <div class="t-node" style="top:20%; left:11%;" data-target="#pde-control" tabindex="0" role="link">
     <div class="t-node-inner">
-      <span class="t-node-label">Distributed <br> parameter control</span>
+      <span class="t-node-label">Infinite-dimensional<br>control systems</span>
       <div class="t-node-dot"></div>
+      <canvas class="t-mini" data-drawing="field" aria-hidden="true"></canvas>
     </div>
     <div class="t-card">
-      <img class="t-card-img" src="gif-control-diagram.gif" alt="Φ-P-K Generalized Plant Control Diagram" />
+      <canvas class="t-card-img" data-drawing="field" aria-hidden="true"></canvas>
       <div class="t-card-body">
         <div class="t-card-tag">Algorithms on infinite dimension</div>
         <ul class="t-card-papers">
           <li>Dual representations &amp; H∞ control of PDEs <span class="t-card-venue">IEEE TAC 2026</span></li>
           <li>Frequency-Domain Bounds for Telegrapher's Eq. <span class="t-card-venue">IEEE TCAS-I</span></li>
-          <!-- <li>RHYME-XT: Neural Operator for Spatiotemporal Control <span class="t-card-venue">arXiv 2026</span></li> -->
         </ul>
       </div>
     </div>
   </div>
 
-  <!-- Node 02: Physics-Informed Learning (lower-left) top:62%; left:14%-->
+  <!-- Lower left -->
   <div class="t-node bottom" style="top:65%; left:11%;" data-target="#physics-learning" tabindex="0" role="link">
     <div class="t-node-inner">
-      <span class="t-node-label">Physics-Informed<br>surrogate modeling</span>
+      <span class="t-node-label">Physics-guided<br>surrogate modeling</span>
       <div class="t-node-dot"></div>
+      <canvas class="t-mini" data-drawing="surrogate" aria-hidden="true"></canvas>
     </div>
     <div class="t-card">
-      <img class="t-card-img" src="gif-physics-learning.gif" alt="Physics-Informed Surrogate Modeling" />
+      <canvas class="t-card-img" data-drawing="surrogate" aria-hidden="true"></canvas>
       <div class="t-card-body">
-        <div class="t-card-tag">Deploy with physics intact </div>
+        <div class="t-card-tag">Deploy with physics intact</div>
         <ul class="t-card-papers">
           <li>Learning Surrogate LPV State-Space Models <span class="t-card-venue">arXiv 2026</span></li>
           <li>On-the-fly Surrogation for Nonlinear Dynamics <span class="t-card-venue">CDC 2025</span></li>
-          <!-- <li>Bayesian Grid Allocation for LPV Control <span class="t-card-venue">arXiv 2026</span></li> -->
         </ul>
       </div>
     </div>
   </div>
 
-  <!-- Node 03: Nonlinear & Passivity (upper-right) -->
+  <!-- Upper right -->
   <div class="t-node right" style="top:20%; right:11%;" data-target="#nonlinear" tabindex="0" role="link">
     <div class="t-node-inner">
-      <span class="t-node-label">Nonlinear <br>performance shaping</span>
+      <span class="t-node-label">Nonlinear<br>frequency-domain tools</span>
       <div class="t-node-dot"></div>
+      <canvas class="t-mini" data-drawing="bode" aria-hidden="true"></canvas>
     </div>
     <div class="t-card">
-      <img class="t-card-img" src="gif-nonlinear-bode.gif" alt="Amplitude-Dependent Bode Diagram" />
+      <canvas class="t-card-img" data-drawing="bode" aria-hidden="true"></canvas>
       <div class="t-card-body">
         <div class="t-card-tag">Certificates beyond linear realm</div>
         <ul class="t-card-papers">
           <li>Amplitude-Dependent Bode Diagrams via SRGs <span class="t-card-venue">arXiv 2026</span></li>
           <li>Nonlinear Bandwidth &amp; Bode via SRGs <span class="t-card-venue">CDC 2025</span></li>
-          <!-- <li>Automated LPV Modeling of Nonlinear Systems <span class="t-card-venue">IFAC 2025</span></li> -->
         </ul>
       </div>
     </div>
   </div>
 
-  <!-- Node 04: Real-World Applications (lower-right) -->
-  <div class="t-node right bottom" style="top:65%; right:11%;" data-target="#applications" tabindex="0" role="link">
+  <!-- Lower right -->
+  <div class="t-node right bottom" style="top:65%; right:11%;" data-target="#prescriptive" tabindex="0" role="link">
     <div class="t-node-inner">
-      <span class="t-node-label">System-level <br>proactive diagnostics</span>
+      <span class="t-node-label">Prescriptive<br>control systems</span>
       <div class="t-node-dot"></div>
+      <canvas class="t-mini" data-drawing="rhythm" aria-hidden="true"></canvas>
     </div>
     <div class="t-card">
-      <img class="t-card-img" src="gif-diagnostics-complex.gif" alt="System-Level Fault Diagnostics" />
+      <canvas class="t-card-img" data-drawing="rhythm" aria-hidden="true"></canvas>
       <div class="t-card-body">
-        <div class="t-card-tag">Spot a needle in haystacks</div>
+        <div class="t-card-tag">A dose with a guarantee</div>
         <ul class="t-card-papers">
-          <li>Control for Societal-Scale Challenges Roadmap <span class="t-card-venue">2023</span></li>
-          <li>Fault Diagnosis for High-Tech Manufacturing <span class="t-card-venue">Canon Production Printing</span></li>
-          <!-- <li>Distributed Estimation for Neuro-Engineering <span class="t-card-venue">EU Horizon</span></li> -->
+          <li>Oscillations in Mixed-Feedback Systems <span class="t-card-venue">SCL 2022</span></li>
+          <li>Learning Flow Functions of Spiking Systems <span class="t-card-venue">L4DC 2024</span></li>
         </ul>
       </div>
     </div>
@@ -1354,14 +1390,14 @@
   <div class="prog-grid">
     <h2 class="prog-lab th">Theory</h2>
     <ul class="tools">
-      <li><a class="tool" href="#pde-control" data-k="t1" data-gif="gif-control-diagram.gif" data-tag="Algorithms on infinite dimension" data-text="Coupled ODE and PDE systems become partial integral equations. Synthesis is then convex, with no discretization at any step."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h15.6"/><path d="M4 20V4.4"/><path d="M19.6 20A15.6 15.6 0 0 0 4 4.4"/><path d="M4 20 18.84 15.18"/><path d="M4 20 15.78 9.76"/><path d="M4 20 10.84 5.98"/></svg><span class="tool-name">Infinite-dimensional control systems</span><span class="tool-terms">Partial integral equations, PIETOOLS</span></a></li>
-      <li><a class="tool" href="#physics-learning" data-k="t2" data-gif="gif-physics-learning.gif" data-tag="Deploy with physics intact" data-text="Models are learned or reduced with the physics held fixed, and carry their approximation guarantees into the closed loop."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 11.2c3.8 0 3.4-6 7.6-6 3.4 0 4.6 4 10.8 4"/><circle cx="2.8" cy="18.8" r="1.3"/><circle cx="6.45" cy="15.8" r="1.3"/><circle cx="10.4" cy="12.8" r="1.3"/><circle cx="14.75" cy="14.8" r="1.3"/><circle cx="21.2" cy="16.8" r="1.3"/></svg><span class="tool-name">Data-enabled and physics-guided surrogate modeling</span><span class="tool-terms">Neural operators, digital twins</span></a></li>
-      <li><a class="tool" href="#nonlinear" data-k="t3" data-gif="gif-nonlinear-bode.gif" data-tag="Certificates beyond linear realm" data-text="Scaled relative graphs give nonlinear feedback an amplitude-dependent Bode diagram and a bandwidth."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.8 4.8c4.2 0 7.6 3.2 7.6 7.2 0 4.3-3.4 7.4-7.8 7.4-4.2 0-7.4-3.2-7.2-7.4.2-4 3.2-7.2 7.4-7.2z"/><path d="M1.4 10.2 3.8 12.6M3.8 10.2 1.4 12.6"/></svg><span class="tool-name">Nonlinear frequency-domain tools</span><span class="tool-terms">Scaled relative graphs</span></a></li>
-      <li><a class="tool" href="#prescriptive" data-k="t4" data-gif="gif-prescriptive.gif" data-tag="A dose with a guarantee" data-text="The stimulation setting a clinician prescribes is computed by control theory instead of found by trial on the patient."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.8h4.4V14h4.4v-3.8h4.4V6.4h4.4" opacity=".5"/><path d="M3 17.8h3.4V6.4h14.8"/></svg><span class="tool-name">Prescriptive control systems</span><span class="tool-terms">Stimulation and dose titration</span></a></li>
+      <li><a class="tool" href="#pde-control" data-k="t1" data-drawing="field" data-tag="Algorithms on infinite dimension" data-text="Coupled ODE and PDE systems become partial integral equations. Synthesis is then convex, with no discretization at any step."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h15.6"/><path d="M4 20V4.4"/><path d="M19.6 20A15.6 15.6 0 0 0 4 4.4"/><path d="M4 20 18.84 15.18"/><path d="M4 20 15.78 9.76"/><path d="M4 20 10.84 5.98"/></svg><span class="tool-name">Infinite-dimensional control systems</span><span class="tool-terms">Partial integral equations, PIETOOLS</span></a></li>
+      <li><a class="tool" href="#physics-learning" data-k="t2" data-drawing="surrogate" data-tag="Deploy with physics intact" data-text="Models are learned or reduced with the physics held fixed, and carry their approximation guarantees into the closed loop."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 11.2c3.8 0 3.4-6 7.6-6 3.4 0 4.6 4 10.8 4"/><circle cx="2.8" cy="18.8" r="1.3"/><circle cx="6.45" cy="15.8" r="1.3"/><circle cx="10.4" cy="12.8" r="1.3"/><circle cx="14.75" cy="14.8" r="1.3"/><circle cx="21.2" cy="16.8" r="1.3"/></svg><span class="tool-name">Data-enabled and physics-guided surrogate modeling</span><span class="tool-terms">Neural operators, digital twins</span></a></li>
+      <li><a class="tool" href="#nonlinear" data-k="t3" data-drawing="bode" data-tag="Certificates beyond linear realm" data-text="Scaled relative graphs give nonlinear feedback an amplitude-dependent Bode diagram and a bandwidth."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.8 4.8c4.2 0 7.6 3.2 7.6 7.2 0 4.3-3.4 7.4-7.8 7.4-4.2 0-7.4-3.2-7.2-7.4.2-4 3.2-7.2 7.4-7.2z"/><path d="M1.4 10.2 3.8 12.6M3.8 10.2 1.4 12.6"/></svg><span class="tool-name">Nonlinear frequency-domain tools</span><span class="tool-terms">Scaled relative graphs</span></a></li>
+      <li><a class="tool" href="#prescriptive" data-k="t4" data-drawing="rhythm" data-tag="A dose with a guarantee" data-text="The stimulation setting a clinician prescribes is computed by control theory instead of found by trial on the patient."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.8h4.4V14h4.4v-3.8h4.4V6.4h4.4" opacity=".5"/><path d="M3 17.8h3.4V6.4h14.8"/></svg><span class="tool-name">Prescriptive control systems</span><span class="tool-terms">Stimulation and dose titration</span></a></li>
     </ul>
     <div class="core">
       <h2 class="core-title">Nonlinear multi-scale and <span class="nb">multi-physics</span> systems and control</h2>
-      <div class="core-screen"><img class="core-gif" alt="" /></div>
+      <div class="core-screen"></div>
       <div class="core-read">
         <p class="core-claim">Systems whose physics spans scales and domains are kept whole: not gridded, not linearized, not split into pieces that are easy on their own.</p>
         <p class="core-now" aria-hidden="true"></p>
@@ -1375,7 +1411,7 @@
       <li><a class="dom" href="#app-fusion" data-k="fusion" data-tools="t1 t2" data-tag="Nuclear fusion" data-text="Transport parameters that vary in space, and thermal and optical analysis of high-power mirrors."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.4" ry="4.4"/><ellipse cx="12" cy="12" rx="4.4" ry="9.4"/><circle cx="12" cy="12" r="1.6"/></svg><span><span class="dom-name">Nuclear fusion</span><span class="dom-note">Plasma heat transport</span></span></a></li>
       <li><a class="dom" href="#app-semi" data-k="semi" data-tools="t2" data-tag="Semiconductor equipment" data-text="Fault diagnosis in lithography machines, and models for electromagnetic compatibility."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M7.2 19.4h9.6"/><rect x="7.9" y="7.9" width="3.6" height="3.6" rx=".4"/><rect x="12.5" y="7.9" width="3.6" height="3.6" rx=".4"/><rect x="7.9" y="12.5" width="3.6" height="3.6" rx=".4"/><rect x="12.5" y="12.5" width="3.6" height="3.6" rx=".4"/></svg><span><span class="dom-name">Semiconductor equipment</span><span class="dom-note">Lithography machines</span></span></a></li>
       <li><a class="dom" href="#app-mecha" data-k="mecha" data-tools="t2" data-tag="High-precision mechatronics" data-text="Estimation and trajectory control for vehicles, motion systems and drives."><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="4.2" rx=".8"/><path d="M4.8 20h14.4"/><path d="M7.6 9.2v2.2l-2 1.8 4 2.6-4 2.4h2.6"/><path d="M16.4 9.2v2.2l2 1.8-4 2.6 4 2.4h-2.6"/><path d="M12 2.6v2.4"/></svg><span><span class="dom-name">High-precision mechatronics</span><span class="dom-note">Motion systems and vehicles</span></span></a></li>
-      <li><a class="dom" href="#app-fault" data-k="fault" data-tools="t1 t2" data-tag="Fault diagnosis" data-text="Faults located from measurements at the terminals alone, in electrical networks and lithography machines." data-gif="gif-diagnostics-complex.gif"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.4" y="9.4" width="4" height="5.2" rx=".7"/><rect x="18.6" y="9.4" width="4" height="5.2" rx=".7"/><path d="M5.4 12h3.2M15.4 12h3.2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 5.4V3.2M12 20.8v-2.2"/></svg><span><span class="dom-name">Fault diagnosis</span><span class="dom-note">Electrical networks</span></span></a></li>
+      <li><a class="dom" href="#app-fault" data-k="fault" data-tools="t1 t2" data-tag="Fault diagnosis" data-text="Faults located from measurements at the terminals alone, in electrical networks and lithography machines." data-drawing="network"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.4" y="9.4" width="4" height="5.2" rx=".7"/><rect x="18.6" y="9.4" width="4" height="5.2" rx=".7"/><path d="M5.4 12h3.2M15.4 12h3.2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 5.4V3.2M12 20.8v-2.2"/></svg><span><span class="dom-name">Fault diagnosis</span><span class="dom-note">Electrical networks</span></span></a></li>
     </ul>
     <svg id="wires" aria-hidden="true"></svg>
   </div>
@@ -1395,7 +1431,7 @@
       </div>
       <div>
         <span class="label about-label reveal">About</span>
-        <h2 class="about-heading reveal">Control where<br/>physics meets<br/><span style="color:var(--copper)">data.</span></h2>
+        <h2 class="about-heading reveal">Control where<br/>physics meets<br/><span style="color:var(--accent)">data.</span></h2>
         <p class="about-text reveal">
           I am an Assistant Professor of <strong>Spatio-Temporal Control Systems</strong> in the Control Systems group at <strong>TU Eindhoven</strong>. My research develops computational methods that combine the structure of physical laws with the flexibility of data-driven learning — to design control systems that are <strong>certifiable, interpretable, and performant</strong> in the real world.
         </p>
@@ -1429,7 +1465,7 @@
     <div class="manifesto-inner">
       <span class="label reveal">Manifesto</span>
       <h2 class="manifesto-heading reveal">
-        The world is not<br/>a black <span style="color:var(--copper)">box.</span>
+        The world is not<br/>a black <span style="color:var(--accent)">box.</span>
       </h2>
       <p class="manifesto-body reveal">
         Modern data-driven methods are remarkable approximators. Yet the systems we most want to control — fusion reactors, lithography stages, the human brain, large-scale energy grids — are governed by <strong>partial differential equations</strong>, by conservation laws, by symmetries that data alone cannot reveal. Treating them as black boxes is not just inefficient. For safety-critical applications, it is unacceptable.
@@ -1504,7 +1540,7 @@
           Multi-physics processes — from plasma confinement to wafer-stage thermal dynamics — are inherently distributed in space and time. We design control strategies that operate directly on the partial-differential structure of these systems, providing performance guarantees that survive any discretization.
         </p>
       </div>
-      <figure class="research-fig"><img src="gif-control-diagram.gif" alt="A feedback interconnection of plant, uncertainty and controller next to a vibrating membrane that settles into a prescribed shape" loading="lazy" width="420" height="280" /></figure>
+      <figure class="research-fig"><canvas data-drawing="field" role="img" aria-label="Waves run freely over a round membrane until the control loop closes at its rim; then they settle into a prescribed shape with four peaks"></canvas></figure>
     </div>
     <div class="papers-grid">
       <div class="paper-card feat reveal">
@@ -1543,7 +1579,7 @@
           Real-world systems leave fingerprints in their data — but those fingerprints are far more informative when read through the lens of physics. We develop surrogate models that fuse continuum-mechanical structure with data-driven flexibility, equipped with rigorous uncertainty quantification.
         </p>
       </div>
-      <figure class="research-fig"><img src="gif-physics-learning.gif" alt="A rough curve fitted to scattered data points becomes a smooth closed orbit" loading="lazy" width="420" height="280" /></figure>
+      <figure class="research-fig"><canvas data-drawing="surrogate" role="img" aria-label="From the same few samples, a model that knows the physics follows the true curve while a black box guesses wrongly between them"></canvas></figure>
     </div>
     <div class="papers-grid">
       <div class="paper-card feat reveal">
@@ -1582,7 +1618,7 @@
           Linear intuition fails the moment a system enters its nonlinear regime — and most interesting systems live there. We extend classical frequency-domain tools (Bode, Nyquist, bandwidth) to nonlinear settings using scaled relative graphs, enabling design that is both rigorous and practical.
         </p>
       </div>
-      <figure class="research-fig"><img src="gif-nonlinear-bode.gif" alt="The resonance peak of a Bode diagram drops as the amplitude grows, with the matching scaled relative graph" loading="lazy" width="420" height="280" /></figure>
+      <figure class="research-fig"><img src="gif-nonlinear-bode-dark.gif" data-light="gif-nonlinear-bode-light.gif" alt="The resonance peak of a Bode diagram drops as the amplitude grows, with the matching scaled relative graph" loading="lazy" width="420" height="280" /></figure>
     </div>
     <div class="papers-grid">
       <div class="paper-card feat reveal">
@@ -1621,7 +1657,7 @@
           A clinician prescribes a stimulation setting, a dose, a titration schedule. We compute that prescription with control theory, so that it carries a guarantee instead of being found by trial on the patient. The work builds on the results below.
         </p>
       </div>
-      <figure class="research-fig"><img src="gif-prescriptive.gif" alt="A dose is raised in steps while the symptom comes down into a target band and stays there" loading="lazy" width="420" height="280" /></figure>
+      <figure class="research-fig"><canvas data-drawing="rhythm" role="img" aria-label="Forty oscillators share one rhythm; the dose rises in steps only until the rhythm is weak enough, and then stays"></canvas></figure>
     </div>
     <div class="papers-grid">
       <div class="paper-card feat reveal">
@@ -1654,7 +1690,7 @@
           The methods only matter if they reach the real world. Our lab translates theory into deployments across nuclear fusion plasma control, photolithography stages, brain–machine interfaces, and large-scale mobility — each a proving ground for spatio-temporal control science.
         </p>
       </div>
-      <figure class="research-fig"><img src="gif-diagnostics-complex.gif" alt="A fault is traced through a network of electrical components to its source" loading="lazy" width="420" height="280" /></figure>
+      <figure class="research-fig"><canvas data-drawing="network" role="img" aria-label="Six tests at the terminals of a network narrow the fault down to one weak link"></canvas></figure>
     </div>
     <ul class="dom-grid reveal">
       <li id="app-clin"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2c-1-.9-2.4-1.5-3.9-1.5C5.2 3.7 2.9 6 2.9 8.9c0 .9.2 1.7.6 2.4-.5.8-.8 1.7-.8 2.6 0 2.6 2.1 4.8 4.8 4.8H12"/><path d="M12 5.2c1-.9 2.4-1.5 3.9-1.5 2.9 0 5.2 2.3 5.2 5.2 0 .9-.2 1.7-.6 2.4.5.8.8 1.7.8 2.6 0 2.6-2.1 4.8-4.8 4.8H12"/><path d="M12 5.2v13.5"/><path d="M19.6 1.8 15.4 7.4"/><circle cx="14.8" cy="8.2" r="1.4"/></svg>
@@ -2000,6 +2036,7 @@
 <!-- ================================================================
      SCRIPTS
 ================================================================ -->
+<script src="theme.js"></script>
 <script>
   // ── TRON GRID MOUSE TILT ─────────────────────────────────────────
   const tronGrid = document.getElementById('tron-grid');
@@ -2059,7 +2096,7 @@
         const d  = Math.sqrt(dx*dx + dy*dy);
         if (d < 110) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(208,138,79,${(1 - d/110) * 0.08})`;
+          ctx.strokeStyle = `rgba(${theme.accent},${(1 - d/110) * 0.08})`;
           ctx.lineWidth   = 0.4;
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
@@ -2074,11 +2111,11 @@
     const cx    = vw  / 2;
     const cy    = vh / 2;
     nodes.forEach(node => {
-      const r   = node.getBoundingClientRect();
+      const r   = (node.querySelector('.t-node-dot') || node).getBoundingClientRect();
       const nx  = r.left - o.left + r.width  / 2;
       const ny  = r.top  - o.top  + r.height / 2;
       ctx.beginPath();
-      ctx.strokeStyle = `rgba(208,138,79,${0.13 * seen})`;
+      ctx.strokeStyle = `rgba(${theme.accent},${0.13 * seen})`;
       ctx.lineWidth   = 0.6;
       ctx.setLineDash([4, 8]);
       ctx.moveTo(cx, cy);
@@ -2090,7 +2127,7 @@
     particles.forEach(p => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(208,138,79,${p.a})`;
+      ctx.fillStyle = `rgba(${theme.accent},${p.a})`;
       ctx.fill();
       p.x += p.vx;
       p.y += p.vy;
@@ -2107,6 +2144,7 @@
   initParticles();
   tick();
   window.addEventListener('resize', () => { resize(); initParticles(); if (still) tick(); });
+  window.addEventListener('themechange', () => { if (still) tick(); });
 
   new IntersectionObserver(entries => {
     if (entries[0].isIntersecting) {
@@ -2196,6 +2234,7 @@
 </script>
 
 <script src="mobile-menu.js"></script>
+<script src="drawings.js"></script>
 <script src="programme.js"></script>
 
 </body>
