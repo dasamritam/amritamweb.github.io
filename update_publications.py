@@ -38,7 +38,7 @@ def main():
             try:
                 year = int(parts[0])
                 title = parts[1]
-                authors = parts[2] if len(parts) > 2 else "Gavves et al."
+                authors = parts[2] if len(parts) > 2 else "A. Das et al."
                 venue = parts[3] if len(parts) > 3 else "Google Scholar"
                 
                 publications.append({

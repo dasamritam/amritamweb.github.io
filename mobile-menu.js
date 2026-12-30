@@ -5,7 +5,7 @@ const mobileLinks = mobileMenu.querySelectorAll('a');
 
 // Toggle menu on hamburger click
 hamburgerBtn.addEventListener('click', () => {
-  hamburgerBtn.classList.toggle('active');
+  hamburgerBtn.setAttribute('aria-expanded', hamburgerBtn.classList.toggle('active'));
   mobileMenu.classList.toggle('active');
 });
 
@@ -13,6 +13,7 @@ hamburgerBtn.addEventListener('click', () => {
 mobileLinks.forEach(link => {
   link.addEventListener('click', () => {
     hamburgerBtn.classList.remove('active');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
     mobileMenu.classList.remove('active');
   });
 });
@@ -21,6 +22,7 @@ mobileLinks.forEach(link => {
 document.addEventListener('click', (e) => {
   if (!e.target.closest('nav') && !e.target.closest('.mobile-menu')) {
     hamburgerBtn.classList.remove('active');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
     mobileMenu.classList.remove('active');
   }
 });
