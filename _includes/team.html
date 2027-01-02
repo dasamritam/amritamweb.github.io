@@ -1,4 +1,5 @@
-<!-- the names, from _data/team.yml -->
+<!-- the names and pictures, from _data/team.yml -->
+{%- for p in site.data.team.now -%}{%- if p.photo -%}{%- assign file = "/assets/images/team/" | append: p.photo -%}{%- assign found = site.static_files | where: "path", file | first -%}{%- unless found -%}{%- include STOP-missing-picture-in-team.yml -%}{%- endunless -%}{%- endif -%}{%- endfor %}
 <section class="team" id="team" aria-labelledby="team-h">
   <div class="container">
     <h2 class="sec-name reveal" id="team-h">My team</h2>

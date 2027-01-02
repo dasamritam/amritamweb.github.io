@@ -49,6 +49,16 @@
   };
   const icon = (d, x, y, z) =>
     `<svg class="dg" x="${(x - z / 2).toFixed(1)}" y="${(y - z / 2).toFixed(1)}" width="${z}" height="${z}" viewBox="0 0 24 24">${icons[d]}</svg>`;
+  const disc = (x, y, r, gap = 4) =>
+    `<circle class="tc-halo" cx="${x}" cy="${y}" r="${r + gap}"/><circle class="tc-disc" cx="${x}" cy="${y}" r="${r}"/>`;
+  // the picture inside the disc, which stays visible as a ring; the degree stands at the outer side
+  const photo = (p, x, y, R, B, cx, cy) => {
+    const r = R - 2.5,
+      i = people.indexOf(p),
+      bx = x + Math.sign(x - cx) * R * 0.8,
+      by = y + Math.sign(y - cy) * R * 0.8;
+    return `${disc(x, y, R)}<clipPath id="tc-c${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><circle class="tc-halo" cx="${x}" cy="${y}" r="${r}"/><image href="assets/images/team/${p.photo}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMin slice" clip-path="url(#tc-c${i})"/>${disc(bx, by, B, 2)}${icon(p.degree, bx, by, B * 1.45)}`;
+  };
   const wrap = (p, c, s) => {
     const l = `class="${c}" data-i="${people.indexOf(p)}" aria-label="${esc([p.name, DEG[p.degree], p.topic].filter(Boolean).join(', '))}"`;
     return p.link
@@ -77,8 +87,10 @@
       b = s ? 168 : 196,
       cx = W / 2,
       cy = H / 2,
-      R = s ? 14 : 20,
+      R = s ? 18 : 26,
+      Ro = s ? 14 : 20,
       z = s ? 18 : 25,
+      B = s ? 8.5 : 11,
       zo = s ? 18 : 23,
       E = s ? W / 2 - 84 : m ? W / 2 - 84 : Math.min(W / 2 - 96, 500);
     const P = (t, r) => [cx + Math.cos(t) * r * a, cy - Math.sin(t) * r * b];
@@ -130,30 +142,38 @@
         }
         return now.map((p, j) => {
           const [x, y] = at(len.findIndex(l => l >= (len[N] * j) / now.length)),
+            rp = p.photo ? R : Ro,
             dx = (x - cx) / a,
             dy = (y - cy) / b,
             side = Math.abs(dy) < 0.5 || (Math.abs(dx) > 0.62 && Math.abs(dy) < 0.8),
             t = side
-              ? [x - Math.sign(dx) * (R + 9), y + 6, dx > 0 ? 'end' : 'start']
-              : [x - dx * 32, y - Math.sign(dy) * (R + (dy > 0 ? 9 : 20)), 'middle'],
+              ? [x - Math.sign(dx) * (rp + 9), y + 6, dx > 0 ? 'end' : 'start']
+              : [x - dx * 32, y - Math.sign(dy) * (rp + (dy > 0 ? 9 : 20)), 'middle'],
             l = t[0] - wide(p) * { start: 0, middle: 0.5, end: 1 }[t[2]];
           return { p, x, y, t, l, r: l + wide(p) };
         });
       },
-      middle = W >= 1000 ? [{ l: cx - 124, r: cx + 100, t: [0, 332], h: 84 }] : [],
+      middle = W >= 1000 ? [{ l: cx - 124, r: cx + 100, t: [0, 332], h: 96 }] : [],
+      // how far names reach into each other or into the text in the middle, in pixels
       touching = L =>
-        [...L, ...middle].filter((q, i, M) =>
-          M.some(
-            (n, j) => j > i && Math.abs(n.t[1] - q.t[1]) < (n.h || (s ? 21 : 26)) && n.l < q.r + 6 && q.l < n.r + 6,
-          ),
-        ).length,
+        [...L, ...middle].reduce(
+          (sum, q, i, M) =>
+            M.slice(i + 1).reduce(
+              (sum, n) =>
+                n.l < q.r + 6 && q.l < n.r + 6
+                  ? sum + Math.max(0, (n.h || (s ? 21 : 26)) - Math.abs(n.t[1] - q.t[1]))
+                  : sum,
+              sum,
+            ),
+          0,
+        ),
       sets = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8].map(k => places(1.32 + 0.05 * k)),
       best = Math.min(...sets.map(touching));
     sets.find(L => touching(L) === best).forEach(({ p, x, y, t }) => {
       o += wrap(
         p,
         'tc-p in',
-        `<circle class="tc-halo" cx="${x}" cy="${y}" r="${R + 4}"/><circle class="tc-disc" cx="${x}" cy="${y}" r="${R}"/>${icon(p.degree, x, y, z)}<text x="${t[0]}" y="${t[1]}" text-anchor="${t[2]}">${p.first}</text>`,
+        `${p.photo ? photo(p, x, y, R, B, cx, cy) : disc(x, y, Ro) + icon(p.degree, x, y, z)}<text x="${t[0]}" y="${t[1]}" text-anchor="${t[2]}">${p.first}</text>`,
       );
     });
     plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="The team as a limit cycle">${o}</svg>`;

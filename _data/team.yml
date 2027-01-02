@@ -4,6 +4,7 @@
 #
 # - name: Full Name
 #   first: Name                     # as it stands in the drawing
+#   photo: name.webp                # square picture in assets/images/team; may be left out, then the icon stands alone
 #   degree: phd                     # postdoc, phd, msc or bsc; decides the icon
 #   topic: Topic or title of the thesis
 #   role: Doctoral candidate, with R. Tóth
@@ -12,6 +13,7 @@
 now:
   - name: Anil Alan
     first: Anil
+    photo: anil.webp
     degree: postdoc
     topic: Macroscopic control
     role: Postdoctoral researcher, with S. Haesaert
@@ -19,6 +21,7 @@ now:
 
   - name: Javi Olucha
     first: Javi
+    photo: javi.webp
     degree: phd
     topic: Online model surrogation for nonlinear and parameter-varying systems
     role: Doctoral candidate, with R. Tóth
@@ -26,11 +29,13 @@ now:
 
   - name: Rens Gijbers
     first: Rens
+    photo: rens.webp
     degree: msc
     role: Master’s student
 
   - name: Julius Krebbekx
     first: Julius
+    photo: julius.webp
     degree: phd
     topic: Performance shaping for nonlinear control systems
     role: Doctoral candidate, with R. Tóth
@@ -38,6 +43,7 @@ now:
 
   - name: Shiyuan Piao
     first: Shiyuan
+    photo: shiyuan.webp
     degree: phd
     topic: Physics-guided learning and control
     role: Doctoral candidate, with R. Tóth
@@ -45,6 +51,7 @@ now:
 
   - name: Martijn de Bij
     first: Martijn
+    photo: martijn.webp
     degree: phd
     topic: Real-time density estimation of plasma profiles in tokamaks
     role: Doctoral candidate, with M. van Berkel

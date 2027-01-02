@@ -31,11 +31,13 @@ Every list begins with a short explanation and an empty example to copy.
 
 If something is wrong in a list, GitHub sends an email that the build failed, and the website stays as it was. The name of a missing file `STOP-...` in the message says what is wrong, for example `STOP-unknown-block-in-publications.yml`.
 
-## Three examples
+## Four examples
 
 **A new paper.** Copy the example on top of `_data/publications.yml`, fill it in, and put it at its place in the list, newest first. The line `blocks:` decides which blocks of the research programme show it. A new coauthor appears in the network automatically.
 
 **A student graduates.** In `_data/team.yml`, move the lines of the student from `now:` to the top of `graduated:`, and change `topic`, `role` and `link` to those of the thesis.
+
+**A picture of a team member.** Put a square picture (176 pixels or more, the head near the upper edge) in `assets/images/team/`, and add `photo: name.webp` to the person in `_data/team.yml`. Without this line the icon of the degree stands alone. The pictures have no background of their own. Photographs of Javi, Julius and Shiyuan: Vincent van den Hoogen, for TU/e.
 
 **A new partner.** Put the logo in `assets/logos/`, describe it in `_data/partners.yml`, and add its name to `partners:` of the block in `_data/blocks.yml`. The logo then stands in the diagram and in the block.
 
@@ -53,7 +55,7 @@ assets/css/       the looks, one file per section
 assets/js/        the behavior, one file per section
   drawings/       the moving drawings, one file per block; kit.js is shared
 assets/fonts/     Helvetica (TeX Gyre Heros) and its license
-assets/images/    portrait and figures
+assets/images/    portrait and figures; team/ has the small pictures of the team
 assets/logos/     logos and coins; "on-light" stands on a light ground, "on-dark" on a dark ground
 archive/          the earlier website and its tools; not part of the website
 ```
