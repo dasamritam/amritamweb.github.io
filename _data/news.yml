@@ -2,8 +2,8 @@
 # To add news, put it on top; older news may stay in the list.
 #
 # - date: Jan 2027                  # month in three letters and year
-#   news: What has happened          # upper half of the flap, best under 40 characters
-#   detail: Where, when, with whom   # lower half of the flap, best under 50 characters
+#   news: What has happened          # upper half of the flap, best under 30 characters
+#   detail: Where, when, with whom   # lower half of the flap, best under 45 characters
 
 - date: Dec 2026
   news: New papers at IEEE CDC
