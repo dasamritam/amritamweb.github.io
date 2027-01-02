@@ -222,7 +222,6 @@
   background: var(--card);
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  backdrop-filter: blur(20px);
   opacity: 0;
   transform: translateY(6px) scale(0.98);
   transition:
