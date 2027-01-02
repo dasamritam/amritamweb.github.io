@@ -117,7 +117,7 @@
       );
     });
     o += `<path class="tc-loop" d="${line(t => P(t, rho(t)), 0, 2 * PI, 420)}Z"/>`;
-    // equal distances along the cycle, clockwise; the first place moves a little where two names would touch
+    // equal distances along the cycle, clockwise; the first place moves along the cycle until no name touches another one or the text in the middle
     const N = 900,
       wide = p => p.first.length * (s ? 7.6 : 10.4),
       places = first => {
@@ -140,11 +140,14 @@
           return { p, x, y, t, l, r: l + wide(p) };
         });
       },
+      middle = W >= 1000 ? [{ l: cx - 124, r: cx + 100, t: [0, 332], h: 84 }] : [],
       touching = L =>
-        L.filter((q, i) =>
-          L.some((n, j) => j > i && Math.abs(n.t[1] - q.t[1]) < (s ? 21 : 26) && n.l < q.r + 6 && q.l < n.r + 6),
+        [...L, ...middle].filter((q, i, M) =>
+          M.some(
+            (n, j) => j > i && Math.abs(n.t[1] - q.t[1]) < (n.h || (s ? 21 : 26)) && n.l < q.r + 6 && q.l < n.r + 6,
+          ),
         ).length,
-      sets = [0, 1, -1, 2, -2, 3, -3, 4, -4].map(k => places(1.32 + 0.05 * k)),
+      sets = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8].map(k => places(1.32 + 0.05 * k)),
       best = Math.min(...sets.map(touching));
     sets.find(L => touching(L) === best).forEach(({ p, x, y, t }) => {
       o += wrap(
