@@ -129,7 +129,7 @@
   }).observe(document.getElementById('hero'));
 
   // ── the corners ──
-  // the corners of the opening: pointing at a title or its point opens the card and plays the animation; on a touch screen the first tap opens the card, the next one leads to the item
+  // the corners of the opening: pointing at a title or its point opens the card and plays the animation; on a touch screen a tap on a title opens the card, a tap on the card leads to the item, a tap anywhere else closes it
   const corners = [...document.querySelectorAll('.t-node')],
     hero = document.querySelector('.hero-id');
   // the titles, and the name on a small screen, that the open card would cut
@@ -145,6 +145,7 @@
     corners.forEach(m => m.classList.toggle('covered', !!n && m !== n && cut(m.querySelector('.t-node-inner'))));
     hero.classList.toggle('covered', !!n && [...hero.children].some(cut));
   };
+  const show = new Map();
   corners.forEach(n => {
     const cv = n.querySelector('.t-card-img'),
       card = Drawings.mount(cv, cv.dataset.drawing, { playing: false });
@@ -155,6 +156,7 @@
       card.play(on);
       cover(corners.find(m => m.classList.contains('up')));
     };
+    show.set(n, set);
     n.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') set(true);
     });
@@ -177,8 +179,35 @@
         set(true);
       }
     });
-    document.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' && !n.contains(e.target)) set(false);
-    });
   });
+
+  // a touch outside the open card closes it and does nothing else, except on another title, a link or a button
+  let quiet = 0; // no click counts before this time
+  window.addEventListener(
+    'pointerdown',
+    e => {
+      quiet = 0;
+      const open = corners.find(m => m.classList.contains('up'));
+      if (e.pointerType === 'mouse' || !open) return;
+      const on = el => {
+        const r = el.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      };
+      if (on(open.querySelector('.t-card'))) return;
+      const other = corners.some(m => m !== open && !m.classList.contains('covered') && on(m.querySelector('.t-node-inner')));
+      if (!other && !document.elementFromPoint(e.clientX, e.clientY)?.closest('a, button')) quiet = e.timeStamp + 1000;
+      show.get(open)(false);
+    },
+    true,
+  );
+  window.addEventListener(
+    'click',
+    e => {
+      if (e.timeStamp > quiet) return;
+      quiet = 0;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    true,
+  );
 })();
