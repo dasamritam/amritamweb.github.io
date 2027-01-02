@@ -6,14 +6,14 @@
     calm = matchMedia('(prefers-reduced-motion: reduce)'),
     N = 48,
     M = 240,
-    ROWS = 16,
-    DT = 0.234;
+    ROWS = 10,
+    DT = 0.375;
   let g,
     W = 0,
-    H = 0,
-    gap = 5, // between two lines
-    top = 50, // first line
-    A = 44, // height of the waves
+    H = 107,
+    gap = 3, // between two lines
+    top = 18, // first line
+    A = 15, // height of the waves
     rows = [],
     now = 0,
     t0 = null,
@@ -84,13 +84,8 @@
   const size = () => {
     const w = box.clientWidth;
     if (!w || w === W) return;
-    const small = innerWidth < 760,
-      d = Math.min(2, devicePixelRatio || 1);
+    const d = Math.min(2, devicePixelRatio || 1);
     W = w;
-    gap = small ? 4.4 : 5;
-    top = small ? 38 : 50;
-    A = small ? 33 : 44;
-    H = small ? 166 : 187;
     c.width = W * d;
     c.height = H * d;
     g = c.getContext('2d');
