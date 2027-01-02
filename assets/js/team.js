@@ -117,24 +117,36 @@
       );
     });
     o += `<path class="tc-loop" d="${line(t => P(t, rho(t)), 0, 2 * PI, 420)}Z"/>`;
-    // equal distances along the cycle, clockwise
+    // equal distances along the cycle, clockwise; the first place moves a little where two names would touch
     const N = 900,
-      len = [0],
-      at = k => P(1.32 - (2 * PI * k) / N, rho(1.32 - (2 * PI * k) / N));
-    for (let k = 1; k <= N; k++) {
-      const p = at(k - 1),
-        q = at(k);
-      len.push(len[k - 1] + Math.hypot(p[0] - q[0], p[1] - q[1]));
-    }
-    now.forEach((p, j) => {
-      const k = len.findIndex(l => l >= (len[N] * j) / now.length),
-        [x, y] = at(k),
-        dx = (x - cx) / a,
-        dy = (y - cy) / b,
-        side = Math.abs(dy) < 0.5 || (Math.abs(dx) > 0.62 && Math.abs(dy) < 0.8),
-        t = side
-          ? [x - Math.sign(dx) * (R + 9), y + 6, dx > 0 ? 'end' : 'start']
-          : [x - dx * 32, y - Math.sign(dy) * (R + (dy > 0 ? 9 : 20)), 'middle'];
+      wide = p => p.first.length * (s ? 7.6 : 10.4),
+      places = first => {
+        const len = [0],
+          at = k => P(first - (2 * PI * k) / N, rho(first - (2 * PI * k) / N));
+        for (let k = 1; k <= N; k++) {
+          const p = at(k - 1),
+            q = at(k);
+          len.push(len[k - 1] + Math.hypot(p[0] - q[0], p[1] - q[1]));
+        }
+        return now.map((p, j) => {
+          const [x, y] = at(len.findIndex(l => l >= (len[N] * j) / now.length)),
+            dx = (x - cx) / a,
+            dy = (y - cy) / b,
+            side = Math.abs(dy) < 0.5 || (Math.abs(dx) > 0.62 && Math.abs(dy) < 0.8),
+            t = side
+              ? [x - Math.sign(dx) * (R + 9), y + 6, dx > 0 ? 'end' : 'start']
+              : [x - dx * 32, y - Math.sign(dy) * (R + (dy > 0 ? 9 : 20)), 'middle'],
+            l = t[0] - wide(p) * { start: 0, middle: 0.5, end: 1 }[t[2]];
+          return { p, x, y, t, l, r: l + wide(p) };
+        });
+      },
+      touching = L =>
+        L.filter((q, i) =>
+          L.some((n, j) => j > i && Math.abs(n.t[1] - q.t[1]) < (s ? 21 : 26) && n.l < q.r + 6 && q.l < n.r + 6),
+        ).length,
+      sets = [0, 1, -1, 2, -2, 3, -3, 4, -4].map(k => places(1.32 + 0.05 * k)),
+      best = Math.min(...sets.map(touching));
+    sets.find(L => touching(L) === best).forEach(({ p, x, y, t }) => {
       o += wrap(
         p,
         'tc-p in',

@@ -49,13 +49,13 @@ now:
     topic: Real-time density estimation of plasma profiles in tokamaks
     role: Doctoral candidate, with M. van Berkel
 
+
+graduated:
   - name: Tim Aarts
     first: Tim
     degree: msc
-    role: Master’s student
+    role: MSc graduate
 
-
-graduated:
   - name: Miguel Aguiar
     first: Miguel
     degree: phd
