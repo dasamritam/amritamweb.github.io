@@ -49,7 +49,7 @@
       const on = Math.min(1, now - j),
         s = 0.74 + (0.26 * j) / (ROWS - 1),
         y0 = top + gap * j,
-        x0 = W / 2 - W * 0.53 * s,
+        x0 = W / 2 - W * (0.51 + (0.1 * j) / (ROWS - 1)), // every line runs over both edges of the page
         x1 = W - x0,
         line = () => {
           g.beginPath();
@@ -115,7 +115,7 @@
   box.addEventListener('click', e => {
     if (e.target.closest('a')) return;
     const r = box.getBoundingClientRect();
-    disturb([[Math.min(0.95, Math.max(0.05, 0.5 + ((e.clientX - r.left) / r.width - 0.5) / 0.8)), 0.05, 1.4]]);
+    disturb([[Math.min(0.95, Math.max(0.05, 0.5 + ((e.clientX - r.left) / r.width - 0.5) / 1.02)), 0.05, 1.4]]);
     play();
   });
 })();
