@@ -1,12 +1,12 @@
 <section class="blk paper alt ap f-body" id="app-clin">
   <div class="container body-grid">
     <div class="body-text">
-      <h2 class="research-title">Clinical Healthcare</h2>
+      <h2 class="research-title">{% if en %}Clinical Healthcare{% else %}Klinische zorg{% endif %}</h2>
       {% include parts/logos.html block="app-clin" %}
       {% include parts/grants.html block="app-clin" %}
-      <p class="research-desc">The objective is closed-loop deep brain stimulation with automated titration of the stimulation parameters. The underlying models describe neural oscillations and spiking neurons.</p>
+      <p class="research-desc">{% if en %}The objective is closed-loop deep brain stimulation with automated titration of the stimulation parameters. The underlying models describe neural oscillations and spiking neurons.{% else %}Het doel is diepe hersenstimulatie in gesloten lus, met automatische titratie van de stimulatieparameters. De onderliggende modellen beschrijven neurale oscillaties en vurende neuronen.{% endif %}</p>
       {% include parts/links.html block="app-clin" %}
     </div>
-    <canvas class="live" data-form="dbs" role="img" aria-label="Deep brain stimulation: an electrode in the brain, a wire under the skin and a pulse generator in the chest. With stimulation the neurons stop firing in synchrony."></canvas>
+    <canvas class="live" data-form="dbs" role="img" aria-label="{% if en %}Deep brain stimulation: an electrode in the brain, a wire under the skin and a pulse generator in the chest. With stimulation the neurons stop firing in synchrony.{% else %}Diepe hersenstimulatie: een elektrode in de hersenen, een draad onder de huid en een pulsgenerator in de borst. Met stimulatie vuren de neuronen niet langer synchroon.{% endif %}"></canvas>
   </div>
 </section>

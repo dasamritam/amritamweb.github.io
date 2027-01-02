@@ -6,7 +6,7 @@ The website of Amritam Das. GitHub builds it from the files in this repository: 
 
 | To change | Open |
 |---|---|
-| News | [`_data/news.yml`](_data/news.yml), newest on top |
+| News | [`_data/news.yml`](_data/news.yml), newest on top, in English and Dutch |
 | A paper, a thesis, a prize | [`_data/publications.yml`](_data/publications.yml) |
 | A team member; somebody graduates | [`_data/team.yml`](_data/team.yml) |
 | A grant | [`_data/grants.yml`](_data/grants.yml) |
@@ -22,6 +22,16 @@ The website of Amritam Das. GitHub builds it from the files in this repository: 
 | The font | [`assets/css/fonts.css`](assets/css/fonts.css) |
 
 Every list begins with a short explanation and an empty example to copy.
+
+## English and Dutch
+
+The website exists twice, from the same files: in English at amritamdas.com and in Dutch at amritamdas.com/nl/. The switch `NL` or `EN` in the header leads from one to the other. English is the default.
+
+- **In a list** the Dutch stands directly below the English, or beside it, with `_nl` after the name: `news:` and `news_nl:`, `title:` and `title_nl:`. Where the Dutch is left out, the Dutch page shows the English.
+- **In a section or a block** both stand side by side: `{% if en %}English{% else %}Nederlands{% endif %}`. Change both.
+- **In a drawing** (`assets/js/`) they stand as `words('fuel tank', 'brandstoftank')`.
+- Words that return in the lists, such as "MSc thesis" and the months of the news, are put into Dutch by [`_data/dutch.yml`](_data/dutch.yml). A new paper or a new thesis therefore needs no Dutch.
+- Titles of papers and theses, prizes, and names of labs and grants stay in English. `&shy;` in a long Dutch word marks where it may break.
 
 ## Make a change in the browser
 
@@ -45,7 +55,9 @@ If something is wrong in a list, GitHub sends an email that the build failed, an
 ## How the source is arranged
 
 ```
-index.html        the order of the sections
+index.html        the page in English
+nl/index.html     the same page in Dutch
+_layouts/         page.html, the order of the sections, for both
 _data/            the lists: news, papers, team, grants, partners, blocks, career
 _includes/        the sections, one file each
   blocks/         the ten theory and application blocks

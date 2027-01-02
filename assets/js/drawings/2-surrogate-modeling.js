@@ -108,9 +108,9 @@
           }
         }
         if (big) {
-          label(x, 'physics-guided', 10, 18, c(C.a));
-          label(x, 'black box', w - 82, 18, c(C.hi, 0.65), 'right');
-          label(x, 'true system', w - 10, 18, c(C.hi, 0.45), 'right');
+          label(x, words('physics-guided', 'met fysica'), 10, 18, c(C.a));
+          label(x, words('black box', 'zonder fysica'), w - words(82, 104), 18, c(C.hi, 0.65), 'right');
+          label(x, words('true system', 'werkelijk systeem'), w - 10, 18, c(C.hi, 0.45), 'right');
         }
         x.globalAlpha = 1;
       },
@@ -153,7 +153,7 @@
         ];
       });
     };
-    const err = g => Math.sqrt(g.reduce((s, q, i) => s + (q[0] - f(i / M)) ** 2, 0) / (M + 1)).toFixed(2);
+    const err = g => Math.sqrt(g.reduce((s, q, i) => s + (q[0] - f(i / M)) ** 2, 0) / (M + 1)).toFixed(2).replace('.', words('.', ','));
     const update = () => {
       now = to;
       to = { p: fit('p'), b: fit('b') };

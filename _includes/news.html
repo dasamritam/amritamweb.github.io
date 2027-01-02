@@ -1,13 +1,13 @@
 <!-- the news, from _data/news.yml -->
 <section class="news" id="news" aria-labelledby="news-h">
   <div class="container">
-    <h2 class="sec-name reveal" id="news-h">News</h2>
-    <button class="flaps" id="news-flaps" type="button" aria-label="Next news" hidden></button>
+    <h2 class="sec-name reveal" id="news-h">{% if en %}News{% else %}Nieuws{% endif %}</h2>
+    <button class="flaps" id="news-flaps" type="button" aria-label="{% if en %}Next news{% else %}Volgend nieuwsbericht{% endif %}" hidden></button>
     <ul class="news-list" id="news-list">
       {%- for n in site.data.news limit: 4 -%}
       {%- assign date = n.date | append: "" | split: " " -%}
       {%- if date.size != 2 or n.news == nil or n.detail == nil -%}{%- include STOP-date-news-or-detail-missing-in-news.yml -%}{%- endif %}
-      <li><span><span>{{ date[0] }}</span> <span>{{ date[1] }}</span></span> <span><span>{{ n.news }}</span> <span>{{ n.detail }}</span></span></li>
+      <li><span><span>{% if en %}{{ date[0] }}{% else %}{% assign month = date[0] %}{{ site.data.dutch.months[month] | default: month }}{% endif %}</span> <span>{{ date[1] }}</span></span> <span><span>{% include say.html of=n field="news" %}</span> <span>{% include say.html of=n field="detail" %}</span></span></li>
       {%- endfor %}
     </ul>
   </div>

@@ -2,29 +2,29 @@
   <div class="container">
     <div class="shop-top">
       <div>
-        <h2 class="research-title">High-Performance <br>Mechatronics</h2>
+        <h2 class="research-title">{% if en %}High-Performance <br>Mechatronics{% else %}Hoogpresterende <br>mechatronica{% endif %}</h2>
         {% include parts/logos.html block="app-tech" %}
         {% include parts/grants.html block="app-tech" %}
       </div>
       <div>
-        <p class="research-desc">The position control of a DC motor with a parasitic nonlinearity is analyzed by nonlinear Bode diagrams and a nonlinear bandwidth. The states of hybrid stepper motors are estimated without an additional sensor. The flexible modes of an over-actuated motion stage are damped by a modal observer and a feedback law.</p>
+        <p class="research-desc">{% if en %}The position control of a DC motor with a parasitic nonlinearity is analyzed by nonlinear Bode diagrams and a nonlinear bandwidth. The states of hybrid stepper motors are estimated without an additional sensor. The flexible modes of an over-actuated motion stage are damped by a modal observer and a feedback law.{% else %}De positieregeling van een gelijkstroommotor met een parasitaire niet-lineariteit wordt geanalyseerd met niet-lineaire Bodediagrammen en een niet-lineaire bandbreedte. De toestanden van hybride stappenmotoren worden geschat zonder extra sensor. De flexibele modes van een overgeactueerde positioneertafel worden gedempt met een modale waarnemer en terugkoppeling.{% endif %}</p>
         {% include parts/links.html block="app-tech" %}
       </div>
     </div>
     <div class="shop">
       <figure class="m1">
-        <canvas class="live" data-form="servo" role="img" aria-label="The same position controller at a small and at a large amplitude. With friction in the motor, the position follows the reference less well at the small amplitude."></canvas>
-        <figcaption>DC motor</figcaption>
+        <canvas class="live" data-form="servo" role="img" aria-label="{% if en %}The same position controller at a small and at a large amplitude. With friction in the motor, the position follows the reference less well at the small amplitude.{% else %}Dezelfde positieregelaar bij een kleine en bij een grote amplitude. Door wrijving in de motor volgt de positie de referentie bij de kleine amplitude minder goed.{% endif %}"></canvas>
+        <figcaption>{% if en %}DC motor{% else %}Gelijkstroommotor{% endif %}</figcaption>
       </figure>
       <figure class="m2">
         <div class="research-fig cellfig">
-          <canvas data-drawing="motor" role="img" aria-label="A hybrid stepper motor. The estimated angle converges to the angle of the rotor."></canvas>
+          <canvas data-drawing="motor" role="img" aria-label="{% if en %}A hybrid stepper motor. The estimated angle converges to the angle of the rotor.{% else %}Een hybride stappenmotor. De geschatte hoek convergeert naar de hoek van de rotor.{% endif %}"></canvas>
         </div>
-        <figcaption>Hybrid stepper motor</figcaption>
+        <figcaption>{% if en %}Hybrid stepper motor{% else %}Hybride stappenmotor{% endif %}</figcaption>
       </figure>
       <figure class="m3 setup">
-        <canvas class="live" data-form="stage" role="img" aria-label="The over-actuated motion stage: a plate on three folded leaf springs in a base frame, with five actuators and three position sensors. A disturbance makes the plate vibrate in its bending modes. With active damping, the five actuators stop the vibration."></canvas>
-        <figcaption>Over-actuated motion stage</figcaption>
+        <canvas class="live" data-form="stage" role="img" aria-label="{% if en %}The over-actuated motion stage: a plate on three folded leaf springs in a base frame, with five actuators and three position sensors. A disturbance makes the plate vibrate in its bending modes. With active damping, the five actuators stop the vibration.{% else %}De overgeactueerde positioneertafel: een plaat op drie gevouwen bladveren in een basisframe, met vijf actuatoren en drie positiesensoren. Door een verstoring trilt de plaat in de buigmodes. Met actieve demping stoppen de vijf actuatoren de trilling.{% endif %}"></canvas>
+        <figcaption>{% if en %}Over-actuated motion stage{% else %}Overgeactueerde positioneertafel{% endif %}</figcaption>
       </figure>
     </div>
   </div>

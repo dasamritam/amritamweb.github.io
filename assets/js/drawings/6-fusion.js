@@ -191,10 +191,10 @@
           to('mirror', pt(0.96, -th / 2));
           to('plasma', P(0.78, -0.35, F1));
         } else {
-          say(x, 'mirror', m[0] + 20, m[1] + R + 16, c(C.hi, 0.85), 'right', 12);
+          say(x, words('mirror', 'spiegel'), m[0] + 20, m[1] + R + 16, c(C.hi, 0.85), 'right', 12);
         }
         const p = P(1, -1.5, F1);
-        say(x, 'heat transport', p[0], p[1] + (sm ? 20 : 26), c(C.a), 'center', sm ? 12 : 14);
+        say(x, words('heat transport', 'warmtetransport'), p[0], p[1] + (sm ? 20 : 26), c(C.a), 'center', sm ? 12 : 14);
       },
     };
   });

@@ -3,7 +3,7 @@
 (() => {
   const box = document.querySelector('.car');
   if (!box) return;
-  const D = JSON.parse(document.getElementById('career-data').textContent),
+  const D = words.list('career-data'),
     NS = 'http://www.w3.org/2000/svg',
     T0 = D.positions[0].from,
     T1 = D.end,
@@ -29,7 +29,7 @@
     return e;
   };
   const at = t => `--at:${(0.3 + ((t - T0) / (T1 - T0)) * RUN).toFixed(2)}s`,
-    period = ([a, b], i) => (i === X.bands.length - 1 ? `Since ${a}` : `${a} to ${b}`);
+    period = ([a, b], i) => (i === X.bands.length - 1 ? `${words('Since', 'Sinds')} ${a}` : `${a} ${words('to', 'tot')} ${b}`);
   const name = (l, x, y, s, k = 1) => {
     const a = mk('a', { href: '#' + l.id, class: 'e', style: at(l.s), 'aria-label': l.n }, s),
       g = mk('g', { class: 'g', transform: `translate(${x} ${y}) scale(${k})` }, a);
@@ -45,7 +45,7 @@
     const say = {
       role: 'group',
       'aria-label':
-        'Career from 2016 to today. Each of the four theories is a line that starts in the year in which the theory was started.',
+        words('Career from 2016 to today. Each of the four theories is a line that starts in the year in which the theory was started.', 'Loopbaan van 2016 tot vandaag. Elk van de vier theorieën is een lijn die begint in het jaar waarin aan de theorie is begonnen.'),
     };
     if (w >= 940) {
       const H = 500,

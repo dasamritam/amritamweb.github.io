@@ -1,17 +1,17 @@
 <section class="blk night ap f-line" id="app-nets">
   <div class="container line-top">
     <div>
-      <h2 class="research-title">System Diagnostics</h2>
+      <h2 class="research-title">{% if en %}System Diagnostics{% else %}Systeem&shy;diagnostiek{% endif %}</h2>
       {% include parts/logos.html block="app-nets" %}
       {% include parts/grants.html block="app-nets" %}
     </div>
     <div>
-      <p class="research-desc">Faults on a transmission line are localized from voltage and current measurements at one end of the line. The line is modeled by the telegrapher’s equation. The frequency-domain bounds hold for any number of coupled conductors.</p>
+      <p class="research-desc">{% if en %}Faults on a transmission line are localized from voltage and current measurements at one end of the line. The line is modeled by the telegrapher’s equation. The frequency-domain bounds hold for any number of coupled conductors.{% else %}Fouten in een transmissielijn worden gelokaliseerd op basis van spannings- en stroommetingen aan één uiteinde van de lijn. De lijn wordt gemodelleerd met de telegraafvergelijking. De grenzen in het frequentiedomein gelden voor elk aantal gekoppelde geleiders.{% endif %}</p>
       {% include parts/links.html block="app-nets" %}
     </div>
   </div>
-  <canvas class="live tap" data-form="wire" role="img" aria-label="A transmission line with a fault. Voltage waves travel from the fault to both ends and are reflected. Time runs downwards; the voltage and the current at the left end are plotted beside it."></canvas>
+  <canvas class="live tap" data-form="wire" role="img" aria-label="{% if en %}A transmission line with a fault. Voltage waves travel from the fault to both ends and are reflected. Time runs downwards; the voltage and the current at the left end are plotted beside it.{% else %}Een transmissielijn met een fout. Spanningsgolven lopen van de fout naar beide uiteinden en worden daar gereflecteerd. De tijd loopt naar beneden; de spanning en de stroom aan het linkeruiteinde zijn ernaast getekend.{% endif %}"></canvas>
   <div class="container">
-    <p class="hint">Computed with the telegrapher’s equation; time runs downwards. Beside it, the voltage and the current at the measured end. Select a point on the line to move the fault.</p>
+    <p class="hint">{% if en %}Computed with the telegrapher’s equation; time runs downwards. Beside it, the voltage and the current at the measured end. Select a point on the line to move the fault.{% else %}Berekend met de telegraafvergelijking; de tijd loopt naar beneden. Ernaast staan de spanning en de stroom aan het uiteinde waar wordt gemeten. Kies een punt op de lijn om de fout te verplaatsen.{% endif %}</p>
   </div>
 </section>

@@ -1,0 +1,9 @@
+{%- comment -%} One entry of a list, in the language of the page: include say.html of=b field="title" gives "title", and on the Dutch page "title_nl".
+Without an entry in Dutch the English one stands there, with the words of _data/dutch.yml in Dutch. {%- endcomment -%}
+{%- assign text = include.of[include.field] -%}
+{%- unless en -%}
+  {%- assign field_nl = include.field | append: "_nl" -%}
+  {%- if include.of[field_nl] -%}{%- assign text = include.of[field_nl] -%}
+  {%- else -%}{%- for w in site.data.dutch.words -%}{%- assign text = text | replace: w[0], w[1] -%}{%- endfor -%}{%- endif -%}
+{%- endunless -%}
+{{- text -}}

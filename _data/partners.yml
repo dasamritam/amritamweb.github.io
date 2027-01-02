@@ -7,6 +7,7 @@
 #   name                the full name, read aloud by a screen reader
 #   short               the short name for the diagram (if left out: the name)
 #   beside              words beside the logo
+#   name_nl, funder_nl  the same in Dutch, for amritamdas.com/nl/
 
 asml:
   name: ASML
@@ -29,6 +30,7 @@ differ:
 
 esa:
   name: European Space Agency
+  name_nl: Europese ruimtevaartorganisatie ESA
   short: ESA
   on_light: esa-on-light.png
   on_dark: esa-on-dark.png
@@ -37,11 +39,13 @@ esa:
 
 eu:                                     # the European Union asks for the unchanged emblem and for these words
   name: European Union
+  name_nl: Europese Unie
   on_light: eu-on-light.svg
   on_dark: eu-on-dark.svg
   height: 36
   in_diagram: 34
   funder: Funded by<br>the European Union
+  funder_nl: Gefinancierd door<br>de Europese Unie
 
 mathworks:
   name: MathWorks
@@ -66,6 +70,7 @@ noldus:
 
 radboudumc:
   name: Radboud University Medical Center
+  name_nl: Radboud universitair medisch centrum
   short: Radboudumc
   on_light: radboudumc-on-light.svg
   on_dark: radboudumc-on-dark.svg

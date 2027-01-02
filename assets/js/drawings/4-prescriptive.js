@@ -103,8 +103,8 @@
         x.lineWidth = big ? 2 : 1.6;
         x.stroke();
         if (big) {
-          label(x, 'oscillation', x1, 14, c(C.hi, 0.65), 'right');
-          label(x, 'dose', x0, h * 0.6, c(C.hi, 0.65));
+          label(x, words('oscillation', 'oscillatie'), x1, 14, c(C.hi, 0.65), 'right');
+          label(x, words('dose', 'dosis'), x0, h * 0.6, c(C.hi, 0.65));
         }
         x.globalAlpha = 1;
       },
@@ -176,8 +176,8 @@
         x.globalAlpha = gone;
         x.fillStyle = c(C.hi, 0.07);
         x.fillRect(0, ym - am * 0.3, w, am * 0.6);
-        say(x, 'target range', w - pad, ym - am * 0.3 - 9, c(C.hi, 0.7), 'right');
-        say(x, 'neural oscillation', pad, ym - am - 14, c(C.a));
+        say(x, words('target range', 'doelbereik'), w - pad, ym - am * 0.3 - 9, c(C.hi, 0.7), 'right');
+        say(x, words('neural oscillation', 'neurale oscillatie'), pad, ym - am - 14, c(C.a));
         const lp = P[P.length - 1],
           ds = P.map(q => [X(q[0]), yb - q[2] * h * 0.2]);
         line(
@@ -188,7 +188,7 @@
         );
         area(x, [...ds, [X(lp[0]), yb], [0, yb]], c(C.a, 0.14));
         line(x, ds, c(C.hot), sm ? 2.2 : 3);
-        say(x, 'dose', pad, yb - 12, c(C.hot));
+        say(x, words('dose', 'dosis'), pad, yb - 12, c(C.hot));
         if (t < T) {
           line(
             x,

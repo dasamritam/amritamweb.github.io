@@ -6,8 +6,8 @@
   <div class="stamp" id="stamp-{{ g.id }}">
     <div class="stamp-in">
       {% include parts/stamp.svg id=g.id %}
-      <span class="st-coin"><img class="on-dark" src="assets/logos/coin-{{ g.id }}-on-dark.svg" alt="" width="242" height="251" loading="lazy"><img class="on-light" src="assets/logos/coin-{{ g.id }}-on-light.svg" alt="" width="242" height="251" loading="lazy"></span>
-      <p class="st-text"><strong>{{ g.name }}</strong><span>{{ g.scheme }}</span></p>
+      <span class="st-coin"><img class="on-dark" src="/assets/logos/coin-{{ g.id }}-on-dark.svg" alt="" width="242" height="251" loading="lazy"><img class="on-light" src="/assets/logos/coin-{{ g.id }}-on-light.svg" alt="" width="242" height="251" loading="lazy"></span>
+      <p class="st-text"{% unless en %} lang="en"{% endunless %}><strong>{{ g.name }}</strong><span>{{ g.scheme }}</span></p>
     </div>
   </div>
   {%- endfor %}

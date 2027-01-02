@@ -1,21 +1,21 @@
 <section class="blk space ap f-dark" id="app-aero">
   <div class="dark-grid">
     <div class="dark-text">
-      <h2 class="research-title">Control for <br>Space Missions</h2>
+      <h2 class="research-title">{% if en %}Control for <br>Space Missions{% else %}Regeltechniek <br>voor ruimtemissies{% endif %}</h2>
       {% include parts/logos.html block="app-aero" %}
       {% include parts/grants.html block="app-aero" %}
-      <p class="research-desc">An LPV surrogate model of fuel sloshing is learned from smoothed-particle hydrodynamics simulations. It is about two orders of magnitude faster than the high-fidelity model. The achievable speed for a given accuracy is an open problem.</p>
+      <p class="research-desc">{% if en %}An LPV surrogate model of fuel sloshing is learned from smoothed-particle hydrodynamics simulations. It is about two orders of magnitude faster than the high-fidelity model. The achievable speed for a given accuracy is an open problem.{% else %}Een LPV-surrogaatmodel van het klotsen van brandstof wordt geleerd uit simulaties met smoothed-particle hydrodynamics (SPH). Het is ongeveer twee ordes van grootte sneller dan het zeer nauwkeurige simulatiemodel. Welke snelheid haalbaar is bij een gegeven nauwkeurigheid, is een open vraag.{% endif %}</p>
       {% include parts/links.html block="app-aero" %}
     </div>
     <div class="dark-fig">
-      <canvas class="live tap" data-form="slosh" role="img" aria-label="A spacecraft with a partially filled tank. After a push the fuel moves and pushes back on the spacecraft."></canvas>
-      <p class="hint">Select a point beside the spacecraft to push it.</p>
+      <canvas class="live tap" data-form="slosh" role="img" aria-label="{% if en %}A spacecraft with a partially filled tank. After a push the fuel moves and pushes back on the spacecraft.{% else %}Een ruimtevaartuig met een gedeeltelijk gevulde tank. Na een duw beweegt de brandstof, die vervolgens terugduwt tegen het ruimtevaartuig.{% endif %}"></canvas>
+      <p class="hint">{% if en %}Select a point beside the spacecraft to push it.{% else %}Kies een punt naast het ruimtevaartuig om het een duw te geven.{% endif %}</p>
     </div>
   </div>
-  <div class="race" role="img" aria-label="Computation time: the surrogate model needs about one hundredth of the time of the high-fidelity simulation">
-    <p>Computation time, high-fidelity simulation</p>
+  <div class="race" role="img" aria-label="{% if en %}Computation time: the surrogate model needs about one hundredth of the time of the high-fidelity simulation{% else %}Rekentijd: het surrogaatmodel heeft ongeveer een honderdste nodig van de tijd van de zeer nauwkeurige simulatie{% endif %}">
+    <p>{% if en %}Computation time, high-fidelity simulation{% else %}Rekentijd, zeer nauwkeurige simulatie{% endif %}</p>
     <i class="r1"></i>
-    <p>LPV surrogate model</p>
+    <p>{% if en %}LPV surrogate model{% else %}LPV-surrogaatmodel{% endif %}</p>
     <i class="r2"></i>
   </div>
 </section>

@@ -9,8 +9,8 @@
 
   <div class="hero-id">
     <h1 class="hero-name">{{ me.name }}</h1>
-    <span class="hero-role">{{ me.role }} · {{ me.field }}</span>
-    <span class="hero-inst">{{ me.university }}</span>
+    <span class="hero-role">{% include say.html of=me field="role" %} · {% include say.html of=me field="field" %}</span>
+    <span class="hero-inst">{% include say.html of=me field="university" %}</span>
   </div>
 
   <!-- the four corners, from _data/opening.yml -->
@@ -19,16 +19,16 @@
   {%- assign side = "left" %}{% if c.place contains "right" %}{% assign side = "right" %}{% endif %}
   <div class="t-node{% if side == 'right' %} right{% endif %}{% if top == '65%' %} bottom{% endif %}" style="top: {{ top }}; {{ side }}: 11%" data-target="#{{ c.block }}" tabindex="0" role="link">
     <div class="t-node-inner">
-      <span class="t-node-label">{{ c.title }}</span>
+      <span class="t-node-label">{% include say.html of=c field="title" %}</span>
       <div class="t-node-dot"></div>
     </div>
     <div class="t-card">
       <canvas class="t-card-img" data-drawing="{{ c.drawing }}" aria-hidden="true"></canvas>
       <div class="t-card-body">
-        <div class="t-card-tag">{{ c.tag }}</div>
+        <div class="t-card-tag">{% include say.html of=c field="tag" %}</div>
         <ul class="t-card-papers">
           {%- for p in c.papers %}
-          <li><span>{{ p.title | escape }}</span> <span class="t-card-venue">{{ p.venue }}</span></li>
+          <li><span{% unless en %} lang="en"{% endunless %}>{{ p.title | escape }}</span> <span class="t-card-venue">{{ p.venue }}</span></li>
           {%- endfor %}
         </ul>
       </div>
@@ -37,7 +37,7 @@
   {%- endfor %}
 
   <div class="scroll-cue">
-    <span>Scroll</span>
+    <span>{% if en %}Scroll{% else %}Scrol omlaag{% endif %}</span>
     <div class="scroll-line"></div>
   </div>
 </section>

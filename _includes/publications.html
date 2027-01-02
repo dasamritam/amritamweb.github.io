@@ -1,22 +1,22 @@
 <!-- the papers, from _data/publications.yml; assets/js/publications.js draws the network and selects -->
-{% assign me = site.data.network.me %}<section class="recent" id="recent" aria-label="Publications">
+{% assign me = site.data.network.me %}<section class="recent" id="recent" aria-label="{% if en %}Publications{% else %}Publicaties{% endif %}">
   <div class="container rec">
     <div class="rec-top">
-      <h2 class="sec-name reveal">Publications</h2>
-      <div class="rec-pick" role="group" aria-label="Which papers" hidden></div>
+      <h2 class="sec-name reveal">{% if en %}Publications{% else %}Publicaties{% endif %}</h2>
+      <div class="rec-pick" role="group" aria-label="{% if en %}Which papers{% else %}Welke publicaties{% endif %}" hidden></div>
     </div>
     <i class="rec-vh" aria-hidden="true"></i>
     {% include icons/paper-kinds.svg %}
     <div class="net-grid">
-      <div class="net-side"><svg class="net" id="net" role="group" aria-label="Network of coauthors"></svg></div>
+      <div class="net-side"><svg class="net" id="net" role="group" aria-label="{% if en %}Network of coauthors{% else %}Netwerk van medeauteurs{% endif %}"></svg></div>
       <div class="net-papers">
         <p class="rec-say" hidden></p>
         <p class="net-who" id="net-who" aria-live="polite"></p>
-        <div class="net-kind" role="group" aria-label="Kind of paper">
-          <button type="button" aria-pressed="true" data-kind="">All</button>
-          {%- for k in site.data.paper_kinds %}<button type="button" aria-pressed="false" data-kind="{{ k.id }}"><svg class="net-k" aria-hidden="true"><use href="#k-{{ k.id }}"/></svg>{{ k.name }}</button>{% endfor -%}
+        <div class="net-kind" role="group" aria-label="{% if en %}Kind of paper{% else %}Soort publicatie{% endif %}">
+          <button type="button" aria-pressed="true" data-kind="">{% if en %}All{% else %}Alle{% endif %}</button>
+          {%- for k in site.data.paper_kinds %}<button type="button" aria-pressed="false" data-kind="{{ k.id }}"><svg class="net-k" aria-hidden="true"><use href="#k-{{ k.id }}"/></svg>{% include say.html of=k field="name" %}</button>{% endfor -%}
         </div>
-        <ol class="net-list" id="net-list" tabindex="0" aria-label="Papers, newest first">
+        <ol class="net-list" id="net-list" tabindex="0" aria-label="{% if en %}Papers, newest first{% else %}Publicaties, nieuwste eerst{% endif %}">
           {%- for p in site.data.publications %}{% include parts/paper.html paper=p %}{% endfor %}
         </ol>
       </div>

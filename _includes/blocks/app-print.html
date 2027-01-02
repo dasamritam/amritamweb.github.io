@@ -1,24 +1,24 @@
 <section class="blk paper alt ap f-path" id="app-print">
   <div class="container">
-    <h2 class="research-title">Thermo-Fluidics <br>in Inkjet Printing</h2>
+    <h2 class="research-title">{% if en %}Thermo-Fluidics <br>in Inkjet Printing{% else %}Warmte- en stromings&shy;processen <br>bij inkjetprinten{% endif %}</h2>
     {% include parts/logos.html block="app-print" %}
     {% include parts/grants.html block="app-print" %}
     <div class="path-text">
       <div class="st1">
-        <h3>Printhead</h3>
-        <p>The liquid temperature is controlled with the piezoelectric element as soft sensor, without additional sensors or actuators.</p>
+        <h3>{% if en %}Printhead{% else %}Printkop{% endif %}</h3>
+        <p>{% if en %}The liquid temperature is controlled with the piezoelectric element as soft sensor, without additional sensors or actuators.{% else %}De vloeistoftemperatuur wordt geregeld met het piëzo-elektrische element als softsensor, zonder extra sensoren of actuatoren.{% endif %}</p>
       </div>
       <div class="st2">
-        <h3>Fixation unit</h3>
-        <p>A digital twin of the fixation unit models the drying of the paper. An H∞-optimal observer that estimates the paper temperature from limited sensor data is tested in simulation.</p>
+        <h3>{% if en %}Fixation unit{% else %}Fixeereenheid{% endif %}</h3>
+        <p>{% if en %}A digital twin of the fixation unit models the drying of the paper. An H∞-optimal observer that estimates the paper temperature from limited sensor data is tested in simulation.{% else %}Een digital twin van de fixeereenheid modelleert het drogen van het papier. Een <span class="nb">H∞-optimale</span> waarnemer die de papiertemperatuur schat uit beperkte sensordata, is in simulaties getest.{% endif %}</p>
       </div>
       {% include parts/links.html block="app-print" %}
       <dl class="rmse">
-        <dt>Error of the paper temperature against measurements of a commercial printer (RMSE)</dt>
-        <dd><b>1.91 °C</b> blank paper</dd>
-        <dd><b>2.08 °C</b> printed paper</dd>
+        <dt>{% if en %}Error of the paper temperature against measurements of a commercial printer (RMSE){% else %}Fout in de papiertemperatuur ten opzichte van metingen aan een commerciële printer (RMSE){% endif %}</dt>
+        <dd>{% if en %}<b>1.91 °C</b> blank paper{% else %}<b>1,91 °C</b> onbedrukt papier{% endif %}</dd>
+        <dd>{% if en %}<b>2.08 °C</b> printed paper{% else %}<b>2,08 °C</b> bedrukt papier{% endif %}</dd>
       </dl>
     </div>
   </div>
-  <canvas class="live" data-form="sheet" role="img" aria-label="Sheets of paper pass the printhead and then the hot air of the fixation unit. The paper temperature rises and the moisture of the ink decreases."></canvas>
+  <canvas class="live" data-form="sheet" role="img" aria-label="{% if en %}Sheets of paper pass the printhead and then the hot air of the fixation unit. The paper temperature rises and the moisture of the ink decreases.{% else %}Vellen papier passeren de printkop en daarna de hete lucht van de fixeereenheid. De papiertemperatuur stijgt en het vocht in de inkt neemt af.{% endif %}"></canvas>
 </section>

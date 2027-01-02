@@ -5,18 +5,18 @@
 {%- comment -%} who counts in the network: the authors; for a thesis also the promotors or the supervisor {%- endcomment -%}
 {%- assign people = p.authors -%}{%- if p.promotors -%}{%- assign people = p.authors | append: ", " | append: p.promotors -%}{%- elsif p.kind == "msc" and p.authors != site.data.network.me -%}{%- assign people = p.authors | append: ", " | append: site.data.network.me -%}{%- endif -%}
 {%- if p.network -%}{%- assign people = p.network -%}{%- endif -%}
-{%- assign title = p.title | escape -%}{%- assign page = p.link | default: p.arxiv %}
+{%- assign title = p.title | escape -%}{%- assign lang = '' -%}{%- unless en -%}{%- assign lang = ' lang="en"' -%}{%- endunless -%}{%- assign page = p.link | default: p.arxiv %}
           <li data-kind="{{ p.kind }}" data-people="{{ people | replace: ', ', '|' | escape }}" data-blocks="{{ p.blocks | join: ' ' }}"{% if p.only_in_block %} hidden{% endif %}>
             <div>
-              <svg class="net-k" role="img" aria-label="{{ kind.name }}"><use href="#k-{{ p.kind }}"/></svg>
-              {% if page %}<a class="net-t" href="{{ page }}" target="_blank" rel="noopener">{{ title }}</a>{% else %}<span class="net-t">{{ title }}</span>{% endif %}
+              <svg class="net-k" role="img" aria-label="{% include say.html of=kind field="name" %}"><use href="#k-{{ p.kind }}"/></svg>
+              {% if page %}<a class="net-t"{{ lang }} href="{{ page }}" target="_blank" rel="noopener">{{ title }}</a>{% else %}<span class="net-t"{{ lang }}>{{ title }}</span>{% endif %}
               <span class="net-a">{{ p.authors }}</span>
-              {%- if p.promotors %}<span class="net-a">Promotors: {{ p.promotors }}</span>{% endif %}
-              <span class="net-v">{{ p.venue | escape }}{% if p.accepted %}, accepted{% endif %}
-              {%- if p.prize %}<b>{{ p.prize }}</b>{% endif -%}
-              {%- if p.arxiv and p.kind != "preprint" %}<a class="net-x" href="{{ p.arxiv }}" target="_blank" rel="noopener" aria-label="arXiv preprint of {{ title }}">arXiv</a>
-              {%- elsif p.pdf %}<a class="net-x" href="{{ p.pdf }}" target="_blank" rel="noopener" aria-label="PDF of {{ title }}">PDF</a>{% endif -%}
-              {%- if p.more %}<a class="net-x only-b" href="{{ p.more.link }}" target="_blank" rel="noopener">{{ p.more.text }}</a>{% endif -%}
+              {%- if p.promotors %}<span class="net-a">{% if en %}Promotors{% else %}Promotoren{% endif %}: {{ p.promotors }}</span>{% endif %}
+              <span class="net-v">{% capture venue %}{% include say.html of=p field="venue" %}{% endcapture %}{{ venue | escape }}{% if p.accepted %}, {% if en %}accepted{% else %}geaccepteerd{% endif %}{% endif %}
+              {%- if p.prize %}<b{{ lang }}>{{ p.prize }}</b>{% endif -%}
+              {%- if p.arxiv and p.kind != "preprint" %}<a class="net-x" href="{{ p.arxiv }}" target="_blank" rel="noopener" aria-label="{% if en %}arXiv preprint of{% else %}arXiv-preprint van{% endif %} {{ title }}">arXiv</a>
+              {%- elsif p.pdf %}<a class="net-x" href="{{ p.pdf }}" target="_blank" rel="noopener" aria-label="{% if en %}PDF of{% else %}Pdf van{% endif %} {{ title }}">{% if en %}PDF{% else %}pdf{% endif %}</a>{% endif -%}
+              {%- if p.more %}<a class="net-x only-b" href="{{ p.more.link }}" target="_blank" rel="noopener">{% include say.html of=p.more field="text" %}</a>{% endif -%}
               </span>
             </div>
           </li>

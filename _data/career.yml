@@ -1,30 +1,37 @@
-# ABOUT: the roles beside the portrait, and the career drawing below it.
+# ABOUT: the roles beside the portrait, and the career drawing below it. The entries with _nl are the Dutch page.
 
 # beside the portrait
 roles:
   - since: 2023
     role: Assistant Professor
+    role_nl: Universitair docent
     at: Control Systems group, TU Eindhoven
+    at_nl: Groep Control Systems, TU Eindhoven
   - since: 2025
     role: Lead
+    role_nl: Hoofd
     at: Systems and Control for Health Lab (SynCH Lab)
   - since: 2024
     role: Affiliate PI
+    role_nl: Geaffilieerd hoofdonderzoeker (PI)
     at: Center for Care & Cure Technology Eindhoven (C3Te)
   - since: 2023
     role: Coordinator
+    role_nl: Coördinator
     at: High-Tech Systems honors track
+    at_nl: Honorstrack High-Tech Systems
   - since: 2025
     role: Associate Editor
+    role_nl: Redacteur (associate editor)
     at: European Journal of Control
 
 # the career drawing: years may have decimals, 2018.5 is the middle of 2018
 end: 2027.1                    # right end of the time axis; move it from time to time
 positions:
-  - { from: 2016, to: 2020, place: TU Eindhoven, role: PhD }
-  - { from: 2020, to: 2021, place: Cambridge, role: Research Associate }
-  - { from: 2021, to: 2023, place: KTH Stockholm, role: Postdoctoral researcher }
-  - { from: 2023,           place: TU Eindhoven, role: Assistant Professor }
+  - { from: 2016, to: 2020, place: TU Eindhoven, role: PhD, role_nl: Promovendus }
+  - { from: 2020, to: 2021, place: Cambridge, role: Research Associate, role_nl: Onderzoeker }
+  - { from: 2021, to: 2023, place: KTH Stockholm, role: Postdoctoral researcher, role_nl: Postdoctoraal onderzoeker }
+  - { from: 2023,           place: TU Eindhoven, role: Assistant Professor, role_nl: Universitair docent }
 
 # each theory is one line that starts in the year "start"; its events are points on the line
 theories:
@@ -32,19 +39,19 @@ theories:
     start: 2016
     events:
       - { year: 2018.5, title: Arizona State University, detail: PIETOOLS }
-      - { year: 2026.1, title: H∞-optimal control of PDEs, detail: IEEE TAC 2026 }
+      - { year: 2026.1, title: H∞-optimal control of PDEs, title_nl: H∞-optimale regeling van PDE’s, detail: IEEE TAC 2026 }
   - block: physics-learning
     start: 2021.15
     events:
-      - { year: 2021.15, title: Flow functions from data, detail: IFAC 2023 }
+      - { year: 2021.15, title: Flow functions from data, title_nl: Flowfuncties uit data, detail: IFAC 2023 }
       - { year: 2025.6, title: Young Author Prize, detail: IFAC LPVS 2025 }
   - block: nonlinear
     start: 2020.15
     events:
-      - { year: 2020.15, title: Mixed-feedback systems, detail: SCL 2022 }
-      - { year: 2025.95, title: Bode diagram for nonlinear systems, detail: IEEE CDC 2025 }
+      - { year: 2020.15, title: Mixed-feedback systems, title_nl: Systemen met gemengde terugkoppeling, detail: SCL 2022 }
+      - { year: 2025.95, title: Bode diagram for nonlinear systems, title_nl: Bodediagram voor niet-lineaire systemen, detail: IEEE CDC 2025 }
   - block: prescriptive
     start: 2024.3
     events:
-      - { year: 2024.3, title: C3Te, detail: Affiliate PI }
-      - { year: 2025.5, title: SynCH Lab, detail: Lead }
+      - { year: 2024.3, title: C3Te, detail: Affiliate PI, detail_nl: Geaffilieerd PI }
+      - { year: 2025.5, title: SynCH Lab, detail: Lead, detail_nl: Hoofd }

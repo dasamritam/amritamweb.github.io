@@ -121,7 +121,7 @@
           x.fillStyle = c(shut > 0.5 ? C.hot : C.hi, 0.28 + 0.72 * shut);
           x.fill();
         }
-        if (big) label(x, shut > 0.5 ? 'closed loop' : 'open loop', 10, 18, c(shut > 0.5 ? C.hot : C.hi, 0.85));
+        if (big) label(x, shut > 0.5 ? words('closed loop', 'gesloten lus') : words('open loop', 'open lus'), 10, 18, c(shut > 0.5 ? C.hot : C.hi, 0.85));
       },
     };
   });
