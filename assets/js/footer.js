@@ -6,14 +6,14 @@
     calm = matchMedia('(prefers-reduced-motion: reduce)'),
     N = 48,
     M = 240,
-    ROWS = 30,
-    DT = 0.125;
+    ROWS = 16,
+    DT = 0.234;
   let g,
     W = 0,
     H = 0,
-    gap = 8,
-    top = 124,
-    A = 104,
+    gap = 5, // between two lines
+    top = 50, // first line
+    A = 44, // height of the waves
     rows = [],
     now = 0,
     t0 = null,
@@ -69,7 +69,7 @@
   };
   const step = t => {
     t0 ??= t;
-    now = Math.min(ROWS, (t - t0) * 0.011);
+    now = Math.min(ROWS, ((t - t0) / 2700) * ROWS);
     paint();
     raf = now < ROWS ? requestAnimationFrame(step) : 0;
   };
@@ -87,10 +87,10 @@
     const small = innerWidth < 760,
       d = Math.min(2, devicePixelRatio || 1);
     W = w;
-    gap = small ? 6.6 : 8;
-    top = small ? 84 : 124;
-    A = small ? 66 : 104;
-    H = small ? 338 : 418;
+    gap = small ? 4.4 : 5;
+    top = small ? 38 : 50;
+    A = small ? 33 : 44;
+    H = small ? 166 : 187;
     c.width = W * d;
     c.height = H * d;
     g = c.getContext('2d');
