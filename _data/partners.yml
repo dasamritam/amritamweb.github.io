@@ -56,3 +56,17 @@ mi-partners:
   height: 40
   in_diagram: 38
   raise: 11%                            # the sign stands below the letters, so the logo moves up a little
+
+noldus:
+  name: Noldus Information Technology
+  short: Noldus
+  on_light: noldus-on-light.svg
+  on_dark: noldus-on-dark.svg
+  height: 25
+
+radboudumc:
+  name: Radboud University Medical Center
+  short: Radboudumc
+  on_light: radboudumc-on-light.svg
+  on_dark: radboudumc-on-dark.svg
+  height: 20
