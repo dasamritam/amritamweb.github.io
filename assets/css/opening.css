@@ -213,34 +213,40 @@
 .t-node.right .t-node-label {
   text-align: right;
 }
+/* the card: a callout; a line leads from the point to it */
+.t-node {
+  --gap: 1.5rem; /* between the title and the card */
+  --in: 1.25rem; /* from the point sideways to the card */
+  --line: rgba(var(--text-rgb), 0.75);
+  --hair: rgba(var(--text-rgb), 0.16);
+}
+.t-node.bottom {
+  --gap: 1rem;
+}
 .t-card {
   position: absolute;
-  top: calc(100% + 0.8rem);
-  left: 0;
-  width: 300px;
-  max-width: 88vw;
+  top: calc(100% + var(--gap));
+  left: var(--in);
+  width: clamp(286px, 24.3vw - 26px, 328px); /* ends before the name */
   background: var(--card);
-  box-shadow: var(--card-shadow);
-  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border: 1px solid var(--line);
   opacity: 0;
-  transform: translateY(6px) scale(0.98);
+  transform: translateY(6px);
   transition:
     opacity 0.28s ease,
     transform 0.28s ease;
   pointer-events: none;
   z-index: 30;
-  overflow: hidden;
 }
 .t-node.right .t-card {
   left: auto;
-  right: 0;
+  right: var(--in);
 }
 .t-node.bottom .t-card {
   top: auto;
-  bottom: calc(100% + 0.8rem);
-  transform: translateY(-6px) scale(0.98);
+  bottom: calc(100% + var(--gap));
+  transform: translateY(-6px);
 }
-/* an open card covers the other titles */
 .t-node.up {
   z-index: 21;
 }
@@ -250,59 +256,112 @@
   transform: none;
   pointer-events: auto;
 }
+/* the line: down from an upper point, around the title from a lower one */
+.t-node::after,
+.t-node.bottom .t-node-dot::before {
+  content: "";
+  position: absolute;
+  border: 0 solid var(--line);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.t-node.up::after,
+.t-node.bottom.up .t-node-dot::before {
+  opacity: 1;
+}
+.t-node::after {
+  left: 2px;
+  top: calc(100% - 3px);
+  width: calc(var(--in) - 2px);
+  height: calc(var(--gap) + 29px);
+  border-width: 0 0 1px 1px;
+}
+.t-node.right::after {
+  left: auto;
+  right: 2px;
+  border-width: 0 1px 1px 0;
+}
+.t-node.bottom::after {
+  left: -12px;
+  top: auto;
+  bottom: 2px;
+  width: calc(var(--in) + 12px);
+  height: calc(100% + var(--gap) + 24px);
+  border-width: 1px 0 0 1px;
+}
+.t-node.bottom.right::after {
+  left: auto;
+  right: -12px;
+  border-width: 1px 1px 0 0;
+}
+.t-node.bottom .t-node-dot::before {
+  right: 3px;
+  top: 2px;
+  width: 14px;
+  border-top-width: 1px;
+}
+.t-node.bottom.right .t-node-dot::before {
+  right: auto;
+  left: 3px;
+}
+/* what an open card would cut is hidden while it is open */
+.t-node-inner,
+.hero-id {
+  transition: opacity 0.2s ease;
+}
+.t-node.covered {
+  pointer-events: none;
+}
+.t-node.covered .t-node-inner,
+.hero-id.covered {
+  opacity: 0;
+}
 .t-card-img {
   display: block;
   width: 100%;
-  height: 200px;
+  height: clamp(118px, 24vh, 180px);
   background: none;
   --ground-rgb: var(--card-rgb);
 }
 .t-card-body {
-  padding: 1.1rem 1.2rem 1.2rem;
+  padding: 0.3rem 0.95rem 0.25rem;
 }
 .t-card-tag {
-  font-family: var(--small);
-  font-size: 0.69rem;
-  letter-spacing: 0.18em;
-  color: var(--accent);
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--text-hi);
+  padding-bottom: 0.55rem;
 }
 .t-card-papers {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
 }
 .t-card-papers li {
-  font-size: 0.71rem;
-  color: rgba(var(--text-rgb), 0.7);
-  line-height: 1.4;
-  padding-left: 0.9rem;
-  position: relative;
-}
-.t-card-papers li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-size: 0.69rem;
-  top: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--hair);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: rgba(var(--text-rgb), 0.78);
 }
 .t-card-venue {
-  font-family: var(--small);
-  font-size: 0.69rem;
+  font-size: 0.76rem;
   color: var(--accent);
-  opacity: 0.75;
-  margin-left: 0.25rem;
+  white-space: nowrap;
 }
+/* keeps the card open on the way from the title to it */
 .t-node::before {
   content: "";
   position: absolute;
-  inset: -14px -18px;
+  inset: -14px -18px calc(-1 * var(--gap) - 2px);
 }
-.t-node:not(.bottom) .t-card {
-  top: 3.6rem;
+.t-node.bottom::before {
+  inset: calc(-1 * var(--gap) - 2px) -18px -14px;
 }
 @media (max-width: 760px) {
   .t-node {
@@ -310,6 +369,9 @@
   }
   .t-node.bottom {
     top: 64% !important;
+  }
+  .t-card {
+    width: min(328px, 89vw - var(--in) - 10px);
   }
 }
 

@@ -28,7 +28,7 @@
         <div class="t-card-tag">{{ c.tag }}</div>
         <ul class="t-card-papers">
           {%- for p in c.papers %}
-          <li>{{ p.title | escape }} <span class="t-card-venue">{{ p.venue }}</span></li>
+          <li><span>{{ p.title | escape }}</span> <span class="t-card-venue">{{ p.venue }}</span></li>
           {%- endfor %}
         </ul>
       </div>
