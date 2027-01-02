@@ -37,8 +37,8 @@
   clip-path: inset(50%);
 }
 .flaps:not([hidden]) {
-  --h: 136px;
-  --pad: 30px;
+  --h: 78px;
+  --pad: 24px;
   display: grid;
   grid-template-columns: 168px 1fr;
   gap: 8px;
@@ -47,8 +47,8 @@
   padding: 0;
   border: 0;
   background: none;
-  font: 600 2.15rem/1.12 var(--sans);
-  letter-spacing: -0.02em;
+  font: 600 1.45rem/1.12 var(--sans);
+  letter-spacing: -0.015em;
   text-align: left;
   color: var(--flap-text);
   cursor: pointer;
@@ -72,7 +72,7 @@
 }
 .flap .up {
   top: 0;
-  border-radius: 9px 9px 0 0;
+  border-radius: 7px 7px 0 0;
   transform-origin: 50% 100%;
   background:
     linear-gradient(var(--flap-hinge), var(--flap-hinge)) 0 100% / 100% 1px no-repeat,
@@ -80,7 +80,7 @@
 }
 .flap .low {
   bottom: 0;
-  border-radius: 0 0 9px 9px;
+  border-radius: 0 0 7px 7px;
   transform-origin: 50% 0;
   background: linear-gradient(var(--flap-3), var(--flap-4));
 }
@@ -94,7 +94,6 @@
   display: grid;
   grid-template-rows: 50% 50%;
   font-weight: 600;
-  font-size: calc(1em * var(--fit, 1));
 }
 .flap .up b {
   top: 0;
@@ -102,17 +101,20 @@
 .flap .low b {
   bottom: 0;
 }
+.flap b > span {
+  text-wrap: balance;
+}
 .flap b > span:first-child {
   align-self: end;
-  padding-bottom: 0.38em;
-  text-wrap: balance;
+  padding-bottom: 0.3em;
+  font-size: calc(1em * var(--fit-1, 1));
 }
 .flap b > span:last-child {
   align-self: start;
-  padding-top: 0.62em;
+  padding-top: 0.45em;
   font-weight: 400;
-  font-size: 0.6em;
-  line-height: 1.25;
+  font-size: calc(0.7em * var(--fit-2, 1));
+  line-height: 1.2;
   letter-spacing: 0;
   color: var(--flap-soft);
 }
@@ -130,32 +132,32 @@
   content: "";
   position: absolute;
   z-index: 3;
-  top: calc(50% - 6px);
-  width: 4px;
-  height: 12px;
+  top: calc(50% - 4px);
+  width: 3px;
+  height: 8px;
   background: var(--ground);
 }
 .flap::before {
   left: 0;
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 2px 2px 0;
 }
 .flap::after {
   right: 0;
-  border-radius: 3px 0 0 3px;
+  border-radius: 2px 0 0 2px;
 }
 @media (max-width: 699px) {
   .news {
     padding: 5rem 0;
   }
   .flaps:not([hidden]) {
-    --h: 128px;
-    --pad: 15px;
-    grid-template-columns: 76px 1fr;
+    --h: 72px;
+    --pad: 12px;
+    grid-template-columns: 68px 1fr;
     gap: 5px;
-    font-size: 1.3rem;
+    font-size: 1.08rem;
   }
   .flap b > span:last-child {
-    font-size: 0.74em;
-    padding-top: 0.5em;
+    font-size: calc(0.82em * var(--fit-2, 1));
+    padding-top: 0.38em;
   }
 }

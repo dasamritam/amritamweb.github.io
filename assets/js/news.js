@@ -11,29 +11,29 @@
   board.hidden = false;
   board.innerHTML = '<span class="flap"><i class="up"><b></b></i><i class="low"><b></b></i></span>'.repeat(2);
   const flaps = [...board.children],
-    size = news.map(() => 1); // below 1 for a news that is too long for the flap
-  const fill = (half, text, i) => {
+    size = news.map(() => [1, 1]); // upper and lower half; below 1 for words that are too long for the flap
+  const fill = (half, text, fit = [1, 1]) => {
     half.firstChild.innerHTML = text;
-    half.firstChild.style.setProperty('--fit', size[i] ?? 1);
+    fit.forEach((k, j) => half.firstChild.style.setProperty(`--fit-${j + 1}`, k));
   };
-  const put = (flap, text, i) => [...flap.children].forEach(half => fill(half, text, i));
+  const put = (flap, text, fit) => [...flap.children].forEach(half => fill(half, text, fit));
 
   // one turn: the new words lie under the falling leaf, the leaf carries the old ones in front and the new ones at its back
-  const turn = async (flap, text, i, ms) => {
+  const turn = async (flap, text, fit, ms) => {
     const [up, low] = flap.children,
       front = up.cloneNode(true),
       back = low.cloneNode(true),
       fall = (leaf, from, to, easing) =>
         leaf.animate([from, to], { duration: ms / 2, easing, fill: 'forwards' }).finished;
-    fill(back, text, i);
+    fill(back, text, fit);
     front.style.zIndex = back.style.zIndex = 2;
     back.style.transform = 'rotateX(90deg)';
     flap.append(front, back);
-    fill(up, text, i);
+    fill(up, text, fit);
     await fall(front, { transform: 'rotateX(0)', filter: 'brightness(1)' }, { transform: 'rotateX(-90deg)', filter: 'brightness(0.6)' }, 'ease-in');
     front.remove();
     await fall(back, { transform: 'rotateX(90deg)', filter: 'brightness(1.35)' }, { transform: 'rotateX(0)', filter: 'brightness(1)' }, 'ease-out');
-    fill(low, text, i);
+    fill(low, text, fit);
     back.remove();
   };
 
@@ -59,12 +59,12 @@
     while (waiting.length) {
       const i = waiting.shift(),
         ms = waiting.length ? FAST : SLOW;
-      if (calm.matches) flaps.forEach((f, j) => put(f, news[i][j], i));
+      if (calm.matches) flaps.forEach((f, j) => put(f, news[i][j], j ? size[i] : undefined));
       else
         await Promise.all(
           flaps.map(async (f, j) => {
             if (j) await new Promise(r => setTimeout(r, ms / 8));
-            await turn(f, news[i][j], i, ms);
+            await turn(f, news[i][j], j ? size[i] : undefined, ms);
           }),
         );
     }
@@ -78,23 +78,25 @@
   };
   board.addEventListener('click', next);
 
-  // a news that is too long for its half gets smaller letters
+  // words that are too long for their half get smaller letters
   const fit = () => {
     const half = flaps[1].offsetHeight / 2,
       probe = flaps[1].cloneNode(true);
     probe.style.cssText = `position:absolute;visibility:hidden;width:${flaps[1].offsetWidth}px`;
     board.append(probe);
     news.forEach((n, i) => {
-      const fits = () => [...probe.querySelector('b').children].every(s => s.offsetHeight <= half - 6 && s.scrollWidth <= s.clientWidth + 1);
-      size[i] = 1;
-      put(probe, n[1], i);
-      while (!fits() && size[i] > 0.5) {
-        size[i] = Math.round((size[i] - 0.05) * 100) / 100;
-        put(probe, n[1], i);
-      }
+      size[i] = [1, 1];
+      [0, 1].forEach(j => {
+        const fits = () => {
+          put(probe, n[1], size[i]);
+          const s = probe.querySelector('b').children[j];
+          return s.offsetHeight <= half - 3 && s.scrollWidth <= s.clientWidth + 1;
+        };
+        while (!fits() && size[i][j] > 0.5) size[i][j] = Math.round((size[i][j] - 0.04) * 100) / 100;
+      });
     });
     probe.remove();
-    if (started && !turning) flaps.forEach((f, j) => put(f, news[goal][j], goal));
+    if (started && !turning) flaps.forEach((f, j) => put(f, news[goal][j], j ? size[goal] : undefined));
   };
   let width = 0;
   new ResizeObserver(() => {
@@ -117,6 +119,6 @@
   ).observe(board);
   if (calm.matches) {
     started = true;
-    flaps.forEach((f, j) => put(f, news[0][j], 0));
+    flaps.forEach((f, j) => put(f, news[0][j], j ? size[0] : undefined));
   }
 })();
