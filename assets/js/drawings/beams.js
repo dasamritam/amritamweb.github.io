@@ -302,7 +302,7 @@
           x.strokeStyle = c(C.hi, 0.62);
           x.lineWidth = 1.2;
           x.strokeRect(X + 0.5, Y - fs * 0.62, fs * 1.5, fs * 0.5);
-          x.font = `500 ${fs}px Inter, system-ui, sans-serif`;
+          x.font = `500 ${fs}px ${theme.font}`;
           x.fillStyle = c(C.hi, 0.72);
           x.fillText('without controller', X + fs * 1.5 + 6, Y);
         };
@@ -311,15 +311,15 @@
           ly = L[1] + (two ? -6 : 0),
           fs = two ? 12 : 18;
         x.textAlign = 'left';
-        x.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+        x.font = `600 ${fs}px ${theme.font}`;
         x.fillStyle = c(col);
         x.fillText(name, lx, ly);
         if (two) {
-          x.font = '500 10.5px Inter, system-ui, sans-serif';
+          x.font = `500 10.5px ${theme.font}`;
           x.fillStyle = c(C.hi, 0.72);
           how.forEach((q, k) => x.fillText(q, lx, ly + 13 * (k + 1)));
           if (done) {
-            x.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+            x.font = `600 ${fs}px ${theme.font}`;
             x.fillStyle = c(C.hi);
             x.fillText(state, lx, ly + 15 + 13 * how.length);
           }
@@ -330,7 +330,7 @@
             x.fillStyle = c(C.hi);
             x.fillText(state, lx + nw + 10, ly);
           }
-          x.font = '500 14px Inter, system-ui, sans-serif';
+          x.font = `500 14px ${theme.font}`;
           x.fillStyle = c(C.hi, 0.72);
           how.forEach((q, k) => x.fillText(q, lx, ly + 22 + 18 * k));
           if (i === 2) out(lx, ly + 62, 14);

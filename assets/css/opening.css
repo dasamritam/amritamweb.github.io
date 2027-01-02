@@ -38,7 +38,7 @@
 }
 .hero-role {
   display: block;
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -47,7 +47,7 @@
 }
 .hero-inst {
   display: block;
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -241,6 +241,10 @@
   bottom: calc(100% + 0.8rem);
   transform: translateY(-6px) scale(0.98);
 }
+/* an open card covers the other titles */
+.t-node.up {
+  z-index: 21;
+}
 .t-node.up .t-card,
 .t-node.bottom.up .t-card {
   opacity: 1;
@@ -258,7 +262,7 @@
   padding: 1.1rem 1.2rem 1.2rem;
 }
 .t-card-tag {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.18em;
   color: var(--accent);
@@ -287,7 +291,7 @@
   top: 0.05em;
 }
 .t-card-venue {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   color: var(--accent);
   opacity: 0.75;
@@ -323,7 +327,7 @@
   z-index: 10;
 }
 .scroll-cue span {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;

@@ -1,0 +1,27 @@
+/* FONTS: Helvetica, in its free version TeX Gyre Heros, for the whole page and for the words in the drawings.
+   The font has two weights; 300 to 500 show as regular, 600 and 700 as bold.
+   The two "override" lines put the letters at the middle of their line, as buttons and boxes need it. */
+@font-face {
+  font-family: "TeX Gyre Heros";
+  src: url("../fonts/tex-gyre-heros-regular.woff2") format("woff2");
+  font-weight: 300 500;
+  font-display: swap;
+  ascent-override: 96.9%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "TeX Gyre Heros";
+  src: url("../fonts/tex-gyre-heros-bold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+  ascent-override: 96.9%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+/* the three places where a font is chosen; at present all three are the same */
+:root {
+  --sans: "TeX Gyre Heros", Helvetica, Arial, sans-serif; /* text, and the words in the drawings */
+  --display: var(--sans); /* headings */
+  --small: var(--sans); /* small lines in capitals: header, role, labels */
+}

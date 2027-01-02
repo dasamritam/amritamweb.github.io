@@ -103,13 +103,13 @@
       t = pr(-1.36, 0, F),
       y = h - 7,
       z = w < 300 ? 12 : 13;
-    x.font = '500 11px Inter, system-ui, sans-serif';
+    x.font = `500 11px ${theme.font}`;
     x.textAlign = 'center';
     x.fillStyle = `rgba(${theme.accent},.8)`;
     x.fillText('space', s[0], s[1] + 4);
     x.fillText('time', t[0], t[1] + 4);
     // what is what: the points are the approximation, the wave is the system
-    x.font = `500 ${z}px Inter, system-ui, sans-serif`;
+    x.font = `500 ${z}px ${theme.font}`;
     x.textAlign = 'left';
     const L = x.measureText('approximation').width + 14,
       R = x.measureText('system').width + 26,

@@ -32,9 +32,6 @@
   --card: rgb(var(--card-rgb));
   --accent-dim: rgba(var(--accent-rgb), 0.25);
   --accent-faint: rgba(var(--accent-rgb), 0.08);
-  --display: "Space Grotesk", system-ui, sans-serif;
-  --sans: "Inter", system-ui, sans-serif;
-  --mono: "DM Mono", "Courier New", monospace;
   --tool-ink: #0b5f80;
   --tool-ink-rgb: 11, 95, 128;
   --ink-rgb: 16, 24, 44;

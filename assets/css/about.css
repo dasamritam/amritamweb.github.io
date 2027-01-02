@@ -63,7 +63,7 @@
   padding: 1.6rem 2rem;
 }
 .award-year {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   color: var(--text-lo);
   letter-spacing: 0.08em;

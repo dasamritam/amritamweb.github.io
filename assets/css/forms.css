@@ -165,10 +165,7 @@
 .acts button {
   min-height: 44px;
   padding: 0 1.2rem;
-  font:
-    500 0.92rem var(--body, Inter),
-    Inter,
-    sans-serif;
+  font: 500 0.92rem var(--sans);
   color: var(--light);
   background: rgb(var(--accent-rgb));
   border: 1px solid rgb(var(--accent-rgb));

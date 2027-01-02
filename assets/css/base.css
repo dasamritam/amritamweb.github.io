@@ -25,7 +25,7 @@ body {
   padding: 0 4rem;
 }
 .label {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;

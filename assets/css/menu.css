@@ -28,7 +28,7 @@ nav.scrolled {
   flex: none;
 }
 .nav-name {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   color: var(--accent);
@@ -38,7 +38,7 @@ nav.scrolled {
   flex: none;
 }
 .nav-links a {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -58,7 +58,7 @@ nav.scrolled {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.1em;
   color: var(--text-lo);

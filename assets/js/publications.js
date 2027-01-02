@@ -156,7 +156,7 @@
     for (const a in points) {
       const q = points[a],
         [x, y, s] = L.p[a];
-      pen.font = `${a === ME ? 700 : 500} ${F}px Inter, sans-serif`;
+      pen.font = `${a === ME ? 700 : 500} ${F}px ${theme.font}`;
       Object.assign(q, {
         X: x * k,
         Y: y * ky,
