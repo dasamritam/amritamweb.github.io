@@ -79,4 +79,5 @@
   title: Clinical healthcare
   note: Closed-loop deep brain stimulation
   uses: [physics-learning, nonlinear, prescriptive]
+  partners: [radboudumc, noldus]
   papers: Ongoing work, based on
