@@ -33,27 +33,27 @@
   // ── the bar and its drawing ──
   const item = t => `<a class="${cls(t)}" href="#${t.sec.id}" data-k="${t.k}">${t.svg}<span>${t.name}</span></a>`;
   const bar = el(
-    '<button class="d-bar" type="button" aria-label="The research programme as a menu" aria-expanded="false" aria-controls="d-sheet"><svg class="bulb" aria-hidden="true"><use href="#bulb"/></svg></button>',
+    `<button class="d-bar" type="button" aria-label="${words('The research programme as a menu', 'Het onderzoeksprogramma als menu')}" aria-expanded="false" aria-controls="d-sheet"><svg class="bulb" aria-hidden="true"><use href="#bulb"/></svg></button>`,
   );
   $('.nav-name').after(bar);
   const row = $('.nav-links'),
     links = $$('a', row),
     nav = $('#site-nav');
   // the second header: symbol and title of the chosen block, as they stand in the drawing
-  const second = el('<div class="b-bar" role="navigation" aria-label="Chosen block" inert><a></a></div>'),
+  const second = el(`<div class="b-bar" role="navigation" aria-label="${words('Chosen block', 'Gekozen blok')}" inert><a></a></div>`),
     chosen = $('a', second);
   nav.after(second);
   const sheet = el(
-    `<div class="d-sheet" id="d-sheet" hidden><div class="d-in"><a class="d-core" href="#manifesto">Nonlinear multi-scale and multi-physics systems and control</a><div class="d-map"><div class="d-col th"><p>Theory</p>${T.filter(
+    `<div class="d-sheet" id="d-sheet" hidden><div class="d-in"><a class="d-core" href="#manifesto">${$('.core-title').textContent}</a><div class="d-map"><div class="d-col th"><p>${words('Theory', 'Theorie')}</p>${T.filter(
       t => !t.ap,
     )
       .map(item)
-      .join('')}</div><div class="d-col ap"><p>Applications</p>${T.filter(t => t.ap)
+      .join('')}</div><div class="d-col ap"><p>${words('Applications', 'Toepassingen')}</p>${T.filter(t => t.ap)
       .map(item)
       .join('')}</div><svg aria-hidden="true"></svg></div><div class="d-more">${rest
       .slice(3)
       .map(t => `<a href="#${t.k}">${t.name}</a>`)
-      .join('')}<a href="${$('a[href^=mailto]').getAttribute('href')}">Email</a></div></div></div>`,
+      .join('')}<a href="${$('a[href^=mailto]').getAttribute('href')}">${words('Email', 'E-mail')}</a></div></div></div>`,
   );
   document.body.append(sheet);
   const m = $('.d-map', sheet),
@@ -111,8 +111,9 @@
     return (view && hit(view) ? view : rest.find(hit)) || now;
   };
   const fade = () => {
-    row.style.setProperty('--l', row.scrollLeft > 2 ? '26px' : '0px');
-    row.style.setProperty('--r', row.scrollLeft + row.clientWidth < row.scrollWidth - 2 ? '26px' : '0px');
+    const edge = innerWidth < 430 ? '14px' : '26px';
+    row.style.setProperty('--l', row.scrollLeft > 2 ? edge : '0px');
+    row.style.setProperty('--r', row.scrollLeft + row.clientWidth < row.scrollWidth - 2 ? edge : '0px');
   };
   const mid = (a, soft) => {
     if (a && row.scrollWidth > row.clientWidth + 1) {
@@ -182,7 +183,7 @@
     if (t === view) return;
     ended?.();
     view = t;
-    document.title = t ? `${t.name} | ${$('.hero-name').textContent}` : title;
+    document.title = t ? `${t.name.replaceAll('\u00ad', '')} | ${$('.hero-name').textContent}` : title;
     T.forEach(x => {
       const on = x === t;
       x.sec.classList.toggle('me', on);
@@ -380,14 +381,38 @@
     },
     { passive: true },
   );
-  show(state(history.state));
+  // the switch between English and Dutch: the choice is kept, and the other page opens at the same place, with the same block
+  $('#language').addEventListener('click', e => {
+    const a = e.currentTarget,
+      r = now.sec.getBoundingClientRect();
+    a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    try {
+      a.hreflang === 'nl' ? localStorage.setItem('language', 'nl') : localStorage.removeItem('language');
+      if (!e.metaKey && !e.ctrlKey && !e.shiftKey)
+        sessionStorage.setItem('place', JSON.stringify({ k: view?.k, id: now.sec.id, part: -r.top / r.height }));
+    } catch {
+      /* the browser keeps nothing */
+    }
+  });
+  let place = null;
+  try {
+    place = JSON.parse(sessionStorage.getItem('place'));
+    sessionStorage.removeItem('place');
+  } catch {
+    /* the page opens as usual */
+  }
+  show(state(place || history.state));
+  const same = () => {
+    const r = document.getElementById(place.id).getBoundingClientRect();
+    return r.top + scrollY + place.part * r.height;
+  };
   say();
   const first = history.state?.y,
     mine = trip,
     settle = () => {
-      if (trip === mine) scrollTo({ top: first ?? spot(), behavior: 'instant' });
+      if (trip === mine) scrollTo({ top: place ? same() : (first ?? spot()), behavior: 'instant' });
     };
-  if (first != null || location.hash) {
+  if (place || first != null || location.hash) {
     settle();
     addEventListener('load', () => requestAnimationFrame(settle));
     document.fonts?.ready.then(settle);

@@ -235,7 +235,7 @@
           [2, 6],
         );
         const fx = clamp(xf, xl + 20, w - (sm ? 30 : 60));
-        say(x, 'fault', fx + 10, yg + 18, c(C.hot), 'left', 13, 600);
+        say(x, words('fault', 'fout'), fx + 10, yg + 18, c(C.hot), 'left', 13, 600);
         // space and time
         x.imageSmoothingEnabled = true;
         x.drawImage(pic, 0, 0, N, ROWS, xl, yt, L, D);
@@ -267,9 +267,9 @@
         x.lineWidth = 2;
         x.stroke();
         if (!sm) {
-          say(x, 'voltage', pad, yt - 11, c(C.a), 'left', 12);
-          say(x, 'current', xl - 16, yt - 11, c(C.hi, 0.85), 'right', 12);
-          say(x, 'time', xl + 12, yt + D - 12, c(C.hi, 0.75));
+          say(x, words('voltage', 'spanning'), pad, yt - 11, c(C.a), 'left', 12);
+          say(x, words('current', 'stroom'), xl - 16, yt - 11, c(C.hi, 0.85), 'right', 12);
+          say(x, words('time', 'tijd'), xl + 12, yt + D - 12, c(C.hi, 0.75));
           x.save();
           line(
             x,

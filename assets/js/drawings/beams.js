@@ -98,9 +98,9 @@
     STOP = 1.1,
     LOOP = 18; // seconds: held, then slowed down so that the vibration can be followed; the unstable run is stopped at time 1.1
   const ROWS = [
-    [2, 2, Beam.T, 'Approximation', ['controller designed', 'on the approximation'], 'stable'],
-    [8, 2, STOP, 'System', ['the same controller'], 'unstable'],
-    [8, 8, Beam.T, 'System', ['controller designed', 'on the system'], 'stable'],
+    [2, 2, Beam.T, words('Approximation', 'Benadering'), [words('controller designed', 'regelaar op basis'), words('on the approximation', 'van de benadering')], words('stable', 'stabiel')],
+    [8, 2, STOP, words('System', 'Systeem'), [words('the same controller', 'dezelfde regelaar')], words('unstable', 'instabiel')],
+    [8, 8, Beam.T, words('System', 'Systeem'), [words('controller designed', 'regelaar op basis'), words('on the system', 'van het systeem')], words('stable', 'stabiel')],
   ];
   Drawings.figure(
     'guarantee',
@@ -304,7 +304,7 @@
           x.strokeRect(X + 0.5, Y - fs * 0.62, fs * 1.5, fs * 0.5);
           x.font = `500 ${fs}px ${theme.font}`;
           x.fillStyle = c(C.hi, 0.72);
-          x.fillText('without controller', X + fs * 1.5 + 6, Y);
+          x.fillText(words('without controller', 'zonder regelaar'), X + fs * 1.5 + 6, Y);
         };
         const L = pr(1, Y + wd, 0),
           lx = L[0] + (two ? 9 : 30),

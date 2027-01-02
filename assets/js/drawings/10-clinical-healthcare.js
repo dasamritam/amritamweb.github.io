@@ -149,8 +149,8 @@
           l1 = P(-1.95, 1.35),
           l2 = P(1.42, 8.2);
         line(x, [[l1[0] - 6, l1[1]], P(0.52, 1.98)], c(C.hi, 0.5), 1);
-        say(x, 'electrode', l1[0] - 12, l1[1] + 4, c(C.hi, 0.85), 'right', L);
-        say(x, 'pulse generator', l2[0], l2[1] + 5, c(C.hi, 0.85), 'right', L);
+        say(x, words('electrode', 'elektrode'), l1[0] - 12, l1[1] + 4, c(C.hi, 0.85), 'right', L);
+        say(x, words('pulse generator', 'pulsgenerator'), l2[0], l2[1] + 5, c(C.hi, 0.85), 'right', L);
       },
     };
   });

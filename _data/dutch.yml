@@ -1,0 +1,28 @@
+# WORDS THAT RETURN IN THE LISTS, for the Dutch page amritamdas.com/nl/.
+# They are put into Dutch by themselves, in every entry that has no line of its own with "_nl",
+# so a new thesis or team member needs no Dutch: "MSc thesis, TU Eindhoven 2027" becomes "Masterscriptie, TU Eindhoven 2027".
+
+words:
+  PhD thesis: Proefschrift
+  MSc thesis: Masterscriptie
+  Postdoctoral researcher: Postdoctoraal onderzoeker
+  Doctoral candidate: Promovendus
+  Master’s student: Masterstudent
+  MSc graduate: Afgestudeerd (MSc)
+  BSc graduate: Afgestudeerd (BSc)
+  ", with ": ", met "
+
+# the months of the news
+months:
+  Jan: jan
+  Feb: feb
+  Mar: mrt
+  Apr: apr
+  May: mei
+  Jun: jun
+  Jul: jul
+  Aug: aug
+  Sep: sep
+  Oct: okt
+  Nov: nov
+  Dec: dec

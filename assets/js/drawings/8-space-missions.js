@@ -254,7 +254,7 @@
         }
         x.restore();
         const sm = w < 700;
-        say(x, 'fuel tank', cx - B, cy - B - 12, c(C.a), 'left', sm ? 12 : 14);
+        say(x, words('fuel tank', 'brandstoftank'), cx - B, cy - B - 12, c(C.a), 'left', sm ? 12 : 14);
         line(
           x,
           [
@@ -274,7 +274,7 @@
           c(C.hi),
           3,
         );
-        say(x, 'sloshing force', w / 2 - 46, h - 19, c(C.hi, 0.85), 'left', sm ? 12 : 14);
+        say(x, words('sloshing force', 'klotskracht'), w / 2 - 46, h - 19, c(C.hi, 0.85), 'left', sm ? 12 : 14);
       },
     };
   });

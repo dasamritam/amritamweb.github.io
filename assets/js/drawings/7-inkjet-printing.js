@@ -145,9 +145,9 @@
         const H = sm ? 30 : 52;
         box(xp - (sm ? 20 : 34), xp + (sm ? 20 : 34), H, top);
         box(a, b, H * 0.62, top);
-        say(x, 'printhead', xp + K * 0.3, top - H - D * 0.46 - 10, c(C.hi, 0.85), 'center', sm ? 12 : 14);
-        say(x, 'hot air', (a + b) / 2 + K * 0.3, top - H * 0.62 - D * 0.46 - 10, c(C.hot), 'center', sm ? 12 : 14);
-        if (!sm) say(x, 'evaporation', w - (sm ? 10 : 28), top - H * 0.62 - D * 0.46 - 10, c(C.a), 'right', sm ? 12 : 14);
+        say(x, words('printhead', 'printkop'), xp + K * 0.3, top - H - D * 0.46 - 10, c(C.hi, 0.85), 'center', sm ? 12 : 14);
+        say(x, words('hot air', 'hete lucht'), (a + b) / 2 + K * 0.3, top - H * 0.62 - D * 0.46 - 10, c(C.hot), 'center', sm ? 12 : 14);
+        if (!sm) say(x, words('evaporation', 'verdamping'), w - (sm ? 10 : 28), top - H * 0.62 - D * 0.46 - 10, c(C.a), 'right', sm ? 12 : 14);
         // along the path
         const yb = h - 8,
           ht = h - 8 - (y0 + (sm ? 34 : 48)),
@@ -174,8 +174,8 @@
           }
         }
         const L = sm ? 12 : 14;
-        say(x, 'moisture of the ink', w * 0.205 + 4, yb - ht * 0.92 - 8, c(C.a), 'left', L);
-        say(x, 'paper temperature', w * (sm ? 0.97 : 0.885), yb - ht * 0.92 - 8, c(C.hot), 'right', L);
+        say(x, words('moisture of the ink', 'vocht in de inkt'), w * 0.205 + 4, yb - ht * 0.92 - 8, c(C.a), 'left', L);
+        say(x, words('paper temperature', 'papiertemperatuur'), w * (sm ? 0.97 : 0.885), yb - ht * 0.92 - 8, c(C.hot), 'right', L);
       },
     };
   });

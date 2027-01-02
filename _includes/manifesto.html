@@ -1,25 +1,33 @@
 <section class="manifesto" id="manifesto">
   <div class="container">
-    <h2 class="sec-name reveal">Research manifesto</h2>
+    <h2 class="sec-name reveal">{% if en %}Research manifesto{% else %}Onderzoeksmanifest{% endif %}</h2>
     <div class="box-wrap" aria-hidden="true"><canvas id="box"></canvas></div>
     <div class="manifesto-inner">
-      <span class="label reveal">Nonlinear multi-scale and multi-physics systems</span>
+      <span class="label reveal">{% if en %}Nonlinear multi-scale and multi-physics systems{% else %}Niet-lineaire multischaal- en multifysicasystemen{% endif %}</span>
       <h3 class="manifesto-heading reveal">
+        {% if en -%}
         A guarantee <span class="nb">on<br class="big"> the</span> approximation<br class="big"> <span style="color:var(--accent)">is no guarantee<br class="big"> <span class="nb">on the</span> system.</span>
+        {%- else -%}
+        Een garantie<br class="big"> <span class="nb">voor de</span> benadering<br class="big"> <span style="color:var(--accent)">is geen garantie<br class="big"> <span class="nb">voor het</span> systeem.</span>
+        {%- endif %}
       </h3>
       <blockquote class="manifesto-pull reveal">
+        {% if en -%}
         The objective is control design on the partial differential equation and the nonlinear dynamics, with stability and performance <em>proved for the system</em>.
+        {%- else -%}
+        Het doel is regelaars te ontwerpen op basis van de partiële differentiaalvergelijking en de niet-lineaire dynamica zelf, waarbij stabiliteit en prestatie <em>voor het systeem worden bewezen</em>.
+        {%- endif %}
       </blockquote>
     </div>
-    <h3 class="news-heading whole reveal">The same beam under two designs</h3>
-    <figure class="research-fig full reveal"><canvas data-drawing="guarantee" role="img" aria-label="Three clamped beams in 3D, released from a bent position. The approximation with a controller designed on two bending modes comes to rest. The beam itself with the same controller becomes unstable. The beam with a controller designed on the beam equation comes to rest. An outline shows the same beam without a controller, which keeps swinging."></canvas></figure>
+    <h3 class="news-heading whole reveal">{% if en %}The same beam under two designs{% else %}Dezelfde balk met twee regelaarontwerpen{% endif %}</h3>
+    <figure class="research-fig full reveal"><canvas data-drawing="guarantee" role="img" aria-label="{% if en %}Three clamped beams in 3D, released from a bent position. The approximation with a controller designed on two bending modes comes to rest. The beam itself with the same controller becomes unstable. The beam with a controller designed on the beam equation comes to rest. An outline shows the same beam without a controller, which keeps swinging.{% else %}Drie ingeklemde balken in 3D, losgelaten vanuit een gebogen stand. De benadering, met een regelaar die op basis van twee buigmodes is ontworpen, komt tot rust. De balk zelf wordt met dezelfde regelaar instabiel. De balk met een regelaar die op basis van de balkvergelijking is ontworpen, komt tot rust. Een omtreklijn toont dezelfde balk zonder regelaar, die blijft trillen.{% endif %}"></canvas></figure>
     <div class="manifesto-thrusts four">
       <a href="#pde-control">
         <div class="manifesto-thrust reveal">
           <span class="mthrust-num">1</span>
           <div class="mthrust-text">
-            <div class="mthrust-title">Guarantee on the PDE</div>
-            <div class="mthrust-desc">H∞-optimal control without discretization</div>
+            <div class="mthrust-title">{% if en %}Guarantee on the PDE{% else %}Garantie voor de PDE{% endif %}</div>
+            <div class="mthrust-desc">{% if en %}H∞-optimal control without discretization{% else %}H∞-optimale regeling zonder discretisatie{% endif %}</div>
           </div>
           {% include icons/pde-control.svg %}
         </div>
@@ -28,8 +36,8 @@
         <div class="manifesto-thrust reveal d1">
           <span class="mthrust-num">2</span>
           <div class="mthrust-text">
-            <div class="mthrust-title">Uncertainty of the learned model</div>
-            <div class="mthrust-desc">Quantified together with the surrogate model</div>
+            <div class="mthrust-title">{% if en %}Uncertainty of the learned model{% else %}Onzekerheid van het geleerde model{% endif %}</div>
+            <div class="mthrust-desc">{% if en %}Quantified together with the surrogate model{% else %}Samen met het surrogaatmodel gekwantificeerd{% endif %}</div>
           </div>
           {% include icons/physics-learning.svg %}
         </div>
@@ -38,8 +46,8 @@
         <div class="manifesto-thrust reveal d2">
           <span class="mthrust-num">3</span>
           <div class="mthrust-text">
-            <div class="mthrust-title">Guarantee on the nonlinear system</div>
-            <div class="mthrust-desc">Bode diagram and bandwidth without linearization</div>
+            <div class="mthrust-title">{% if en %}Guarantee on the nonlinear system{% else %}Garantie voor het niet-lineaire systeem{% endif %}</div>
+            <div class="mthrust-desc">{% if en %}Bode diagram and bandwidth without linearization{% else %}Bodediagram en bandbreedte zonder linearisatie{% endif %}</div>
           </div>
           {% include icons/nonlinear.svg %}
         </div>
@@ -48,8 +56,8 @@
         <div class="manifesto-thrust reveal d3">
           <span class="mthrust-num">4</span>
           <div class="mthrust-text">
-            <div class="mthrust-title">Guarantee on the prescribed input</div>
-            <div class="mthrust-desc">Objective: the input is computed by control theory</div>
+            <div class="mthrust-title">{% if en %}Guarantee on the prescribed input{% else %}Garantie voor het voorgeschreven ingangssignaal{% endif %}</div>
+            <div class="mthrust-desc">{% if en %}Objective: the input is computed by control theory{% else %}Doel: het ingangssignaal wordt met regeltheorie berekend{% endif %}</div>
           </div>
           {% include icons/prescriptive.svg %}
         </div>

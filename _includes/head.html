@@ -1,18 +1,28 @@
 {% assign me = site.data.profile %}<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ me.title }}</title>
-<meta name="description" content="{{ me.description }}">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>{% include say.html of=me field="title" %}</title>
+<meta name="description" content="{% include say.html of=me field="description" %}">
+<!-- the page in English and in Dutch; a visitor who chose Dutch with the switch goes there at once -->
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}/">
+<link rel="alternate" hreflang="nl" href="{{ site.url }}/nl/">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+{% if en %}<script>
+  try { if (localStorage.getItem('language') === 'nl') location.replace('/nl/' + location.hash); } catch { /* English */ }
+</script>{% endif %}
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <!-- the preview of a shared link -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ site.url }}/">
-<meta property="og:title" content="{{ me.title }}">
-<meta property="og:description" content="{{ me.share_text }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="{% if en %}en_US{% else %}nl_NL{% endif %}">
+<meta property="og:title" content="{% include say.html of=me field="title" %}">
+<meta property="og:description" content="{% include say.html of=me field="share_text" %}">
 <meta property="og:image" content="{{ site.url }}/share.png">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -23,11 +33,11 @@
 </script>
 
 <!-- fonts; chosen in assets/css/fonts.css -->
-<link rel="preload" href="assets/fonts/tex-gyre-heros-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/tex-gyre-heros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/tex-gyre-heros-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/tex-gyre-heros-bold.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- styles: fonts and colors, what the whole page shares, then one file per section -->
 {% assign styles = "fonts colors base menu opening manifesto programme blocks forms stamps publications about team news footer" | split: " " -%}
-{% for s in styles %}<link rel="stylesheet" href="assets/css/{{ s }}.css?{{ site.time | date: '%s' }}">
+{% for s in styles %}<link rel="stylesheet" href="/assets/css/{{ s }}.css?{{ site.time | date: '%s' }}">
 {% endfor -%}
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>

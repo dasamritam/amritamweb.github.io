@@ -121,7 +121,7 @@
         role: 'button',
         tabindex: a === ME ? 0 : -1,
         class: a === ME ? 'n-me' : '',
-        'aria-label': a === ME ? 'Das, all papers' : a,
+        'aria-label': a === ME ? words('Das, all papers', 'Das, alle publicaties') : a,
       },
       gp,
     );
@@ -327,7 +327,7 @@
         b.type = 'button';
         b.textContent = a;
         b.className = 'n-cur';
-        b.setAttribute('aria-label', 'Remove ' + a);
+        b.setAttribute('aria-label', words('Remove ', 'Verwijder ') + a);
         b.append(Object.assign(document.createElement('span'), { textContent: ' ×', ariaHidden: 'true' }));
         b.addEventListener('click', () => {
           chosen = chosen.filter(n => n !== a);
@@ -406,7 +406,7 @@
       };
       mk('rec-b', $(`#blocks a[href="#${id}"] svg`).outerHTML + '<span></span>', () => at(false));
       pick.querySelector('span').textContent = $(`#blocks a[href="#${id}"] span`).textContent;
-      mk('rec-a', 'All', () => at(true));
+      mk('rec-a', words('All', 'Alle'), () => at(true));
       line.textContent = b.dataset.papers || '';
     }
     for (const a in points) points[a].g.classList.toggle('n-in', !!block?.P.has(a));

@@ -7,6 +7,7 @@
 #   photo: name.webp                # square picture in assets/images/team; may be left out, then the icon stands alone
 #   degree: phd                     # postdoc, phd, msc or bsc; decides the icon
 #   topic: Topic or title of the thesis
+#   topic_nl: Topic in Dutch          # for amritamdas.com/nl/; a thesis keeps its own title. The role is put into Dutch with dutch.yml
 #   role: Doctoral candidate, with R. Tóth
 #   link: https://...               # own page or thesis; may be left out
 
@@ -16,6 +17,7 @@ now:
     photo: anil.webp
     degree: postdoc
     topic: Macroscopic control
+    topic_nl: Macroscopische regeling
     role: Postdoctoral researcher, with S. Haesaert
     link: https://research.tue.nl/p/en/persons/anil-alan
 
@@ -24,6 +26,7 @@ now:
     photo: javi.webp
     degree: phd
     topic: Online model surrogation for nonlinear and parameter-varying systems
+    topic_nl: Online surrogaatmodellering voor niet-lineaire en parametervariërende systemen
     role: Doctoral candidate, with R. Tóth
     link: https://research.tue.nl/p/en/persons/javi-olucha-delgado-2
 
@@ -38,6 +41,7 @@ now:
     photo: julius.webp
     degree: phd
     topic: Performance shaping for nonlinear control systems
+    topic_nl: Vormgeving van de prestatie van niet-lineaire regelsystemen
     role: Doctoral candidate, with R. Tóth
     link: https://research.tue.nl/p/en/persons/julius-p-j-krebbekx
 
@@ -46,6 +50,7 @@ now:
     photo: shiyuan.webp
     degree: phd
     topic: Physics-guided learning and control
+    topic_nl: Leren en regelen met fysica als leidraad
     role: Doctoral candidate, with R. Tóth
     link: https://research.tue.nl/p/en/persons/shiyuan-piao
 
@@ -54,6 +59,7 @@ now:
     photo: martijn.webp
     degree: phd
     topic: Real-time density estimation of plasma profiles in tokamaks
+    topic_nl: Realtime schatting van dichtheidsprofielen van het plasma in tokamaks
     role: Doctoral candidate, with M. van Berkel
 
 

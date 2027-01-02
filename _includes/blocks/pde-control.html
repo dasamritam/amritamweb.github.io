@@ -2,25 +2,25 @@
   <div class="container">
     <div class="chain-top">
       <div>
-        <h2 class="research-title">Infinite-Dimensional <br>Control Systems</h2>
+        <h2 class="research-title">{% if en %}Infinite-Dimensional <br>Control Systems{% else %}Oneindig&shy;dimensionale <br>regelsystemen{% endif %}</h2>
         {% include parts/logos.html block="pde-control" %}
         {% include parts/grants.html block="pde-control" %}
-        <p class="research-desc">Coupled ODE-PDE systems are represented by partial integral equations (PIEs). Stability analysis and H∞-optimal control are then formulated as convex optimization problems, without discretizing the PDE.</p>
+        <p class="research-desc">{% if en %}Coupled ODE-PDE systems are represented by partial integral equations (PIEs). Stability analysis and H∞-optimal control are then formulated as convex optimization problems, without discretizing the PDE.{% else %}Stelsels van gekoppelde gewone en partiële differentiaalvergelijkingen (ODE’s en PDE’s) worden beschreven met partiële integraalvergelijkingen (PIE’s). Stabiliteitsanalyse en <span class="nb">H∞-optimale</span> regeling worden vervolgens geformuleerd als convexe optimalisatieproblemen, zonder de PDE te discretiseren.{% endif %}</p>
         {% include parts/links.html block="pde-control" %}
       </div>
       <figure class="research-fig bare">
-        <canvas data-drawing="field" role="img" aria-label="A field on a disc. In open loop it keeps moving; in closed loop it settles to the wanted profile."></canvas>
+        <canvas data-drawing="field" role="img" aria-label="{% if en %}A field on a disc. In open loop it keeps moving; in closed loop it settles to the wanted profile.{% else %}Een veld op een schijf. In open lus blijft het bewegen; in gesloten lus komt het tot rust in het gewenste profiel.{% endif %}"></canvas>
       </figure>
     </div>
     <ol class="chain">
-      <li><span class="eq" role="img" aria-label="Partial differential equation">{% include equations/pde.svg %}</span>
-        <p>Partial differential equation, with boundary conditions</p>
+      <li><span class="eq" role="img" aria-label="{% if en %}Partial differential equation{% else %}Partiële differentiaalvergelijking{% endif %}">{% include equations/pde.svg %}</span>
+        <p>{% if en %}Partial differential equation, with boundary conditions{% else %}Partiële differentiaalvergelijking, met randvoorwaarden{% endif %}</p>
       </li>
-      <li><span class="eq" role="img" aria-label="Partial integral equation">{% include equations/pie.svg %}</span>
-        <p>Partial integral equation, without boundary conditions</p>
+      <li><span class="eq" role="img" aria-label="{% if en %}Partial integral equation{% else %}Partiële integraalvergelijking{% endif %}">{% include equations/pie.svg %}</span>
+        <p>{% if en %}Partial integral equation, without boundary conditions{% else %}Partiële integraalvergelijking, zonder randvoorwaarden{% endif %}</p>
       </li>
-      <li><span class="eq" role="img" aria-label="Linear operator inequality">{% include equations/lmi.svg %}</span>
-        <p>Convex optimization problem, here for exponential stability</p>
+      <li><span class="eq" role="img" aria-label="{% if en %}Linear operator inequality{% else %}Lineaire operatorongelijkheid{% endif %}">{% include equations/lmi.svg %}</span>
+        <p>{% if en %}Convex optimization problem, here for exponential stability{% else %}Convex optimalisatieprobleem, hier voor exponentiële stabiliteit{% endif %}</p>
       </li>
     </ol>
   </div>

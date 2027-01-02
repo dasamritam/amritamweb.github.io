@@ -7,6 +7,7 @@
 #   uses         for an application: the theories that it uses; the lines of the diagram follow from it
 #   partners     logos, by their names in partners.yml
 #   papers       words above the papers of the block (rarely needed)
+#   title_nl, short_nl, note_nl, papers_nl   the same in Dutch, for amritamdas.com/nl/; &shy; marks where a long word may break
 # Grants are in grants.yml.
 
 # ── theory ──
@@ -14,70 +15,96 @@
 - id: pde-control
   key: t1
   title: Infinite-dimensional control systems
+  title_nl: Oneindig&shy;dimensionale regel&shy;systemen
   short: Infinite-dimensional control
+  short_nl: Oneindigdimensionale regeling
   note: Partial integral equations, PIETOOLS
+  note_nl: Partiële integraalvergelijkingen, PIETOOLS
 
 - id: physics-learning
   key: t2
   title: Data-enabled and physics-guided surrogate modeling
+  title_nl: Surrogaat&shy;modellering op basis van data en fysica
   short: Surrogate modeling
+  short_nl: Surrogaatmodellering
   note: Neural operators, digital twins
+  note_nl: Neurale operatoren, digital twins
   partners: [mathworks]
 
 - id: nonlinear
   key: t3
   title: Nonlinear frequency-domain tools
+  title_nl: Niet-lineaire frequentie&shy;domein&shy;methoden
   short: Nonlinear frequency tools
+  short_nl: Niet-lineaire frequentiemethoden
   note: Scaled relative graphs
+  note_nl: Scaled relative graphs
 
 - id: prescriptive
   key: t4
   title: Prescriptive control systems
+  title_nl: Prescriptieve regel&shy;systemen
   short: Prescriptive control
+  short_nl: Prescriptieve regeling
   note: Stimulation and dose titration
+  note_nl: Stimulatie en dosistitratie
   papers: New research line, based on
+  papers_nl: Nieuwe onderzoekslijn, gebaseerd op
 
 # ── applications ──
 
 - id: app-nets
   key: nets
   title: System diagnostics
+  title_nl: Systeem&shy;diagnostiek
   note: Fault localization on power lines
+  note_nl: Foutlokalisatie in hoogspanningslijnen
   uses: [pde-control]
   partners: [asml, canon]
 
 - id: app-fusion
   key: fusion
   title: Transport phenomena in fusion reactors
+  title_nl: Transport&shy;verschijnselen in fusiereactoren
   note: Plasma, electron cyclotron mirrors
+  note_nl: Plasma, elektroncyclotronspiegels
   uses: [pde-control]
   partners: [differ]
 
 - id: app-print
   key: print
   title: Thermo-fluidics in inkjet printing
+  title_nl: Warmte- en stromings&shy;processen bij inkjetprinten
   note: Canon Production Printing
+  note_nl: Canon Production Printing
   uses: [pde-control, physics-learning]
   partners: [canon]
 
 - id: app-aero
   key: aero
   title: Control for space missions
+  title_nl: Regeltechniek voor ruimtemissies
   note: European Space Agency
+  note_nl: Europese ruimtevaartorganisatie ESA
   uses: [physics-learning]
   partners: [esa, eu]
 
 - id: app-tech
   key: tech
   title: High-performance mechatronics
+  title_nl: Hoog&shy;presterende mechatronica
   note: Motor control, motion stages
+  note_nl: Motorregeling, positioneertafels
   uses: [nonlinear]
   partners: [asml, mi-partners]
 
 - id: app-clin
   key: clin
   title: Clinical healthcare
+  title_nl: Klinische zorg
   note: Closed-loop deep brain stimulation
+  note_nl: Diepe hersenstimulatie in gesloten lus
   uses: [physics-learning, nonlinear, prescriptive]
   partners: [radboudumc, noldus]
   papers: Ongoing work, based on
+  papers_nl: Lopend onderzoek, gebaseerd op

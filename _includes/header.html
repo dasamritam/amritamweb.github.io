@@ -4,14 +4,15 @@
     <a href="#hero" class="nav-name">{{ me.short_name }}</a>
     <ul class="nav-links">
       {%- for s in me.sections %}
-      <li><a href="#{{ s.id }}">{{ s.name }}</a></li>
+      <li><a href="#{{ s.id }}">{% include say.html of=s field="name" %}</a></li>
       {%- endfor %}
     </ul>
   </div>
   <div class="nav-right">
-    <a href="{{ university.link }}" target="_blank" class="nav-icon" title="University">{% include icons/links/header-university.svg %} {{ university.name }}</a>
-    <a href="mailto:{{ me.email }}" class="nav-icon" title="Email">{% include icons/links/header-email.svg %} {{ me.email }}</a>
+    <a href="{{ university.link }}" target="_blank" class="nav-icon" title="{% if en %}University{% else %}Universiteit{% endif %}">{% include icons/links/header-university.svg %} {% include say.html of=university field="name" %}</a>
+    <a href="mailto:{{ me.email }}" class="nav-icon" title="{% if en %}Email{% else %}E-mail{% endif %}">{% include icons/links/header-email.svg %} {{ me.email }}</a>
   </div>
+  {% if en %}<a class="language" id="language" href="/nl/" lang="nl" hreflang="nl" title="Nederlands" aria-label="Nederlands">NL</a>{% else %}<a class="language" id="language" href="/" lang="en" hreflang="en" title="English" aria-label="English">EN</a>{% endif %}
   <button class="theme-switch" id="theme-switch" type="button">
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/></svg>
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>

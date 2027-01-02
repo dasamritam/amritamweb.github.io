@@ -2,7 +2,7 @@
 // The names come from _data/team.yml.
 (() => {
   const box = document.getElementById('team-cycle'),
-    { now, graduated: old } = JSON.parse(document.getElementById('team-data').textContent),
+    { now, graduated: old } = words.list('team-data'),
     people = [...now, ...old];
   const icons = {
     postdoc:
@@ -57,7 +57,7 @@
       i = people.indexOf(p),
       bx = x + Math.sign(x - cx) * R * 0.8,
       by = y + Math.sign(y - cy) * R * 0.8;
-    return `${disc(x, y, R)}<clipPath id="tc-c${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><circle class="tc-halo" cx="${x}" cy="${y}" r="${r}"/><image href="assets/images/team/${p.photo}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMin slice" clip-path="url(#tc-c${i})"/>${disc(bx, by, B, 2)}${icon(p.degree, bx, by, B * 1.45)}`;
+    return `${disc(x, y, R)}<clipPath id="tc-c${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><circle class="tc-halo" cx="${x}" cy="${y}" r="${r}"/><image href="/assets/images/team/${p.photo}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMin slice" clip-path="url(#tc-c${i})"/>${disc(bx, by, B, 2)}${icon(p.degree, bx, by, B * 1.45)}`;
   };
   const wrap = (p, c, s) => {
     const l = `class="${c}" data-i="${people.indexOf(p)}" aria-label="${esc([p.name, DEG[p.degree], p.topic].filter(Boolean).join(', '))}"`;
@@ -70,7 +70,7 @@
     Object.keys(DEG)
       .map(d => `<li><svg class="dg" viewBox="0 0 24 24" aria-hidden="true">${icons[d]}</svg>${DEG[d]}</li>`)
       .join('') +
-    '<li class="in"><i></i>In the team</li><li class="ex"><i></i>Graduated</li></ul>';
+    `<li class="in"><i></i>${words('In the team', 'In het team')}</li><li class="ex"><i></i>${words('Graduated', 'Alumni')}</li></ul>`;
   const plot = box.firstChild,
     say = plot.nextSibling;
   let w = 0,
@@ -176,7 +176,7 @@
         `${p.photo ? photo(p, x, y, R, B, cx, cy) : disc(x, y, Ro) + icon(p.degree, x, y, z)}<text x="${t[0]}" y="${t[1]}" text-anchor="${t[2]}">${p.first}</text>`,
       );
     });
-    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="The team as a limit cycle">${o}</svg>`;
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="${words('The team as a limit cycle', 'Het team als limietcyclus')}">${o}</svg>`;
     show(sel);
   };
   const show = i => {

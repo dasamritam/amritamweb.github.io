@@ -106,25 +106,25 @@
     x.font = `500 11px ${theme.font}`;
     x.textAlign = 'center';
     x.fillStyle = `rgba(${theme.accent},.8)`;
-    x.fillText('space', s[0], s[1] + 4);
-    x.fillText('time', t[0], t[1] + 4);
+    x.fillText(words('space', 'ruimte'), s[0], s[1] + 4);
+    x.fillText(words('time', 'tijd'), t[0], t[1] + 4);
     // what is what: the points are the approximation, the wave is the system
     x.font = `500 ${z}px ${theme.font}`;
     x.textAlign = 'left';
-    const L = x.measureText('approximation').width + 14,
-      R = x.measureText('system').width + 26,
+    const L = x.measureText(words('approximation', 'benadering')).width + 14,
+      R = x.measureText(words('system', 'systeem')).width + 26,
       l = (w - L - R - 22) / 2;
     x.beginPath();
     x.arc(l + 4, y - 4, 3.2, 0, 7);
     x.fillStyle = `rgba(${ink},1)`;
     x.fill();
-    x.fillText('approximation', l + 14, y);
+    x.fillText(words('approximation', 'benadering'), l + 14, y);
     x.beginPath();
     for (let i = 0; i <= 18; i++) x[i ? 'lineTo' : 'moveTo'](l + L + 22 + i, y - 4 - 3 * Math.sin((i / 18) * 6.283));
     x.strokeStyle = x.fillStyle = `rgba(${theme.accent},1)`;
     x.lineWidth = 1.8;
     x.stroke();
-    x.fillText('system', l + L + 22 + 26, y);
+    x.fillText(words('system', 'systeem'), l + L + 22 + 26, y);
   }
   addEventListener('themechange', () => {
     if (calm.matches) requestAnimationFrame(box);

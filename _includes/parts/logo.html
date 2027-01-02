@@ -1,15 +1,15 @@
 {%- comment -%} One logo of _data/partners.yml. In the diagram: include parts/logo.html id="asml" diagram=true {%- endcomment -%}
 {%- assign p = site.data.partners[include.id] -%}
 {%- unless p -%}{%- include STOP-unknown-partner-in-blocks.yml -%}{%- endunless -%}
-{%- assign h = p.height -%}{%- assign alt = p.name -%}{%- assign rest = ' loading="lazy"' -%}
-{%- if include.diagram -%}{%- assign h = p.in_diagram | default: p.height -%}{%- assign alt = p.short | default: p.name -%}{%- assign rest = '' -%}{%- endif -%}
+{%- assign h = p.height -%}{%- capture name -%}{% include say.html of=p field="name" %}{%- endcapture -%}{%- assign alt = name -%}{%- assign rest = ' loading="lazy"' -%}
+{%- if include.diagram -%}{%- assign h = p.in_diagram | default: p.height -%}{%- assign alt = p.short | default: name -%}{%- assign rest = '' -%}{%- endif -%}
 {%- if p.beside -%}{%- assign alt = '' -%}{%- endif -%}{%- if p.funder and include.diagram == nil -%}{%- assign alt = '' -%}{%- endif -%}
 {%- capture style -%}--h: {{ h }}px{% if p.raise %}; transform: translateY(-{{ p.raise }}){% endif %}{%- endcapture -%}
 {%- capture img -%}
-  {%- if p.logo -%}<img class="with" src="assets/logos/{{ p.logo }}" alt="{{ alt }}" style="{{ style }}"{{ rest }}>
-  {%- else -%}<img class="with on-dark" src="assets/logos/{{ p.on_dark }}" alt="{{ alt }}" style="{{ style }}"{{ rest }}><img class="with on-light" src="assets/logos/{{ p.on_light }}" alt="{{ alt }}" style="{{ style }}"{{ rest }}>
+  {%- if p.logo -%}<img class="with" src="/assets/logos/{{ p.logo }}" alt="{{ alt }}" style="{{ style }}"{{ rest }}>
+  {%- else -%}<img class="with on-dark" src="/assets/logos/{{ p.on_dark }}" alt="{{ alt }}" style="{{ style }}"{{ rest }}><img class="with on-light" src="/assets/logos/{{ p.on_light }}" alt="{{ alt }}" style="{{ style }}"{{ rest }}>
   {%- endif -%}
 {%- endcapture -%}
 {%- if p.beside -%}<span{% unless include.diagram %} class="with-name"{% endunless %}>{{ img }}{{ p.beside }}</span>
-{%- elsif p.funder and include.diagram == nil -%}<span class="eu-fund">{{ img }}<span>{{ p.funder }}</span></span>
+{%- elsif p.funder and include.diagram == nil -%}<span class="eu-fund">{{ img }}<span>{% include say.html of=p field="funder" %}</span></span>
 {%- else -%}{{ img }}{%- endif -%}

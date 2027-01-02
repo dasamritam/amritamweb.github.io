@@ -68,7 +68,7 @@
           line(x, [[cx, cy], at(R * 0.92, g[1])], c(C.a), 4);
           disc(x, ...at(R * 0.92, g[1]), 6, c(C.hot));
           disc(x, cx, cy, 5, c(C.hi));
-          say(x, i ? 'large amplitude' : 'small amplitude', cx, cy - R * 1.22 - 16, c(C.hi, 0.85), 'center', sm ? 12 : 14);
+          say(x, i ? words('large amplitude', 'grote amplitude') : words('small amplitude', 'kleine amplitude'), cx, cy - R * 1.22 - 16, c(C.hi, 0.85), 'center', sm ? 12 : 14);
           const p = (k, j) => s.h.map((q, m) => [x0 + W * (0.08 + (0.84 * m) / 329), h * 0.8 - q[k] * h * 0.09]);
           line(x, p(0), c(C.hi, 0.7), 1.4, [4, 5]);
           line(x, p(1), c(C.a), 2.6);
@@ -83,8 +83,8 @@
           1,
         );
         const L = sm ? 12 : 13;
-        say(x, 'reference', w * 0.04, h - 12, c(C.hi, 0.75), 'left', L);
-        say(x, 'position', w * 0.04 + (sm ? 66 : 74), h - 12, c(C.a), 'left', L);
+        say(x, words('reference', 'referentie'), w * 0.04, h - 12, c(C.hi, 0.75), 'left', L);
+        say(x, words('position', 'positie'), w * 0.04 + (sm ? 66 : 74), h - 12, c(C.a), 'left', L);
       },
     };
   });
@@ -144,7 +144,7 @@
       x.font = `500 ${Math.min(14, Math.max(12, 13 * k))}px ${theme.font}`;
       x.textAlign = 'center';
       x.fillStyle = c(C.hot);
-      x.fillText('estimated angle', w * 0.5, h * 0.47 + Math.min(w * 0.36, h * 0.33) + 30 * Math.max(1, k * 0.8));
+      x.fillText(words('estimated angle', 'geschatte hoek'), w * 0.5, h * 0.47 + Math.min(w * 0.36, h * 0.33) + 30 * Math.max(1, k * 0.8));
     }),
   );
 
@@ -636,7 +636,7 @@
             c(C.hi, H),
             null,
           );
-          say(x, 'disturbance', p0[0] + (sm ? 0 : 9), y - k * 0.15 + (sm ? -6 : 4), c(C.hi, H), sm ? 'center' : 'left', L);
+          say(x, words('disturbance', 'verstoring'), p0[0] + (sm ? 0 : 9), y - k * 0.15 + (sm ? -6 : 4), c(C.hi, H), sm ? 'center' : 'left', L);
         }
         // names
         const tag = (s, X, Y, al, to) => {
@@ -659,20 +659,20 @@
         if (!sm) {
           const xl = cx - k * 0.66,
             xr = cx + k * 0.66;
-          tag('three sensors', xr, cy - k * 0.31, 'left', [s0]);
-          tag('three flexures', xr, cy - k * 0.06, 'left', [f1]);
-          tag('five actuators', xl, cy - k * 0.06, 'right', [a3]);
-          tag('motion stage', xl, cy + k * 0.1, 'right', [st]);
-          tag('base frame', xl, cy + k * 0.24, 'right', [I(-0.12, -B, -Hb * 0.5)]);
+          tag(words('three sensors', 'drie sensoren'), xr, cy - k * 0.31, 'left', [s0]);
+          tag(words('three flexures', 'drie bladveren'), xr, cy - k * 0.06, 'left', [f1]);
+          tag(words('five actuators', 'vijf actuatoren'), xl, cy - k * 0.06, 'right', [a3]);
+          tag(words('motion stage', 'positioneertafel'), xl, cy + k * 0.1, 'right', [st]);
+          tag(words('base frame', 'basisframe'), xl, cy + k * 0.24, 'right', [I(-0.12, -B, -Hb * 0.5)]);
         } else {
-          tag('three sensors', w - 70, 22, 'center', [s0]);
-          tag('five actuators', 62, 22, 'center', [a4]);
-          tag('three flexures', w - 50, h * 0.76, 'center', [I(flex[1][0] + 0.04, flex[1][1] + 0.04, 0)]);
-          tag('base frame', 44, h * 0.76, 'center', [I(-0.16, -B, -Hb * 0.7)]);
+          tag(words('three sensors', 'drie sensoren'), w - 70, 22, 'center', [s0]);
+          tag(words('five actuators', 'vijf actuatoren'), 62, 22, 'center', [a4]);
+          tag(words('three flexures', 'drie bladveren'), w - 50, h * 0.76, 'center', [I(flex[1][0] + 0.04, flex[1][1] + 0.04, 0)]);
+          tag(words('base frame', 'basisframe'), 44, h * 0.76, 'center', [I(-0.16, -B, -Hb * 0.7)]);
         }
         say(
           x,
-          on() ? 'with active damping' : 'without active damping',
+          on() ? words('with active damping', 'met actieve demping') : words('without active damping', 'zonder actieve demping'),
           cx,
           h - 8,
           on() ? c(C.a) : c(C.hi, 0.85),

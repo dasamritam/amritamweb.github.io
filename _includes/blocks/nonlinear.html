@@ -1,17 +1,17 @@
 <section class="blk night f-dial" id="nonlinear">
   <div class="container dial-top">
     <div>
-      <h2 class="research-title">Nonlinear <br>Frequency-Domain Tools</h2>
+      <h2 class="research-title">{% if en %}Nonlinear <br>Frequency-Domain Tools{% else %}Niet-lineaire <br>frequentie&shy;domein&shy;methoden{% endif %}</h2>
       {% include parts/logos.html block="nonlinear" %}
       {% include parts/grants.html block="nonlinear" %}
     </div>
     <div>
-      <p class="research-desc">Scaled relative graphs (SRGs) extend the Nyquist diagram to nonlinear systems. Based on SRGs, a bandwidth and an amplitude-dependent Bode diagram are defined for nonlinear feedback systems.</p>
+      <p class="research-desc">{% if en %}Scaled relative graphs (SRGs) extend the Nyquist diagram to nonlinear systems. Based on SRGs, a bandwidth and an amplitude-dependent Bode diagram are defined for nonlinear feedback systems.{% else %}Scaled relative graphs (SRG’s) breiden het Nyquistdiagram uit naar niet-lineaire systemen. Op basis van SRG’s worden een bandbreedte en een amplitudeafhankelijk Bodediagram gedefinieerd voor niet-lineaire teruggekoppelde systemen.{% endif %}</p>
       {% include parts/links.html block="nonlinear" %}
     </div>
   </div>
-  <canvas class="live" data-form="bode" role="img" aria-label="Bode diagram for a chosen input amplitude, and the scaled relative graph. The resonance peak decreases with increasing input amplitude."></canvas>
+  <canvas class="live" data-form="bode" role="img" aria-label="{% if en %}Bode diagram for a chosen input amplitude, and the scaled relative graph. The resonance peak decreases with increasing input amplitude.{% else %}Bodediagram voor een gekozen ingangsamplitude, en de scaled relative graph. De resonantiepiek neemt af bij toenemende ingangsamplitude.{% endif %}"></canvas>
   <div class="container">
-    <label class="dial"><span>small</span><input id="amp" type="range" min="0" max="100" value="0" step="0.5" aria-label="Input amplitude"><span>large</span><b>input amplitude</b></label>
+    <label class="dial"><span>{% if en %}small{% else %}klein{% endif %}</span><input id="amp" type="range" min="0" max="100" value="0" step="0.5" aria-label="{% if en %}Input amplitude{% else %}Ingangsamplitude{% endif %}"><span>{% if en %}large{% else %}groot{% endif %}</span><b>{% if en %}input amplitude{% else %}ingangsamplitude{% endif %}</b></label>
   </div>
 </section>

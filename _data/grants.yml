@@ -13,9 +13,11 @@
   name: Automated surrogate modelling of complex spacecraft dynamics for efficient analysis and system design
   scheme: OSIP, Open Discovery Ideas Channel
   short: ESA grant
+  short_nl: ESA-subsidie
 
 - id: ultimate
   block: app-aero
   name: "ULTIMATE: multi-level trustworthiness to improve the adoption of hybrid artificial intelligence"
   scheme: Horizon Europe RIA, CL4-2021-HUMAN-01
   short: ULTIMATE grant
+  short_nl: ULTIMATE-subsidie

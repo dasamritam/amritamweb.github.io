@@ -118,6 +118,16 @@
     padding-inline: 1rem;
   }
 }
+@media (max-width: 345px) {
+  :lang(nl) .rec-pick {
+    gap: 0.4rem;
+  }
+  :lang(nl) .rec-pick button {
+    gap: 0.4rem;
+    padding-inline: 0.7rem;
+    font-size: 0.88rem;
+  }
+}
 
 /* ── the network ── */
 .net-grid {
@@ -396,6 +406,12 @@
   .net-kind button {
     font-size: 0.87rem;
     gap: 0.32rem;
+  }
+}
+@media (min-width: 385px) and (max-width: 420px) {
+  :lang(nl) .net-kind button {
+    font-size: 0.8rem;
+    gap: 0.25rem;
   }
 }
 @media (max-width: 384px) {

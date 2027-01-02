@@ -1,36 +1,36 @@
 <!-- the diagram, from _data/blocks.yml; assets/js/programme.js draws the lines -->
-<section class="prog" id="programme" aria-label="Research programme">
+<section class="prog" id="programme" aria-label="{% if en %}Research programme{% else %}Onderzoeksprogramma{% endif %}">
   <div class="prog-grid">
-    <h2 class="sec-name reveal">Research programme</h2>
+    <h2 class="sec-name reveal">{% if en %}Research programme{% else %}Onderzoeksprogramma{% endif %}</h2>
 
-    <h2 class="prog-lab th">Theory</h2>
+    <h2 class="prog-lab th">{% if en %}Theory{% else %}Theorie{% endif %}</h2>
     <ul class="tools">
       {%- for b in site.data.blocks %}{% unless b.uses %}
-      <li><a class="tool" href="#{{ b.id }}" data-k="{{ b.key }}"{% if b.papers %} data-papers="{{ b.papers }}"{% endif %}>
+      <li><a class="tool" href="#{{ b.id }}" data-k="{{ b.key }}"{% if b.papers %} data-papers="{% include say.html of=b field="papers" %}"{% endif %}>
         {%- include icons/{{ b.id }}.svg -%}
-        <span class="tool-name">{{ b.title }}</span><span class="tool-terms">{{ b.note }}</span>
+        <span class="tool-name">{% include say.html of=b field="title" %}</span><span class="tool-terms">{% include say.html of=b field="note" %}</span>
         {%- if b.partners %}<span class="marks">{% for partner in b.partners %}{% include parts/logo.html id=partner diagram=true %}{% endfor %}</span>{% endif -%}
       </a></li>
       {%- endunless %}{% endfor %}
     </ul>
 
     <div class="core">
-      <h2 class="core-title"><a href="#manifesto">Nonlinear multi-scale and <span class="nb">multi-physics</span> systems and control</a></h2>
+      <h2 class="core-title"><a href="#manifesto">{% if en %}Nonlinear multi-scale and <span class="nb">multi-physics</span> systems and control{% else %}Systeem- en regeltechniek voor niet-lineaire multischaal- en multifysica&shy;systemen{% endif %}</a></h2>
       <div class="core-screen"></div>
       <div class="core-read">
-        <p class="core-claim">Without discretization or linearization</p>
+        <p class="core-claim">{% if en %}Without discretization or linearization{% else %}Zonder discretisatie of linearisatie{% endif %}</p>
       </div>
     </div>
 
-    <h2 class="prog-lab ap">Applications</h2>
+    <h2 class="prog-lab ap">{% if en %}Applications{% else %}Toepassingen{% endif %}</h2>
     <ul class="doms">
       {%- for b in site.data.blocks %}{% if b.uses %}{% assign grants = site.data.grants | where: "block", b.id %}
-      <li><a class="dom" href="#{{ b.id }}" data-k="{{ b.key }}"{% if b.papers %} data-papers="{{ b.papers }}"{% endif %}>
+      <li><a class="dom" href="#{{ b.id }}" data-k="{{ b.key }}"{% if b.papers %} data-papers="{% include say.html of=b field="papers" %}"{% endif %}>
         {%- include icons/{{ b.id }}.svg -%}
-        <span><span class="dom-name">{{ b.title }}</span><span class="dom-note">{{ b.note }}</span>
+        <span><span class="dom-name">{% include say.html of=b field="title" %}</span><span class="dom-note">{% include say.html of=b field="note" %}</span>
         {%- if b.partners %}<span class="marks">{% for partner in b.partners %}{% include parts/logo.html id=partner diagram=true %}{% endfor %}</span>{% endif -%}
         </span>
-        {%- if grants.size > 0 %}<span class="coins">{% for g in grants %}<img class="on-dark" src="assets/logos/coin-{{ g.id }}-on-dark-small.webp" width="231" height="240" alt="{{ g.short }}"><img class="on-light" src="assets/logos/coin-{{ g.id }}-on-light-small.webp" width="231" height="240" alt="{{ g.short }}">{% endfor %}</span>{% endif -%}
+        {%- if grants.size > 0 %}<span class="coins">{% for g in grants %}<img class="on-dark" src="/assets/logos/coin-{{ g.id }}-on-dark-small.webp" width="231" height="240" alt="{% include say.html of=g field="short" %}"><img class="on-light" src="/assets/logos/coin-{{ g.id }}-on-light-small.webp" width="231" height="240" alt="{% include say.html of=g field="short" %}">{% endfor %}</span>{% endif -%}
       </a></li>
       {%- endif %}{% endfor %}
     </ul>

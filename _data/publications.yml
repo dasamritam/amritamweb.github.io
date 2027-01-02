@@ -437,7 +437,7 @@
   venue: ACC 2020
   link: https://doi.org/10.23919/ACC45564.2020.9147712
   arxiv: https://arxiv.org/abs/1910.01338
-  more: { text: "User manual, release 2025", link: https://doi.org/10.48550/arXiv.2101.02050 }
+  more: { text: "User manual, release 2025", text_nl: "Gebruikershandleiding, versie 2025", link: https://doi.org/10.48550/arXiv.2101.02050 }
   blocks: [pde-control]
 
 

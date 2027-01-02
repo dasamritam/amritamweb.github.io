@@ -1,10 +1,10 @@
 <section class="blk paper f-say" id="prescriptive">
   <div class="container">
-    <h2 class="research-title small">Prescriptive <br>Control Systems</h2>
+    <h2 class="research-title small">{% if en %}Prescriptive <br>Control Systems{% else %}Prescriptieve <br>regelsystemen{% endif %}</h2>
     {% include parts/logos.html block="prescriptive" %}
     {% include parts/grants.html block="prescriptive" %}
-    <p class="big">The objective is to compute the stimulation setting and the dose titration by control theory, with a guarantee, instead of by trial and error on the patient.</p>
+    <p class="big">{% if en %}The objective is to compute the stimulation setting and the dose titration by control theory, with a guarantee, instead of by trial and error on the patient.{% else %}Het doel is om de stimulatie-instelling en de dosistitratie met regeltheorie te berekenen, met een garantie, in plaats van ze proefondervindelijk bij de patiënt te bepalen.{% endif %}</p>
     {% include parts/links.html block="prescriptive" %}
   </div>
-  <canvas class="live" data-form="titration" role="img" aria-label="The dose is raised in steps until the neural oscillation stays within the target range, and is then kept constant."></canvas>
+  <canvas class="live" data-form="titration" role="img" aria-label="{% if en %}The dose is raised in steps until the neural oscillation stays within the target range, and is then kept constant.{% else %}De dosis wordt stapsgewijs verhoogd tot de neurale oscillatie binnen het doelbereik blijft, en wordt daarna constant gehouden.{% endif %}"></canvas>
 </section>

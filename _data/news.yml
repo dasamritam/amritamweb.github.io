@@ -4,15 +4,21 @@
 # - date: Jan 2027                  # month in three letters and year
 #   news: What has happened          # upper half of the flap, best under 30 characters
 #   detail: Where, when, with whom   # lower half of the flap, best under 45 characters
+#   news_nl, detail_nl               # the same in Dutch, for amritamdas.com/nl/; without them the English stands there
 
 - date: Dec 2026
   news: New papers at IEEE CDC
+  news_nl: Nieuwe artikelen op de IEEE CDC
   detail: Honolulu, 15 to 18 December
+  detail_nl: Honolulu, 15 tot en met 18 december
 
 - date: Jun 2026
   news: PhD defense of Miguel Aguiar
+  news_nl: Promotie van Miguel Aguiar
   detail: KTH Stockholm, 5 June
+  detail_nl: KTH Stockholm, 5 juni
 
 - date: Mar 2026
   news: "Award finalist: Julius Krebbekx"
+  news_nl: "Finalist: Julius Krebbekx"
   detail: Best Junior Presentation Award, Benelux Meeting

@@ -1,23 +1,28 @@
 # WHO AND WHERE: the opening, the header, the footer, and what search engines and shared links show.
+# The lines with _nl are the Dutch page.
 
 name: Amritam Das
 short_name: A. Das
 role: Assistant Professor
+role_nl: Universitair docent
 field: Control Systems
+field_nl: Regeltechniek
 university: Eindhoven University of Technology
+university_nl: Technische Universiteit Eindhoven
 group: Control Systems group, TU&nbsp;Eindhoven
+group_nl: Groep Control Systems, TU&nbsp;Eindhoven
 email: am.das@tue.nl
 photo: profile-amritam.jpeg               # in assets/images/
 
 # the sections, in the order of the header; "id" must be the id of the section on the page
 sections:
-  - { id: hero, name: Home }
-  - { id: manifesto, name: Research manifesto }
-  - { id: programme, name: Research programme }
-  - { id: recent, name: Publications }
-  - { id: about, name: About }
-  - { id: team, name: My team }
-  - { id: news, name: News }
+  - { id: hero, name: Home, name_nl: Home }
+  - { id: manifesto, name: Research manifesto, name_nl: Onderzoeksmanifest }
+  - { id: programme, name: Research programme, name_nl: Onderzoeksprogramma }
+  - { id: recent, name: Publications, name_nl: Publicaties }
+  - { id: about, name: About, name_nl: Over mij }
+  - { id: team, name: My team, name_nl: Mijn team }
+  - { id: news, name: News, name_nl: Nieuws }
 
 # the icons in the footer, after the email; the symbols are in _includes/icons/links/
 links:
@@ -25,9 +30,12 @@ links:
   - { name: ResearchGate, icon: researchgate, link: "https://www.researchgate.net/profile/Amritam-Das-2" }
   - { name: LinkedIn, icon: linkedin, link: "https://www.linkedin.com/in/amritam-das-a6b86b55/" }
   - { name: X, icon: x, link: "https://x.com/AmritamDas3" }
-  - { name: TU/e Profile, icon: university, link: "https://www.tue.nl/en/research/researchers/amritam-das" }   # also in the header
+  - { name: TU/e Profile, name_nl: TU/e-profiel, icon: university, link: "https://www.tue.nl/en/research/researchers/amritam-das" }   # also in the header
 
 # for search engines and for the preview of a shared link
 title: Amritam Das — Assistant Professor of Control Systems
+title_nl: Amritam Das — Universitair docent regeltechniek
 description: Amritam Das — Assistant Professor of Control Systems at TU Eindhoven. Physics-informed learning, control of PDEs, passivity theory, and applications from fusion to neuroengineering.
+description_nl: Amritam Das — Universitair docent regeltechniek aan de TU Eindhoven. Leren met fysische voorkennis, regeling van partiële differentiaalvergelijkingen, passiviteitstheorie en toepassingen van kernfusie tot neurotechnologie.
 share_text: "Nonlinear multi-scale and multi-physics systems and control: four theoretical tools, six application domains."
+share_text_nl: "Systeem- en regeltechniek voor niet-lineaire multischaal- en multifysicasystemen: vier theoretische methoden, zes toepassingsgebieden."

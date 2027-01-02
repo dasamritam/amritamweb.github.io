@@ -78,7 +78,7 @@
         x.strokeStyle = c(C.hi, 0.85);
         x.lineWidth = big ? 1.5 : 1.2;
         x.stroke();
-        if (big) label(x, 'input amplitude', x1, y + h * 0.15 + 18, c(C.hi, 0.65), 'right');
+        if (big) label(x, words('input amplitude', 'ingangsamplitude'), x1, y + h * 0.15 + 18, c(C.hi, 0.65), 'right');
       },
     };
   });
@@ -92,7 +92,7 @@
       t = 0,
       own = false;
     img.onload = () => d.paint();
-    img.src = 'assets/images/srg.webp';
+    img.src = '/assets/images/srg.webp';
     const tint = document.createElement('canvas');
     tint.width = 357;
     tint.height = 315;
@@ -138,8 +138,8 @@
         const pk = cur.reduce((b, v, k) => (v > cur[b] ? k : b), 0);
         disc(x, X(pk), Y(cur[pk]), sm ? 4 : 6, c(C.hot));
         const pad = sm ? 16 : Math.max(64, (w - 1052) / 2);
-        say(x, 'gain', pad, Y(cur[0]) - 12, c(C.hi, 0.75));
-        say(x, 'frequency', w - pad, h - 7, c(C.hi, 0.75), 'right');
+        say(x, words('gain', 'versterking'), pad, Y(cur[0]) - 12, c(C.hi, 0.75));
+        say(x, words('frequency', 'frequentie'), w - pad, h - 7, c(C.hi, 0.75), 'right');
         // the scaled relative graph
         const W = sm ? Math.min(150, w * 0.4) : w < 1100 ? 210 : 300,
           H = (W * 105) / 119,
@@ -170,8 +170,8 @@
           [1, '1'],
         ].forEach(([v, l]) => say(x, l, ox + v * one, y0 + H + 16, c(C.hi, 0.75), 'center', 12));
         if (!sm) {
-          say(x, 'real', x0 + W, y0 + H + 16, c(C.hi, 0.6), 'right', 12);
-          say(x, 'imaginary', x0 - 10, oy + 4, c(C.hi, 0.6), 'right', 12);
+          say(x, words('real', 'reëel'), x0 + W, y0 + H + 16, c(C.hi, 0.6), 'right', 12);
+          say(x, words('imaginary', 'imaginair'), x0 - 10, oy + 4, c(C.hi, 0.6), 'right', 12);
         }
       },
     };

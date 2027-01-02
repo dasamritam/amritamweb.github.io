@@ -478,3 +478,17 @@
     animation: none;
   }
 }
+
+/* ── Dutch: the longest title takes three lines on a phone, and its point stays level with the others ── */
+@media (max-width: 429px) {
+  :lang(nl) .t-node.right:not(.bottom) .t-node-label {
+    white-space: normal;
+    width: 8.6rem;
+    margin-top: -1.2em;
+  }
+}
+@media (max-width: 345px) {
+  :lang(nl) .t-node.right:not(.bottom) .t-node-label {
+    width: 6.6rem;
+  }
+}

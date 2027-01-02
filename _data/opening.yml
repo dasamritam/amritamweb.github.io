@@ -1,10 +1,13 @@
 # THE FOUR CORNERS OF THE OPENING: pointing at one opens its card with a small animation and two papers.
+# The lines with _nl are the Dutch page; titles of papers stay in English.
 
 - block: pde-control
   place: upper left
   title: Infinite-dimensional<br>control systems
+  title_nl: Oneindigdimensionale<br>regelsystemen
   drawing: field
   tag: Algorithms on infinite dimension
+  tag_nl: Algoritmen in oneindige dimensie
   papers:
     - { title: Dual representations & H∞ control of PDEs, venue: IEEE TAC 2026 }
     - { title: Frequency-Domain Bounds for Telegrapher's Eq., venue: IEEE TCAS-I }
@@ -12,8 +15,10 @@
 - block: physics-learning
   place: lower left
   title: Physics-guided<br>surrogate modeling
+  title_nl: Surrogaatmodellering<br>met fysica als leidraad
   drawing: surrogate
   tag: Physics as a structural prior
+  tag_nl: Fysica als structurele voorkennis
   papers:
     - { title: Learning Surrogate LPV State-Space Models, venue: CDC 2026 }
     - { title: On-the-fly Surrogation for Nonlinear Dynamics, venue: CDC 2025 }
@@ -21,8 +26,10 @@
 - block: nonlinear
   place: upper right
   title: Nonlinear<br>frequency-domain tools
+  title_nl: Niet-lineaire<br>frequentie&shy;domein&shy;methoden
   drawing: bode
   tag: Certificates for nonlinear systems
+  tag_nl: Certificaten voor niet-lineaire systemen
   papers:
     - { title: Amplitude-Dependent Bode Diagrams via SRGs, venue: IEEE L-CSS 2026 }
     - { title: Nonlinear Bandwidth & Bode via SRGs, venue: CDC 2025 }
@@ -30,8 +37,10 @@
 - block: prescriptive
   place: lower right
   title: Prescriptive<br>control systems
+  title_nl: Prescriptieve<br>regelsystemen
   drawing: rhythm
   tag: Dose titration with a guarantee
+  tag_nl: Dosistitratie met een garantie
   papers:
     - { title: Oscillations in Mixed-Feedback Systems, venue: SCL 2022 }
     - { title: Learning Flow Functions of Spiking Systems, venue: L4DC 2024 }
