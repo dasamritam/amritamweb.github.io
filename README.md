@@ -18,6 +18,7 @@ The website of Amritam Das. GitHub builds it from the files in this repository: 
 | Name, role, email, links in the footer, names of the sections | [`_data/profile.yml`](_data/profile.yml) |
 | The portrait | `assets/images/profile-amritam.jpeg` |
 | Colors, light and dark | [`assets/css/colors.css`](assets/css/colors.css) |
+| The font | [`assets/css/fonts.css`](assets/css/fonts.css) |
 
 Every list begins with a short explanation and an empty example to copy.
 
@@ -51,6 +52,7 @@ _includes/        the sections, one file each
 assets/css/       the looks, one file per section
 assets/js/        the behavior, one file per section
   drawings/       the moving drawings, one file per block; kit.js is shared
+assets/fonts/     Helvetica (TeX Gyre Heros) and its license
 assets/images/    portrait and figures
 assets/logos/     logos and coins; "on-light" stands on a light ground, "on-dark" on a dark ground
 archive/          the earlier website and its tools; not part of the website

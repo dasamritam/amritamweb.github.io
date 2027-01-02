@@ -172,7 +172,7 @@
 
 /* ── the four guarantees ── */
 .mthrust-num {
-  font-family: var(--mono);
+  font-family: var(--small);
   font-size: 0.69rem;
   letter-spacing: 0.18em;
   color: var(--accent);

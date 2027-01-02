@@ -22,13 +22,12 @@
   try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch { /* light */ }
 </script>
 
-<!-- fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&display=swap">
+<!-- fonts; chosen in assets/css/fonts.css -->
+<link rel="preload" href="assets/fonts/tex-gyre-heros-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tex-gyre-heros-bold.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- styles: the colors, what the whole page shares, then one file per section -->
-{% assign styles = "colors base menu opening manifesto programme blocks forms stamps publications about team footer" | split: " " -%}
+<!-- styles: fonts and colors, what the whole page shares, then one file per section -->
+{% assign styles = "fonts colors base menu opening manifesto programme blocks forms stamps publications about team footer" | split: " " -%}
 {% for s in styles %}<link rel="stylesheet" href="assets/css/{{ s }}.css?{{ site.time | date: '%s' }}">
 {% endfor -%}
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>

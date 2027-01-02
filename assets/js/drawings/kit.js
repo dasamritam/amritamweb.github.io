@@ -46,7 +46,7 @@ const Drawings = (() => {
     x.fill();
   };
   const say = (x, s, X, Y, col, al = 'left', size = 13, wt = 500) => {
-    x.font = `${wt} ${size}px Inter, system-ui, sans-serif`;
+    x.font = `${wt} ${size}px ${theme.font}`;
     x.textAlign = al;
     x.fillStyle = col;
     x.fillText(s, X, Y);
@@ -60,7 +60,7 @@ const Drawings = (() => {
   };
   const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(TAU * r());
   const label = (x, s, X, Y, col, align = 'left') => {
-    x.font = '500 11px Inter, system-ui, sans-serif';
+    x.font = `500 11px ${theme.font}`;
     x.textAlign = align;
     x.fillStyle = col;
     x.fillText(s, X, Y);

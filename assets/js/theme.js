@@ -3,7 +3,8 @@
 (() => {
   const root = document.documentElement,
     button = document.getElementById('theme-switch');
-  window.theme = { accent: '' }; // for the drawings that are painted on a canvas
+  // for the drawings that are painted on a canvas
+  window.theme = { accent: '', font: getComputedStyle(root).getPropertyValue('--sans').trim() };
 
   function show(name) {
     root.dataset.theme = name;

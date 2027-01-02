@@ -141,7 +141,7 @@
     'motor',
     clock(20, 8.2, (x, w, h, C, t, k) => {
       motor(x, w, h, C, t, k);
-      x.font = `500 ${Math.min(14, Math.max(12, 13 * k))}px Inter, system-ui, sans-serif`;
+      x.font = `500 ${Math.min(14, Math.max(12, 13 * k))}px ${theme.font}`;
       x.textAlign = 'center';
       x.fillStyle = c(C.hot);
       x.fillText('estimated angle', w * 0.5, h * 0.47 + Math.min(w * 0.36, h * 0.33) + 30 * Math.max(1, k * 0.8));
