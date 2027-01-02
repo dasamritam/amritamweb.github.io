@@ -1,0 +1,142 @@
+/* GRANTS: a coin in a postage stamp. The grants themselves are in _data/grants.yml */
+.grants {
+  margin-top: 1.4rem;
+  container: grants / inline-size;
+}
+.grants + .research-desc {
+  margin-top: 1.5rem;
+}
+.stamp {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 340px;
+}
+.stamp-in {
+  position: relative;
+}
+.stamp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.stamp .st-p {
+  display: none;
+}
+.st-edge {
+  fill: none;
+  stroke: rgba(var(--text-rgb), 0.8);
+  stroke-width: 1.3;
+}
+.st-line {
+  fill: none;
+  stroke: var(--second);
+  stroke-width: 0.75;
+  opacity: 0.55;
+}
+.st-shade {
+  fill: none;
+  stroke: var(--second);
+  stroke-width: 2.1;
+}
+.st-frame {
+  fill: none;
+  stroke: var(--second);
+  stroke-width: 1.5;
+}
+.st-bar {
+  fill: var(--second);
+}
+.st-coin {
+  position: absolute;
+  left: 4.46%;
+  top: 8.19%;
+  width: 45.34%;
+  line-height: 0;
+}
+.st-coin img {
+  width: 100%;
+  height: auto;
+}
+.stamp .st-coin img.on-light {
+  display: none;
+}
+[data-theme="light"] .stamp .st-coin img.on-dark {
+  display: none;
+}
+[data-theme="light"] .stamp .st-coin img.on-light {
+  display: block;
+}
+.st-text {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  color: var(--text-hi);
+}
+.st-text strong {
+  position: absolute;
+  left: 55%;
+  right: 5.2%;
+  top: 5.06%;
+  height: 78.6%;
+  display: flex;
+  align-items: center;
+  font: 600 3.72cqw/1.24 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.st-text span {
+  position: absolute;
+  left: 5%;
+  right: 5.2%;
+  bottom: 5.06%;
+  height: 11.3%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font: 600 2.95cqw/1 var(--display);
+  color: var(--ground);
+  white-space: nowrap;
+}
+.paper .stamp {
+  --second: var(--second-ink);
+  --ground: rgb(var(--ground-rgb));
+}
+.paper .stamp .st-coin img.on-dark {
+  display: none;
+}
+.paper .stamp .st-coin img.on-light {
+  display: block;
+}
+@container grants (max-width: 419px) {
+  .stamp {
+    max-width: 240px;
+  }
+  .stamp .st-l {
+    display: none;
+  }
+  .stamp .st-p {
+    display: block;
+  }
+  .st-coin {
+    left: 12.05%;
+    top: 4.81%;
+    width: 75.9%;
+  }
+  .st-text strong {
+    left: 9%;
+    right: 8%;
+    top: 61.5%;
+    height: 27%;
+    font-size: 5.25cqw;
+    line-height: 1.2;
+  }
+  .st-text span {
+    left: 5%;
+    right: 5%;
+    bottom: 3.55%;
+    height: 7.5%;
+    justify-content: center;
+    font-size: 4.25cqw;
+  }
+}

@@ -1,0 +1,10 @@
+# Settings for GitHub Pages, which builds the site after every change on the branch "main".
+url: https://amritamdas.com
+
+# not part of the website
+exclude:
+  - README.md
+  - archive
+  - Gemfile
+  - Gemfile.lock
+  - vendor

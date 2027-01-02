@@ -1,0 +1,9 @@
+<!-- the names, from _data/team.yml -->
+<section class="team" id="team" aria-labelledby="team-h">
+  <div class="container">
+    <h2 class="sec-name reveal" id="team-h">My team</h2>
+    <div class="tc" id="team-cycle"></div>
+    <script type="application/json" id="team-data">{{ site.data.team | jsonify }}</script>
+    <noscript><p>{% for p in site.data.team.now %}{{ p.name }}, {% endfor %}{% for p in site.data.team.graduated %}{{ p.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p></noscript>
+  </div>
+</section>

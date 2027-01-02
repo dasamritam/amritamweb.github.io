@@ -1,0 +1,58 @@
+# LOGOS OF PARTNERS AND FUNDERS. The files are in assets/logos/.
+# Which block shows which logo is set in blocks.yml.
+#
+#   on_light, on_dark   the logo for a light and for a dark ground; or "logo" alone, if one file suits both
+#   height              in a block, in pixels
+#   in_diagram          height in the diagram, before it is scaled down there (if left out: as height)
+#   name                the full name, read aloud by a screen reader
+#   short               the short name for the diagram (if left out: the name)
+#   beside              words beside the logo
+
+asml:
+  name: ASML
+  on_light: asml-on-light.svg
+  on_dark: asml-on-dark.svg
+  height: 32
+
+canon:
+  name: Canon Production Printing
+  short: Canon
+  logo: canon.svg
+  height: 22
+
+differ:
+  name: DIFFER, Dutch Institute for Fundamental Energy Research
+  short: DIFFER
+  on_light: differ-on-light.svg
+  on_dark: differ-on-dark.svg
+  height: 34
+
+esa:
+  name: European Space Agency
+  short: ESA
+  on_light: esa-on-light.png
+  on_dark: esa-on-dark.png
+  height: 36
+  in_diagram: 42
+
+eu:                                     # the European Union asks for the unchanged emblem and for these words
+  name: European Union
+  on_light: eu-on-light.svg
+  on_dark: eu-on-dark.svg
+  height: 36
+  in_diagram: 34
+  funder: Funded by<br>the European Union
+
+mathworks:
+  name: MathWorks
+  logo: mathworks.png
+  height: 34
+  beside: MathWorks
+
+mi-partners:
+  name: MI-Partners
+  on_light: mi-partners-on-light.svg
+  on_dark: mi-partners-on-dark.svg
+  height: 40
+  in_diagram: 38
+  raise: 11%                            # the sign stands below the letters, so the logo moves up a little

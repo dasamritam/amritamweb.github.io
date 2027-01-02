@@ -1,0 +1,177 @@
+/* FOOTER: the waves, the way to the top and the links */
+footer {
+  background: var(--ground);
+  padding: 0 0 2rem;
+  overflow: clip;
+}
+.foot-state {
+  position: relative;
+  cursor: crosshair;
+}
+.foot-state canvas {
+  display: block;
+  width: 100%;
+  height: 418px;
+}
+.foot-top {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 328px;
+  transform: translateX(-50%);
+  display: block;
+  width: 56px;
+  padding-bottom: 1.6rem;
+  color: var(--text-hi);
+  text-decoration: none;
+}
+.foot-top svg {
+  display: block;
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.foot-top .th,
+.foot-top .ap {
+  stroke: var(--accent);
+  stroke-linecap: butt;
+  fill: var(--ground);
+  transition: fill 0.2s;
+}
+.foot-top .ap {
+  stroke: var(--second);
+}
+.foot-top .up {
+  transition: stroke 0.2s;
+}
+.foot-top span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 0.84rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.foot-top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.4rem 3rem;
+}
+.foot-name {
+  font: 700 1.5rem/1.2 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--text-hi);
+  margin-bottom: 0.45rem;
+}
+.foot-role {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(var(--text-rgb), 0.84);
+}
+.foot-links {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 -12px 0 0;
+  padding: 0;
+}
+.foot-links li {
+  flex: 0 1 50px;
+  min-width: 0;
+}
+.foot-links a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  max-width: 100%;
+  height: 50px;
+  color: rgba(var(--text-rgb), 0.8);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.foot-links svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+.foot-links span {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  font-size: 0.84rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.foot-links li:last-child span {
+  left: auto;
+  right: 12px;
+  transform: none;
+}
+.foot-links a:focus-visible {
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.foot-links a:focus-visible span {
+  opacity: 1;
+}
+.foot-copy {
+  margin-top: 1.5rem;
+  font-size: 0.84rem;
+  color: rgba(var(--text-rgb), 0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .foot-links a:hover {
+    color: var(--accent);
+  }
+  .foot-links a:hover span {
+    opacity: 1;
+  }
+  .foot-top:hover .th {
+    fill: var(--accent);
+  }
+  .foot-top:hover .ap {
+    fill: var(--second);
+  }
+  .foot-top:hover .up {
+    stroke: var(--ground);
+  }
+}
+@media (max-width: 759px) {
+  .foot-state canvas {
+    height: 338px;
+  }
+  .foot-top {
+    top: 247px;
+  }
+  .foot-row {
+    flex-direction: column;
+    align-items: start;
+  }
+  .foot-links {
+    margin: 0 0 0 -12px;
+    gap: 0;
+    justify-content: space-between;
+    width: calc(100% + 24px);
+    max-width: 420px;
+  }
+  .foot-copy {
+    margin-top: 0.7rem;
+  }
+}

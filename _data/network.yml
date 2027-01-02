@@ -1,0 +1,58 @@
+# THE NETWORK OF COAUTHORS: where each person stands.
+# Only for the looks. A new coauthor gets a free place automatically; add a line here only to choose the place.
+#   Name: { wide: [x, y, side of the name], narrow: [x, y, side of the name] }     side: right, left, above or below
+me: Das
+wide: { width: 560, height: 580, font: 13 }       # computer
+narrow: { width: 342, height: 500, font: 11.5 }   # phone
+people:
+  Shivakumar:         { wide: [255.8, 210.4, left],   narrow: [152.5, 166.7, above] }
+  Das:                { wide: [224, 348, left],       narrow: [136.8, 200, left] }
+  Peet:               { wide: [247.5, 171.4, above],  narrow: [206.7, 175.7, above] }
+  Meijer:             { wide: [384, 248.7, right],    narrow: [226.3, 271.4, right] }
+  Weiland:            { wide: [344.4, 269.1, right],  narrow: [200.7, 289.8, right] }
+  Lenssen:            { wide: [286.8, 158.5, right],  narrow: [247.4, 141.9, right] }
+  Talitckii:          { wide: [305.6, 120.9, left],   narrow: [247.8, 175, below] }
+  Ruiter:             { wide: [186.5, 110.5, right],  narrow: [26.2, 47.2, above] }
+  Aguiar:             { wide: [110.8, 130, left],     narrow: [53.7, 94.7, left] }
+  Rap:                { wide: [157, 148.9, below],    narrow: [54.8, 69.8, above] }
+  Johansson:          { wide: [160.5, 72.2, left],    narrow: [88.7, 51.3, above] }
+  Olucha:             { wide: [498.5, 340.9, above],  narrow: [281, 350.4, right] }
+  Tóth:               { wide: [431.9, 398.7, left],   narrow: [256.9, 360.1, left] }
+  Terzin:             { wide: [438.7, 335.1, below],  narrow: [276.7, 327.2, right] }
+  Krebbekx:           { wide: [414.2, 525, below],    narrow: [228.5, 388, left] }
+  Chaffey:            { wide: [360.5, 456.1, right],  narrow: [282.7, 247.1, right] }
+  Baron-Prada:        { wide: [443.2, 471.2, right],  narrow: [234.8, 423.2, below] }
+  van de Beek:        { wide: [358.5, 530.1, left],   narrow: [115.4, 413.4, right] }
+  Selvaratnam:        { wide: [408.6, 85.4, right],   narrow: [300.5, 28.9, above] }
+  Moreschini:         { wide: [367.8, 65.3, left],    narrow: [259.9, 52.8, left] }
+  Parisini:           { wide: [444.1, 57.5, right],   narrow: [312.5, 65.4, below] }
+  Sandberg:           { wide: [380, 15.3, left],      narrow: [279.7, 75.8, left] }
+  Veenendaal:         { wide: [127.5, 429.5, below],  narrow: [117.6, 467.1, right] }
+  Slief:              { wide: [113.5, 357.7, above],  narrow: [84.7, 459, below] }
+  van Berkel:         { wide: [157.1, 318.4, left],   narrow: [93.5, 360, left] }
+  Westerhof:          { wide: [106.2, 384.4, left],   narrow: [103.1, 429.2, right] }
+  Lauret:             { wide: [61.9, 345, left],      narrow: [48.7, 461.5, below] }
+  Verhoosel:          { wide: [133.9, 380.6, right],  narrow: [76.7, 421.8, left] }
+  Toolhally:          { wide: [314.4, 196.6, above],  narrow: [164.3, 324.9, below] }
+  Roelofs:            { wide: [372.7, 198.6, above],  narrow: [189.5, 353.7, left] }
+  Preda:              { wide: [501.6, 429.9, right],  narrow: [319.5, 375, below] }
+  Singh:              { wide: [471.4, 404, above],    narrow: [258.8, 406.7, below] }
+  Koelewijn:          { wide: [482.7, 451.2, right],  narrow: [294.5, 390.6, below] }
+  Gori:               { wide: [26.1, 242.5, below],   narrow: [46.8, 304.5, right] }
+  Hendrix:            { wide: [85.1, 236.6, below],   narrow: [10.7, 342.3, right] }
+  Z. Sun:             { wide: [42.2, 171.5, right],   narrow: [23.5, 291.4, above] }
+  Heiland:            { wide: [239.1, 414.5, below],  narrow: [70.5, 234.8, left] }
+  Kolluri:            { wide: [194.5, 424.9, left],   narrow: [73.8, 144.6, left] }
+  Mareels:            { wide: [191.1, 486.8, left],   narrow: [96.8, 180.8, left] }
+  Niazi:              { wide: [137.3, 18.1, left],    narrow: [140.7, 39.4, above] }
+  Cao:                { wide: [209.9, 13.1, right],   narrow: [135.4, 74.3, right] }
+  X. Sun:             { wide: [204, 56, right],       narrow: [109.2, 83, below] }
+  Sepulchre:          { wide: [294.3, 466.8, left],   narrow: [301.5, 194.9, above] }
+  Princen:            { wide: [352.2, 326.9, right],  narrow: [155.8, 279, below] }
+  Shokrpour Roudbari: { wide: [338.4, 360.9, below],  narrow: [141.8, 259.6, left] }
+  Khalate:            { wide: [374.8, 343.5, below],  narrow: [134.1, 277.2, left] }
+  van Kampen:         { wide: [193.8, 276.8, left],   narrow: [114.5, 325.5, left] }
+  Hoang:              { wide: [407.9, 182.9, right],  narrow: [221.3, 339.9, above] }
+  Koekebakker:        { wide: [402.4, 217.2, right],  narrow: [202.7, 370.3, left] }
+  Iapichino:          { wide: [310.6, 305.8, below],  narrow: [213.5, 251.2, right] }
+  Kasemsinsup:        { wide: [225.6, 251.7, left],   narrow: [197.9, 207.7, right] }

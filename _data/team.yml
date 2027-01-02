@@ -1,0 +1,190 @@
+# MY TEAM
+# now: who is in the team, in the order along the cycle, clockwise from the top.
+# graduated: who has left, newest first. To let somebody graduate, move the lines from "now" to "graduated".
+#
+# - name: Full Name
+#   first: Name                     # as it stands in the drawing
+#   degree: phd                     # postdoc, phd, msc or bsc; decides the icon
+#   topic: Topic or title of the thesis
+#   role: Doctoral candidate, with R. Tóth
+#   link: https://...               # own page or thesis; may be left out
+
+now:
+  - name: Anil Alan
+    first: Anil
+    degree: postdoc
+    topic: Macroscopic control
+    role: Postdoctoral researcher, with S. Haesaert
+    link: https://research.tue.nl/p/en/persons/anil-alan
+
+  - name: Javi Olucha
+    first: Javi
+    degree: phd
+    topic: Online model surrogation for nonlinear and parameter-varying systems
+    role: Doctoral candidate, with R. Tóth
+    link: https://research.tue.nl/p/en/persons/javi-olucha-delgado-2
+
+  - name: Rens Gijbers
+    first: Rens
+    degree: msc
+    role: Master’s student
+
+  - name: Julius Krebbekx
+    first: Julius
+    degree: phd
+    topic: Performance shaping for nonlinear control systems
+    role: Doctoral candidate, with R. Tóth
+    link: https://research.tue.nl/p/en/persons/julius-p-j-krebbekx
+
+  - name: Shiyuan Piao
+    first: Shiyuan
+    degree: phd
+    topic: Physics-guided learning and control
+    role: Doctoral candidate, with R. Tóth
+    link: https://research.tue.nl/p/en/persons/shiyuan-piao
+
+  - name: Martijn de Bij
+    first: Martijn
+    degree: phd
+    topic: Real-time density estimation of plasma profiles in tokamaks
+    role: Doctoral candidate, with M. van Berkel
+
+  - name: Tim Aarts
+    first: Tim
+    degree: msc
+    role: Master’s student
+
+
+graduated:
+  - name: Miguel Aguiar
+    first: Miguel
+    degree: phd
+    topic: Learning Differentiable Simulation Models of Control Systems
+    role: PhD thesis, KTH Stockholm 2026
+    link: https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-381004
+
+  - name: Stef de Bruin
+    first: Stef
+    degree: msc
+    topic: The Effect of Latent Representation Choice on Consensus-Based Unsupervised Validation of Anomaly Detection Models
+    role: MSc thesis, TU Eindhoven 2026
+    link: https://research.tue.nl/p/en/studenttheses/the-effect-of-latent-representation-choice-on-consensus-based-uns
+
+  - name: Max Jans
+    first: Max
+    degree: msc
+    topic: "From System Identification to Observer-Based Modal Control: Improving the Performance of Over-Actuated Motion Systems"
+    role: MSc thesis, TU Eindhoven 2026
+    link: https://research.tue.nl/p/en/studenttheses/from-system-identification-to-observer-based-modal-control
+
+  - name: Tian Gan
+    first: Tian
+    degree: msc
+    topic: Expert-in-the-Loop Tracing of Fault Propagation in Network Systems Using a Transformer Model
+    role: MSc thesis, TU Eindhoven 2026
+    link: https://research.tue.nl/p/en/studenttheses/expert-in-the-loop-tracing-of-fault-propagation-in-network-system
+
+  - name: Aryan Savant
+    first: Aryan
+    degree: msc
+    topic: Data-Driven Health Monitoring of Networked Systems
+    role: MSc thesis, TU Eindhoven 2026
+    link: https://research.tue.nl/p/en/studenttheses/data-driven-health-monitoring-of-networked-systems
+
+  - name: Pim van den Akker
+    first: Pim
+    degree: msc
+    topic: "Mixed Dissipativity Characteristics of Limit Cycles: A Port-Based Modelling Approach"
+    role: MSc thesis, TU Eindhoven 2025
+    link: https://research.tue.nl/p/en/studenttheses/mixed-dissipativity-characteristics-of-limit-cycles
+
+  - name: Marijn Ruiter
+    first: Marijn
+    degree: msc
+    topic: "RHYME-XT: A Neural Operator for Modelling Excitable Spatio-Temporal Rhythms"
+    role: MSc thesis, TU Eindhoven 2025
+    link: https://research.tue.nl/p/en/studenttheses/rhyme-xt
+
+  - name: Joost van de Beek
+    first: Joost
+    degree: msc
+    topic: Analysis and Synthesis of Oscillating Relay Feedback Circuits
+    role: MSc thesis, TU Eindhoven 2024
+    link: https://research.tue.nl/p/en/studenttheses/analysis-and-synthesis-of-oscillating-relay-feedback-circuits
+
+  - name: Paula Passet
+    first: Paula
+    degree: msc
+    topic: Physics-Informed Learning of Neural Activity in a Brain-on-Chip Device
+    role: MSc thesis, TU Eindhoven 2024
+    link: https://research.tue.nl/p/en/studenttheses/physics-informed-learning-of-neural-activity-in-a-brain-on-chip-d
+
+  - name: Samarth Toolhally
+    first: Samarth
+    degree: msc
+    topic: A Digital Twin of Evaporative Thermo-Fluidic Process in Fixation Unit of DoD Inkjet Printers
+    role: MSc thesis, TU Eindhoven 2024
+    link: https://research.tue.nl/p/en/studenttheses/a-digital-twin-of-evaporative-thermo-fluidic-process-in-fixation-
+
+  - name: Haoyue Yang
+    first: Haoyue
+    degree: msc
+    topic: Physics-Informed Learning of the Inkjet Printer Fixation Process
+    role: MSc thesis, TU Eindhoven 2024
+    link: https://research.tue.nl/p/en/studenttheses/physics-informed-learning-of-the-inkjet-printer-fixation-process
+
+  - name: Jorn Veenendaal
+    first: Jorn
+    degree: msc
+    topic: Structural Thermal Optical Performance Analysis on the ITER Upper Launcher Mirrors
+    role: MSc thesis, TU Eindhoven 2023
+    link: https://research.tue.nl/p/en/studenttheses/structural-thermal-optical-performance-analysis-on-the-iter-upper
+
+  - name: Martijn Princen
+    first: Martijn
+    degree: msc
+    role: MSc graduate
+
+  - name: Ke Chen
+    first: Ke
+    degree: msc
+    topic: Linear Quadratic Control of Temperature in a One-Dimensional Beam
+    role: MSc thesis, TU Eindhoven 2018
+    link: https://research.tue.nl/p/en/studenttheses/linear-quadratic-control-of-temperature-in-a-one-dimensional-beam
+
+  - name: Tuan Dat Hoang
+    first: Tuan Dat
+    degree: msc
+    topic: Sensorless Field-Oriented Control of Hybrid Stepper Motors in High-Performance Paper Handling
+    role: MSc thesis, TU Eindhoven 2018
+    link: https://research.tue.nl/p/en/studenttheses/sensorless-field-oriented-control-of-hybrid-stepper-motors-in-hig
+
+  - name: Thijs Lenssen
+    first: Thijs
+    degree: msc
+    role: MSc graduate
+
+  - name: Pradheep Shakthivel
+    first: Pradheep
+    degree: msc
+    role: MSc graduate
+
+  - name: Alejandro Sere
+    first: Alejandro
+    degree: msc
+    role: MSc graduate
+
+  - name: Nimr Abbasi
+    first: Nimr
+    degree: bsc
+    role: BSc graduate
+
+  - name: Briana Isália
+    first: Briana
+    degree: bsc
+    role: BSc graduate
+
+  - name: Alex Ardeleanu
+    first: Alex
+    degree: bsc
+    role: BSc graduate

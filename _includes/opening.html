@@ -1,0 +1,44 @@
+{% assign me = site.data.profile %}<div class="stage" id="stage"><div class="stage-pin">
+<section class="hero" id="hero">
+  <canvas id="bg-canvas"></canvas>
+  <div id="tron-grid">
+    <div class="tron-lines"></div>
+    <div class="tron-vignette"></div>
+    <div class="tron-scan"></div>
+  </div>
+
+  <div class="hero-id">
+    <h1 class="hero-name">{{ me.name }}</h1>
+    <span class="hero-role">{{ me.role }} · {{ me.field }}</span>
+    <span class="hero-inst">{{ me.university }}</span>
+  </div>
+
+  <!-- the four corners, from _data/opening.yml -->
+  {%- for c in site.data.opening %}
+  {%- assign top = "20%" %}{% if c.place contains "lower" %}{% assign top = "65%" %}{% endif %}
+  {%- assign side = "left" %}{% if c.place contains "right" %}{% assign side = "right" %}{% endif %}
+  <div class="t-node{% if side == 'right' %} right{% endif %}{% if top == '65%' %} bottom{% endif %}" style="top: {{ top }}; {{ side }}: 11%" data-target="#{{ c.block }}" tabindex="0" role="link">
+    <div class="t-node-inner">
+      <span class="t-node-label">{{ c.title }}</span>
+      <div class="t-node-dot"></div>
+    </div>
+    <div class="t-card">
+      <canvas class="t-card-img" data-drawing="{{ c.drawing }}" aria-hidden="true"></canvas>
+      <div class="t-card-body">
+        <div class="t-card-tag">{{ c.tag }}</div>
+        <ul class="t-card-papers">
+          {%- for p in c.papers %}
+          <li>{{ p.title | escape }} <span class="t-card-venue">{{ p.venue }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {%- endfor %}
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+</div></div>

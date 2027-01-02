@@ -1,0 +1,21 @@
+<section class="blk space ap f-dark" id="app-aero">
+  <div class="dark-grid">
+    <div class="dark-text">
+      <h2 class="research-title">Control for <br>Space Missions</h2>
+      {% include parts/logos.html block="app-aero" %}
+      {% include parts/grants.html block="app-aero" %}
+      <p class="research-desc">An LPV surrogate model of fuel sloshing is learned from smoothed-particle hydrodynamics simulations. It is about two orders of magnitude faster than the high-fidelity model. The achievable speed for a given accuracy is an open problem.</p>
+      {% include parts/links.html block="app-aero" %}
+    </div>
+    <div class="dark-fig">
+      <canvas class="live tap" data-form="slosh" role="img" aria-label="A spacecraft with a partially filled tank. After a push the fuel moves and pushes back on the spacecraft."></canvas>
+      <p class="hint">Select a point beside the spacecraft to push it.</p>
+    </div>
+  </div>
+  <div class="race" role="img" aria-label="Computation time: the surrogate model needs about one hundredth of the time of the high-fidelity simulation">
+    <p>Computation time, high-fidelity simulation</p>
+    <i class="r1"></i>
+    <p>LPV surrogate model</p>
+    <i class="r2"></i>
+  </div>
+</section>

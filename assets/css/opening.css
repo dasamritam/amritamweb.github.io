@@ -1,0 +1,366 @@
+/* OPENING: the name and the four corners */
+
+/* ── the screen and its grid ── */
+.hero {
+  position: relative;
+  width: 100vw;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--ground);
+  height: 100vh;
+  height: 100svh;
+}
+#bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.hero-id {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-name {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5vw, 5.2rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text-hi);
+}
+.hero-role {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 0.9rem;
+}
+.hero-inst {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+  margin-top: 0.3rem;
+}
+#tron-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition: transform 0.14s ease-out;
+  will-change: transform;
+}
+.tron-lines {
+  position: absolute;
+  inset: -40%;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.06) 1px, transparent 1px);
+  background-size: 54px 54px;
+  animation: tron-drift 20s linear infinite;
+}
+.tron-lines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.14) 1px, transparent 1px);
+  background-size: 216px 216px;
+}
+@keyframes tron-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 54px;
+  }
+}
+.tron-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 72% 72% at 50% 50%,
+    transparent 35%,
+    rgba(var(--ground-rgb), 0.78) 100%
+  );
+}
+.tron-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(var(--accent-rgb), 0.18) 30%,
+    rgba(var(--accent-rgb), 0.32) 50%,
+    rgba(var(--accent-rgb), 0.18) 70%,
+    transparent 100%
+  );
+  animation: tron-scan 8s ease-in-out infinite;
+  box-shadow: 0 0 14px 3px rgba(var(--accent-rgb), 0.1);
+}
+@keyframes tron-scan {
+  0% {
+    top: -2%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+.stage {
+  position: relative;
+  background: var(--ground);
+}
+.stage-pin {
+  position: relative;
+}
+@media (max-width: 760px) {
+  .hero-id {
+    top: 48%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tron-scan {
+    display: none;
+  }
+}
+
+/* ── the four corners and their cards ── */
+.t-node {
+  position: absolute;
+  z-index: 20;
+  cursor: pointer;
+}
+.t-node-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.t-node-label {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+  color: var(--text-hi);
+  white-space: nowrap;
+  transition: color 0.25s;
+  line-height: 1.2;
+}
+.t-node-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 0.3rem;
+  position: relative;
+}
+.t-node-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  animation: node-pulse 2.8s ease-in-out infinite;
+}
+@keyframes node-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.t-node:nth-child(2) .t-node-dot::after {
+  animation-delay: 0.7s;
+}
+.t-node:nth-child(3) .t-node-dot::after {
+  animation-delay: 1.4s;
+}
+.t-node:nth-child(4) .t-node-dot::after {
+  animation-delay: 2.1s;
+}
+.t-node.up .t-node-label {
+  color: var(--accent);
+}
+.t-node.right .t-node-inner {
+  align-items: flex-end;
+}
+.t-node.right .t-node-label {
+  text-align: right;
+}
+.t-card {
+  position: absolute;
+  top: calc(100% + 0.8rem);
+  left: 0;
+  width: 300px;
+  max-width: 88vw;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+.t-node.right .t-card {
+  left: auto;
+  right: 0;
+}
+.t-node.bottom .t-card {
+  top: auto;
+  bottom: calc(100% + 0.8rem);
+  transform: translateY(-6px) scale(0.98);
+}
+.t-node.up .t-card,
+.t-node.bottom.up .t-card {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.t-card-img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  background: none;
+  --ground-rgb: var(--card-rgb);
+}
+.t-card-body {
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+.t-card-tag {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.t-card-papers {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.t-card-papers li {
+  font-size: 0.71rem;
+  color: rgba(var(--text-rgb), 0.7);
+  line-height: 1.4;
+  padding-left: 0.9rem;
+  position: relative;
+}
+.t-card-papers li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.69rem;
+  top: 0.05em;
+}
+.t-card-venue {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  color: var(--accent);
+  opacity: 0.75;
+  margin-left: 0.25rem;
+}
+.t-node::before {
+  content: "";
+  position: absolute;
+  inset: -14px -18px;
+}
+.t-node:not(.bottom) .t-card {
+  top: 3.6rem;
+}
+@media (max-width: 760px) {
+  .t-node {
+    top: 14% !important;
+  }
+  .t-node.bottom {
+    top: 64% !important;
+  }
+}
+
+/* ── the line at the bottom ── */
+.scroll-cue {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+.scroll-cue span {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-lo);
+}
+.scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: line-drop 2.2s ease-in-out infinite;
+}
+@keyframes line-drop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tron-lines,
+  .tron-scan,
+  .scroll-line,
+  .t-node-dot::after {
+    animation: none;
+  }
+}

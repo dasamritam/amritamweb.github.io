@@ -1,0 +1,614 @@
+/* PUBLICATIONS: the network of coauthors beside the list. The papers themselves are in _data/publications.yml */
+
+/* ── the section ── */
+.recent {
+  background: var(--ground-2);
+  padding: 8rem 0;
+  border-top: 1px solid rgba(var(--accent-rgb), 0.08);
+  padding-top: 6rem;
+}
+.rec-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.6rem;
+  margin-bottom: 2rem;
+}
+.rec-top .sec-name {
+  margin: 0;
+  flex: none;
+}
+.rec-vh {
+  position: absolute;
+  height: 100vh;
+  height: 100svh;
+  width: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.rec-pick {
+  display: flex;
+  gap: 0.7rem;
+  min-width: 0;
+  margin: -0.4rem 0;
+}
+.rec-pick[hidden],
+.rec-say[hidden] {
+  display: none;
+}
+.rec-pick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  border: 1.5px solid rgba(var(--text-rgb), 0.38);
+  border-radius: 99px;
+  background: none;
+  color: var(--text-hi);
+  font: 600 1rem/1.15 var(--display);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.rec-pick svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rec-pick .rec-b {
+  --c: rgb(var(--ap-rgb));
+}
+.rec-pick .rec-a {
+  --c: rgb(var(--th-rgb));
+  padding-inline: 1.2rem;
+}
+.rec-pick button[aria-pressed="true"] {
+  background: var(--c);
+  border-color: var(--c);
+  color: rgb(var(--ground-rgb));
+}
+.rec-pick button:focus-visible {
+  outline: 2px solid var(--text-hi);
+  outline-offset: 3px;
+}
+.rec-say {
+  position: absolute;
+  left: 1rem;
+  bottom: calc(100% + 0.7rem);
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: rgba(var(--text-rgb), 0.76);
+}
+.rec-top .net-who {
+  position: static;
+  margin: -0.6rem 0 -0.6rem auto;
+  min-width: 0;
+}
+@media (hover: hover) {
+  .rec-pick button[aria-pressed="false"]:hover {
+    border-color: var(--c);
+    color: var(--c);
+  }
+}
+@media (max-width: 1099px) {
+  .rec-say {
+    position: static;
+    margin-bottom: 0.3rem;
+  }
+}
+@media (max-width: 700px) {
+  .has-block .rec-top {
+    margin-bottom: 1.1rem;
+  }
+  .rec-pick {
+    flex: 0 0 100%;
+    margin: 0;
+  }
+  .rec-pick button {
+    padding-inline: 1rem;
+  }
+}
+
+/* ── the network ── */
+.net-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 570px) minmax(0, 1fr);
+  gap: 3.4rem;
+  align-items: stretch;
+}
+.net {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.net line {
+  stroke: rgba(var(--text-rgb), 0.2);
+  stroke-width: 1;
+}
+.net line.n-me {
+  stroke: none;
+}
+.net circle {
+  fill: color-mix(in srgb, rgb(var(--text-rgb)) 48%, var(--ground-2));
+}
+.net text {
+  fill: rgba(var(--text-rgb), 0.74);
+  paint-order: stroke;
+  stroke: var(--ground-2);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.net g[role] {
+  outline: none;
+}
+.net .n-me text {
+  font-weight: 700;
+}
+.net line.n-on {
+  stroke: var(--accent);
+}
+.net .n-on circle {
+  fill: var(--accent);
+}
+.net .n-on text {
+  fill: var(--text-hi);
+}
+.net .n-sel circle {
+  stroke: var(--text-hi);
+  stroke-width: 2.4;
+}
+.net .n-sel text {
+  font-weight: 700;
+}
+.net .n-over text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  fill: var(--text-hi);
+}
+.net g[role]:focus-visible circle {
+  stroke: var(--text-hi);
+  stroke-width: 3;
+  stroke-dasharray: 3 2;
+}
+.net.n-one line.n-on {
+  stroke: rgba(var(--accent-rgb), 0.34);
+}
+.net.n-one .n-on circle {
+  fill: color-mix(in srgb, var(--accent) 45%, var(--ground-2));
+}
+.net.n-one line.n-at {
+  stroke: var(--second);
+  stroke-width: 3 !important;
+}
+.net.n-one .n-at circle {
+  fill: var(--second);
+}
+.net.n-one .n-at text {
+  fill: var(--text-hi);
+  font-weight: 700;
+}
+.net-who button.n-cur {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.net.n-all line.n-on {
+  stroke: rgba(var(--accent-rgb), 0.55);
+  stroke-width: 1.1 !important;
+}
+.net.n-all line.n-me.n-on {
+  stroke: rgba(var(--accent-rgb), 0.2);
+  stroke-width: 1 !important;
+}
+.net.n-all.n-one line.n-on {
+  stroke: rgba(var(--accent-rgb), 0.2);
+}
+.net.n-all.n-one line.n-me.n-on {
+  stroke: rgba(var(--accent-rgb), 0.08);
+}
+.net.n-all.n-one line.n-at,
+.net.n-all.n-one line.n-me.n-at {
+  stroke: var(--second);
+  stroke-width: 3 !important;
+}
+.has-block .net {
+  overflow: hidden;
+}
+.recent.in-block :is(.net-grid, .net-who) {
+  --accent-rgb: var(--ap-rgb);
+  --second-rgb: var(--th-rgb);
+  --accent: rgb(var(--accent-rgb));
+  --second: rgb(var(--second-rgb));
+}
+.has-block .net g[role],
+.has-block .net line {
+  transition: opacity 0.35s;
+}
+.has-block .net circle {
+  transition: fill 0.35s;
+}
+.has-block .net line {
+  transition:
+    opacity 0.35s,
+    stroke 0.35s;
+}
+.in-block .net g[role]:not(.n-in) {
+  opacity: 0.13;
+  pointer-events: none;
+}
+.in-block .net line:not(.n-in) {
+  opacity: 0.1;
+}
+.in-block .net g[role].n-cut:not(.n-in) {
+  opacity: 0;
+}
+.in-block .net.n-all line.n-on {
+  stroke: rgba(var(--accent-rgb), 0.7);
+}
+.in-block .net.n-all line.n-me.n-on {
+  stroke: rgba(var(--accent-rgb), 0.42);
+}
+@media (max-width: 1099px) {
+  .net-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.4rem;
+  }
+  .has-block .net-grid {
+    gap: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .has-block .net * {
+    transition: none !important;
+  }
+}
+
+/* ── the chosen names ── */
+.net-who {
+  display: flex;
+  gap: 0.2rem 1.4rem;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  flex-wrap: nowrap;
+  overflow: auto hidden;
+  margin: 0 0 0.4rem 1rem;
+  scrollbar-width: none;
+}
+.net-who button {
+  font: 600 1.05rem/1.3 var(--display);
+  color: var(--text-lo);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.7rem 0 0.45rem;
+  cursor: pointer;
+  flex: none;
+}
+.net-who button:hover {
+  color: var(--text-hi);
+}
+.net-who button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.net-who:empty {
+  display: none;
+}
+@media (max-width: 1099px) {
+  .net-who {
+    margin-left: 0;
+  }
+  .has-block .net-papers .net-who {
+    position: static;
+    margin: 0 0 0.3rem;
+  }
+}
+
+/* ── the row of kinds ── */
+.net-kind {
+  display: flex;
+  gap: 0 1.5rem;
+  flex-wrap: wrap;
+  margin-left: 1rem;
+}
+.net-kind button {
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 500 0.95rem/1.2 var(--sans);
+  color: var(--text-lo);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.16s;
+}
+.net-kind button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.net-kind button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.net-kind button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.net-k {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  overflow: visible;
+}
+.net-list li .net-k {
+  position: absolute;
+  left: 1rem;
+  top: calc(0.95rem + 2px);
+}
+.net-list li:first-child .net-k {
+  top: calc(0.5rem + 2px);
+}
+@media (hover: hover) {
+  .net-kind button:not(:disabled):hover {
+    color: var(--text-hi);
+  }
+}
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .net-kind {
+    column-gap: 1rem;
+  }
+}
+@media (max-width: 1099px) {
+  .net-kind {
+    margin: 0 0 0.5rem;
+  }
+}
+@media (max-width: 900px) {
+  .net-list li .net-k {
+    left: 0;
+  }
+}
+@media (max-width: 420px) {
+  .net-kind {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .net-kind button {
+    font-size: 0.87rem;
+    gap: 0.32rem;
+  }
+}
+@media (max-width: 384px) {
+  .net-kind button {
+    height: 3.5rem;
+    font-size: 0.9rem;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    padding-bottom: 0.45rem;
+  }
+}
+
+/* ── the list ── */
+.net-side {
+  top: 5.6rem;
+  position: static;
+}
+.net-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  outline: none;
+  --a: 0px;
+  --z: 0px;
+  mask:
+    linear-gradient(transparent, #000 var(--a), #000 calc(100% - var(--z)), transparent) left /
+      calc(100% - 14px) 100% no-repeat,
+    linear-gradient(#000, #000) right / 14px 100% no-repeat;
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 0.5rem;
+}
+.net-list li[hidden] {
+  display: none;
+}
+.net-list li > * {
+  display: block;
+  padding: 0.95rem 0 0.95rem 1rem;
+  border-bottom: 1px solid rgba(var(--text-rgb), 0.13);
+  border-left: 3px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+.net-t,
+.net-a,
+.net-v {
+  display: block;
+}
+.net-t {
+  font: 600 1rem/1.36 var(--display);
+  color: var(--text-hi);
+  text-wrap: pretty;
+}
+.net-a {
+  margin-top: 0.3rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-lo);
+}
+.net-v {
+  margin-top: 0.12rem;
+  font-size: 0.84rem;
+  color: var(--accent);
+}
+.net-list a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.net-papers {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.net-list.up {
+  --a: 56px;
+}
+.net-list.down {
+  --z: 56px;
+}
+.net-list::-webkit-scrollbar {
+  width: 14px;
+}
+.net-list::-webkit-scrollbar-thumb {
+  background: rgba(var(--text-rgb), 0.32);
+  background-clip: padding-box;
+  border: 4px solid transparent;
+  border-right-width: 5px;
+  border-radius: 8px;
+}
+.net-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+.net-list:focus-visible {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.net-list li:first-child > * {
+  padding-top: 0.5rem;
+}
+.net-list li:last-child > * {
+  border-bottom: 0;
+}
+.net-list li > div {
+  position: relative;
+  padding-left: calc(1rem + 32px);
+}
+a.net-t {
+  text-decoration: none;
+}
+a.net-t::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.net-list a.net-t:focus-visible {
+  outline: 0;
+}
+.net-list a.net-t:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.net-x {
+  position: relative;
+  z-index: 1;
+  margin-left: 0.9rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--accent-rgb), 0.4);
+  text-underline-offset: 3px;
+}
+.net-x::before {
+  content: "";
+  position: absolute;
+  inset: -7px -10px;
+}
+.net-v b {
+  display: none;
+}
+.in-block .net-v b {
+  display: inline;
+  font-weight: 500;
+  color: var(--text-hi);
+  margin-left: 0.9rem;
+}
+@media (hover: hover) {
+  .net-list li > *:hover {
+    border-left-color: var(--second);
+    background: rgba(var(--second-rgb), 0.1);
+  }
+}
+@media (max-width: 1099px) {
+  .net-side {
+    position: static;
+    max-width: 720px;
+  }
+}
+@media (max-width: 900px) {
+  .net-side {
+    margin: 0 -1rem;
+  }
+  .net-list li > * {
+    padding-left: 0;
+    border-left: 0;
+    padding-right: 0.5rem;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  .net-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--text-rgb), 0.32) transparent;
+  }
+}
+@media (max-width: 1099px) {
+  .net-list {
+    position: relative;
+    inset: auto;
+    height: min(60svh, 560px);
+    flex: none;
+    margin-top: 0;
+  }
+}
+@media (hover: hover) {
+  .net-list li > div:hover .net-t {
+    color: var(--second);
+  }
+  .net-list li > div:has(.net-x:hover) .net-t {
+    color: var(--text-hi);
+  }
+  .net-x:hover {
+    color: var(--second);
+    text-decoration-color: currentColor;
+  }
+}
+@media (max-width: 900px) {
+  .net-list li > div {
+    padding-left: 32px;
+  }
+}
+@media (max-width: 1099px) {
+  .in-block .net-list {
+    height: auto;
+    max-height: min(60svh, 560px);
+  }
+}
+
+/* ── other ── */
+.in-block .only-b {
+  display: inline;
+}
+.has-block {
+  overflow-anchor: none;
+}

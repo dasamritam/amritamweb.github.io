@@ -1,0 +1,194 @@
+/* MY TEAM: a limit cycle. The people are in _data/team.yml */
+.tc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.tc svg {
+  overflow: visible;
+}
+.tc-plot > svg {
+  display: block;
+  width: 100%;
+}
+.tc-flow path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.24;
+  transition: opacity 0.2s;
+}
+.tc.on .tc-flow path {
+  opacity: 0.07;
+}
+.tc-loop {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.6;
+  stroke-linejoin: round;
+}
+.tc-p {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+a.tc-p {
+  cursor: pointer;
+}
+.tc-p text {
+  font: 500 16px var(--sans);
+  fill: rgba(var(--text-rgb), 0.88);
+}
+.tc-p.out {
+  color: var(--second);
+}
+.tc-p.out path {
+  transition:
+    opacity 0.2s,
+    stroke-width 0.2s;
+}
+.tc-p.out > path {
+  fill: none;
+  stroke: var(--second);
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+.tc-p.in {
+  color: var(--ground);
+  --cut: var(--accent);
+}
+.tc-halo {
+  fill: var(--ground);
+}
+.tc-disc {
+  fill: var(--accent);
+}
+.tc-p.in text {
+  font: 600 20px var(--display);
+  letter-spacing: -0.01em;
+  fill: var(--text-hi);
+  paint-order: stroke;
+  stroke: var(--ground);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.tc-p.hit text {
+  fill: var(--accent);
+}
+.tc-p.out.hit text {
+  fill: var(--second);
+  font-weight: 600;
+}
+.tc-p.out.hit > path {
+  stroke-width: 2.6;
+  opacity: 1;
+}
+.tc-p.hit .tc-disc {
+  stroke: var(--accent);
+  stroke-width: 5px;
+}
+.tc-say {
+  order: 3;
+  max-width: 34rem;
+  align-self: center;
+  min-height: 6.6em;
+  margin-top: 1.5rem;
+  align-content: start;
+  text-align: center;
+  pointer-events: none;
+  display: grid;
+  gap: 6px;
+}
+.mid .tc-say {
+  position: absolute;
+  left: calc(50% - 12px);
+  top: 326px;
+  width: 216px;
+  min-height: 0;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+.tc-say b {
+  font: 600 1.12rem/1.2 var(--display);
+  color: var(--text-hi);
+}
+.tc-say span {
+  font-size: 0.93rem;
+  line-height: 1.4;
+  color: rgba(var(--text-rgb), 0.9);
+  text-wrap: balance;
+}
+.mid .tc-say .long {
+  font-size: 0.84rem;
+  line-height: 1.32;
+}
+.tc-say small {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: rgba(var(--text-rgb), 0.7);
+}
+.tc-key {
+  list-style: none;
+  margin: 2.2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem 2rem;
+  font: 500 0.95rem/1 var(--sans);
+  color: rgba(var(--text-rgb), 0.84);
+}
+.tc-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.tc-key .dg {
+  width: 22px;
+  height: 22px;
+}
+.tc-key i {
+  width: 24px;
+  height: 3.6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.tc-key .in {
+  margin-left: 1.4rem;
+}
+.tc-key .ex i {
+  height: 1.6px;
+  background: var(--second);
+}
+.team {
+  padding: 6rem 0 6rem;
+  border-top: 1px solid rgba(var(--text-rgb), 0.1);
+}
+@media (max-width: 999px) {
+  .tc-key {
+    margin-top: 2rem;
+    gap: 0.8rem 1.3rem;
+  }
+  .tc-key .in {
+    margin-left: 0;
+  }
+}
+@media (max-width: 699px) {
+  .tc {
+    margin-inline: -18px;
+  }
+  .tc-p text {
+    font-size: 13.5px;
+  }
+  .tc-p.in text {
+    font-size: 15px;
+  }
+}
+@media (max-width: 999px) {
+  .team {
+    padding: 5.6rem 0 2rem;
+  }
+}
+.team {
+  padding-top: 6rem;
+}

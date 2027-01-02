@@ -1,0 +1,215 @@
+/* RESEARCH MANIFESTO: the claim, the three beams, the four guarantees */
+
+/* ── the claim ── */
+.manifesto {
+  background: var(--ground-2);
+  padding: 9rem 0;
+  border-top: 1px solid rgba(var(--accent-rgb), 0.08);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.08);
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 5rem;
+  padding-top: 6rem;
+}
+.manifesto-inner {
+  max-width: 800px;
+}
+.manifesto-heading {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 5vw, 5.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--text-hi);
+  margin: 1.2rem 0 3rem;
+}
+.manifesto-pull {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--text-hi);
+  border-left: 2px solid var(--accent);
+  padding-left: 2rem;
+  margin: 3rem 0;
+}
+.manifesto-thrusts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+.manifesto-thrust {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.manifesto-thrust:hover {
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: var(--accent-faint);
+}
+.manifesto-thrust .glyph {
+  color: var(--accent);
+}
+.manifesto-thrusts > a {
+  display: grid;
+}
+.box-wrap {
+  position: absolute;
+  right: 3.2rem;
+  top: -4.6rem;
+  width: 360px;
+  height: 350px;
+  pointer-events: none;
+}
+.box-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.manifesto .container {
+  position: relative;
+}
+.manifesto-thrusts.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.2rem;
+}
+.four .manifesto-thrust {
+  height: 100%;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .manifesto-thrusts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1079px) {
+  .box-wrap {
+    position: static;
+    width: 230px;
+    height: 220px;
+    margin: -4rem 0 1rem -1.4rem;
+    margin-top: -2.2rem;
+  }
+}
+@media (max-width: 900px) {
+  .manifesto-thrusts.four {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .manifesto-thrusts.four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .manifesto-heading br.big {
+    display: none;
+  }
+}
+@media (min-width: 1376px) {
+  .manifesto-heading {
+    font-size: 4.3rem;
+  }
+}
+
+/* ── the beams ── */
+.news-heading {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  letter-spacing: -0.025em;
+  color: var(--text-hi);
+  margin: 1rem 0 2rem;
+}
+.research-fig.full {
+  position: relative;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  align-self: stretch;
+  grid-column: span 2;
+  min-height: 0;
+  aspect-ratio: 1052 / 400;
+  background: none;
+  border: 0;
+  --ground-rgb: var(--ground-2-rgb);
+}
+.research-fig.full canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.whole {
+  margin: 5rem 0 1.4rem;
+}
+@media (max-width: 1079px) {
+  .research-fig.full {
+    margin: 0;
+  }
+}
+@media (max-width: 620px) {
+  .research-fig.full {
+    aspect-ratio: 420 / 400;
+  }
+  .whole {
+    margin-top: 3.4rem;
+  }
+}
+@media (min-width: 621px) {
+  .research-fig.full {
+    aspect-ratio: 1052 / 460;
+  }
+}
+
+/* ── the four guarantees ── */
+.mthrust-num {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
+.mthrust-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-hi);
+  margin-bottom: 0.3rem;
+}
+.mthrust-desc {
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-lo);
+}
+.four a {
+  text-decoration: none;
+}
+.four .mthrust-title {
+  margin: 0;
+  flex: 1;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.four .mthrust-num {
+  padding: 0;
+}
+.four a .mthrust-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(var(--accent-rgb), 0.5);
+}
+.mthrust-text {
+  flex: 1;
+}
+.four .mthrust-desc {
+  margin-top: 0.35rem;
+}

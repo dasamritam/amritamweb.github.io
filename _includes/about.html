@@ -1,0 +1,26 @@
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="sec-name reveal">About</h2>
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <img class="about-photo" src="assets/images/{{ site.data.profile.photo }}" alt="{{ site.data.profile.name }}">
+        <div class="about-photo-frame"></div>
+      </div>
+      <div>
+        <h3 class="about-heading reveal">Where the theory<br>was <span style="color:var(--accent)">developed</span></h3>
+        <div class="awards-list">
+          {%- for r in site.data.career.roles %}
+          <div class="award-item step reveal"><span class="award-year">Since {{ r.since }}</span><span class="award-name">{{ r.role }}<span class="award-desc">{{ r.at | escape }}</span></span></div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- the career drawing, from _data/career.yml -->
+    <figure class="career">
+      <figcaption>Each line is one theory, drawn from the year in which it was started.</figcaption>
+      <div class="car reveal"></div>
+      <script type="application/json" id="career-data">{{ site.data.career | jsonify }}</script>
+    </figure>
+  </div>
+</section>

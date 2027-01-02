@@ -1,0 +1,82 @@
+# THE TEN BLOCKS OF THE RESEARCH PROGRAMME: the diagram, the menu and the links between theory and application.
+# The title, the text and the drawing of a block itself are in _includes/blocks/<id>.html, its symbol is in _includes/icons/<id>.svg.
+#
+#   title        in the diagram and in the thin header
+#   short        in the menu, in the links between blocks and above the papers (if left out: the title)
+#   note         the small line in the diagram
+#   uses         for an application: the theories that it uses; the lines of the diagram follow from it
+#   partners     logos, by their names in partners.yml
+#   papers       words above the papers of the block (rarely needed)
+# Grants are in grants.yml.
+
+# ── theory ──
+
+- id: pde-control
+  key: t1
+  title: Infinite-dimensional control systems
+  short: Infinite-dimensional control
+  note: Partial integral equations, PIETOOLS
+
+- id: physics-learning
+  key: t2
+  title: Data-enabled and physics-guided surrogate modeling
+  short: Surrogate modeling
+  note: Neural operators, digital twins
+  partners: [mathworks]
+
+- id: nonlinear
+  key: t3
+  title: Nonlinear frequency-domain tools
+  short: Nonlinear frequency tools
+  note: Scaled relative graphs
+
+- id: prescriptive
+  key: t4
+  title: Prescriptive control systems
+  short: Prescriptive control
+  note: Stimulation and dose titration
+  papers: New research line, based on
+
+# ── applications ──
+
+- id: app-nets
+  key: nets
+  title: System diagnostics
+  note: Fault localization on power lines
+  uses: [pde-control]
+  partners: [asml, canon]
+
+- id: app-fusion
+  key: fusion
+  title: Transport phenomena in fusion reactors
+  note: Plasma, electron cyclotron mirrors
+  uses: [pde-control]
+  partners: [differ]
+
+- id: app-print
+  key: print
+  title: Thermo-fluidics in inkjet printing
+  note: Canon Production Printing
+  uses: [pde-control, physics-learning]
+  partners: [canon]
+
+- id: app-aero
+  key: aero
+  title: Control for space missions
+  note: European Space Agency
+  uses: [physics-learning]
+  partners: [esa, eu]
+
+- id: app-tech
+  key: tech
+  title: High-performance mechatronics
+  note: Motor control, motion stages
+  uses: [nonlinear]
+  partners: [asml, mi-partners]
+
+- id: app-clin
+  key: clin
+  title: Clinical healthcare
+  note: Closed-loop deep brain stimulation
+  uses: [physics-learning, nonlinear, prescriptive]
+  papers: Ongoing work, based on

@@ -1,0 +1,19 @@
+{% assign me = site.data.profile %}<footer id="contact">
+  <div class="foot-state">
+    <canvas aria-hidden="true"></canvas>
+    <a class="foot-top" href="#hero" aria-label="To the top"><svg viewBox="0 0 56 56" aria-hidden="true"><path class="th" d="M28 2a26 26 0 0 0 0 52"/><path class="ap" d="M28 2a26 26 0 0 1 0 52"/><path class="up" d="M28 38V19M19.5 27.5L28 19l8.5 8.5"/></svg><span>To the top</span></a>
+  </div>
+  <div class="container foot-row">
+    <div>
+      <p class="foot-name">{{ me.name }}</p>
+      <p class="foot-role">{{ me.role }}<br>{{ me.group }}</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="mailto:{{ me.email }}" aria-label="Email {{ me.email }}">{% include icons/links/email.svg %}<span>Email</span></a></li>
+      {%- for l in me.links %}
+      <li><a href="{{ l.link }}" target="_blank" rel="noopener" aria-label="{{ l.name }}">{% include icons/links/{{ l.icon }}.svg %}<span>{{ l.name }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <p class="container foot-copy">© {{ site.time | date: '%Y' }} {{ me.name }}</p>
+</footer>

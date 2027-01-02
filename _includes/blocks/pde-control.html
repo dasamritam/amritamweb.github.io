@@ -1,0 +1,27 @@
+<section class="blk paper f-chain" id="pde-control">
+  <div class="container">
+    <div class="chain-top">
+      <div>
+        <h2 class="research-title">Infinite-Dimensional <br>Control Systems</h2>
+        {% include parts/logos.html block="pde-control" %}
+        {% include parts/grants.html block="pde-control" %}
+        <p class="research-desc">Coupled ODE-PDE systems are represented by partial integral equations (PIEs). Stability analysis and H∞-optimal control are then formulated as convex optimization problems, without discretizing the PDE.</p>
+        {% include parts/links.html block="pde-control" %}
+      </div>
+      <figure class="research-fig bare">
+        <canvas data-drawing="field" role="img" aria-label="A field on a disc. In open loop it keeps moving; in closed loop it settles to the wanted profile."></canvas>
+      </figure>
+    </div>
+    <ol class="chain">
+      <li><span class="eq" role="img" aria-label="Partial differential equation">{% include equations/pde.svg %}</span>
+        <p>Partial differential equation, with boundary conditions</p>
+      </li>
+      <li><span class="eq" role="img" aria-label="Partial integral equation">{% include equations/pie.svg %}</span>
+        <p>Partial integral equation, without boundary conditions</p>
+      </li>
+      <li><span class="eq" role="img" aria-label="Linear operator inequality">{% include equations/lmi.svg %}</span>
+        <p>Convex optimization problem, here for exponential stability</p>
+      </li>
+    </ol>
+  </div>
+</section>

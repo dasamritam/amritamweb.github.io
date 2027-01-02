@@ -1,0 +1,32 @@
+# WHO AND WHERE: the opening, the header, the footer, and what search engines and shared links show.
+
+name: Amritam Das
+short_name: A. Das
+role: Assistant Professor
+field: Control Systems
+university: Eindhoven University of Technology
+group: Control Systems group, TU&nbsp;Eindhoven
+email: am.das@tue.nl
+photo: profile-amritam.jpeg               # in assets/images/
+
+# the sections, in the order of the header; "id" must be the id of the section on the page
+sections:
+  - { id: hero, name: Home }
+  - { id: manifesto, name: Research manifesto }
+  - { id: programme, name: Research programme }
+  - { id: recent, name: Publications }
+  - { id: about, name: About }
+  - { id: team, name: My team }
+
+# the icons in the footer, after the email; the symbols are in _includes/icons/links/
+links:
+  - { name: Google Scholar, icon: scholar, link: "https://scholar.google.com/citations?user=dZ1NkwoAAAAJ&hl=en" }
+  - { name: ResearchGate, icon: researchgate, link: "https://www.researchgate.net/profile/Amritam-Das-2" }
+  - { name: LinkedIn, icon: linkedin, link: "https://www.linkedin.com/in/amritam-das-a6b86b55/" }
+  - { name: X, icon: x, link: "https://x.com/AmritamDas3" }
+  - { name: TU/e Profile, icon: university, link: "https://www.tue.nl/en/research/researchers/amritam-das" }   # also in the header
+
+# for search engines and for the preview of a shared link
+title: Amritam Das — Assistant Professor of Control Systems
+description: Amritam Das — Assistant Professor of Control Systems at TU Eindhoven. Physics-informed learning, control of PDEs, passivity theory, and applications from fusion to neuroengineering.
+share_text: "Nonlinear multi-scale and multi-physics systems and control: four theoretical tools, six application domains."

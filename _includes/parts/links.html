@@ -1,0 +1,7 @@
+{%- comment -%} The links between theory and application, from "uses" in _data/blocks.yml: include parts/links.html block="app-aero" {%- endcomment -%}
+{%- assign b = site.data.blocks | where: "id", include.block | first -%}
+<p class="ties"><span>{% if b.uses %}Theory{% else %}Applied to{% endif %}</span>
+{%- for o in site.data.blocks -%}
+  {%- if b.uses contains o.id or o.uses contains b.id %} <a class="lnk {% if o.uses %}ap{% else %}th{% endif %}" href="#{{ o.id }}">{% include icons/{{ o.id }}.svg %}<span>{{ o.short | default: o.title }}</span></a>{% endif -%}
+{%- endfor -%}
+</p>

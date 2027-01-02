@@ -1,0 +1,31 @@
+<section class="blk paper ap f-shop" id="app-tech">
+  <div class="container">
+    <div class="shop-top">
+      <div>
+        <h2 class="research-title">High-Performance <br>Mechatronics</h2>
+        {% include parts/logos.html block="app-tech" %}
+        {% include parts/grants.html block="app-tech" %}
+      </div>
+      <div>
+        <p class="research-desc">The position control of a DC motor with a parasitic nonlinearity is analyzed by nonlinear Bode diagrams and a nonlinear bandwidth. The states of hybrid stepper motors are estimated without an additional sensor. The flexible modes of an over-actuated motion stage are damped by a modal observer and a feedback law.</p>
+        {% include parts/links.html block="app-tech" %}
+      </div>
+    </div>
+    <div class="shop">
+      <figure class="m1">
+        <canvas class="live" data-form="servo" role="img" aria-label="The same position controller at a small and at a large amplitude. With friction in the motor, the position follows the reference less well at the small amplitude."></canvas>
+        <figcaption>DC motor</figcaption>
+      </figure>
+      <figure class="m2">
+        <div class="research-fig cellfig">
+          <canvas data-drawing="motor" role="img" aria-label="A hybrid stepper motor. The estimated angle converges to the angle of the rotor."></canvas>
+        </div>
+        <figcaption>Hybrid stepper motor</figcaption>
+      </figure>
+      <figure class="m3 setup">
+        <canvas class="live" data-form="stage" role="img" aria-label="The over-actuated motion stage: a plate on three folded leaf springs in a base frame, with five actuators and three position sensors. A disturbance makes the plate vibrate in its bending modes. With active damping, the five actuators stop the vibration."></canvas>
+        <figcaption>Over-actuated motion stage</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

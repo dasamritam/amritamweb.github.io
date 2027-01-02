@@ -1,0 +1,7 @@
+# The kinds of a paper, in the order of the buttons above the list. The symbols are in _includes/icons/paper-kinds.svg.
+- { id: journal, name: Journal }
+- { id: conference, name: Conference }
+- { id: preprint, name: Preprint }
+- { id: book, name: Book/chapter }
+- { id: phd, name: PhD thesis }
+- { id: msc, name: MSc thesis }
