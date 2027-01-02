@@ -1,0 +1,5 @@
+{%- comment -%} The logos of a block: include parts/logos.html block="app-aero" {%- endcomment -%}
+{%- assign b = site.data.blocks | where: "id", include.block | first -%}
+{%- if b.partners -%}
+<div class="logos">{% for partner in b.partners %}{% include parts/logo.html id=partner %}{% endfor %}</div>
+{%- endif -%}

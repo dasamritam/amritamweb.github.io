@@ -1,0 +1,21 @@
+# GRANTS: a coin in a postage stamp in the block, the coin alone in the diagram.
+#
+#   id      also the name of the four files of the coin in assets/logos/:
+#           coin-<id>-on-light.svg and coin-<id>-on-dark.svg for the stamp,
+#           coin-<id>-on-light-small.webp and coin-<id>-on-dark-small.webp for the diagram
+#   block   where it stands
+#   name    the name of the proposal
+#   scheme  the funding scheme and the call
+#   short   read aloud by a screen reader in the diagram
+
+- id: esa
+  block: app-aero
+  name: Automated surrogate modelling of complex spacecraft dynamics for efficient analysis and system design
+  scheme: OSIP, Open Discovery Ideas Channel
+  short: ESA grant
+
+- id: ultimate
+  block: app-aero
+  name: "ULTIMATE: multi-level trustworthiness to improve the adoption of hybrid artificial intelligence"
+  scheme: Horizon Europe RIA, CL4-2021-HUMAN-01
+  short: ULTIMATE grant

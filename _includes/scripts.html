@@ -1,0 +1,11 @@
+<!-- the blocks for the menu and for the scripts; not visible -->
+<div id="blocks" hidden>
+  {%- for b in site.data.blocks %}
+  {%- capture to -%}{% for o in site.data.blocks %}{% if b.uses contains o.id or o.uses contains b.id %}{{ o.key }} {% endif %}{% endfor %}{%- endcapture %}
+  <a class="{% if b.uses %}ap{% else %}th{% endif %}" href="#{{ b.id }}" data-k="{{ b.key }}" data-to="{{ to | strip }}">{% include icons/{{ b.id }}.svg %}<span>{{ b.short | default: b.title }}</span></a>
+  {%- endfor %}
+</div>
+
+{% assign scripts = "theme reveal menu drawings/kit drawings/beams drawings/1-infinite-dimensional drawings/2-surrogate-modeling drawings/bode-frames drawings/3-frequency-domain drawings/4-prescriptive drawings/5-system-diagnostics drawings/6-fusion drawings/7-inkjet-printing drawings/8-space-missions drawings/9-mechatronics drawings/10-clinical-healthcare opening manifesto career publications team footer programme" | split: " " -%}
+{% for s in scripts %}<script src="assets/js/{{ s }}.js?{{ site.time | date: '%s' }}"></script>
+{% endfor %}

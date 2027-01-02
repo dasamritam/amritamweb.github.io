@@ -1,0 +1,285 @@
+/* BLOCKS: what all ten theory and application blocks share */
+
+/* ── the ground and the colors of a block ── */
+.blk {
+  position: relative;
+  padding: 8rem 0;
+  overflow: clip;
+  --k: var(--accent-rgb);
+  --accent: rgb(var(--accent-rgb));
+}
+.blk.paper {
+  background: var(--light);
+  --text-rgb: var(--ink-rgb);
+  --text-hi: var(--ink);
+  --ground-rgb: var(--light-rgb);
+  --accent-rgb: var(--second-ink-rgb);
+  --hot-rgb: var(--second-deep-rgb);
+}
+.blk.paper.alt {
+  background: var(--light-2);
+  --ground-rgb: var(--light-2-rgb);
+}
+.blk.paper.ap {
+  --accent-rgb: var(--second-ink-rgb);
+  --hot-rgb: var(--second-deep-rgb);
+}
+.blk.night {
+  background: var(--ground);
+  --accent-rgb: var(--second-rgb);
+  --hot-rgb: var(--second-hot-rgb);
+}
+.blk.night.two {
+  background: var(--ground-2);
+  --ground-rgb: var(--ground-2-rgb);
+}
+.blk.night.ap {
+  --accent-rgb: var(--second-rgb);
+  --hot-rgb: var(--second-hot-rgb);
+}
+.blk.space {
+  --ground: #070a14;
+  --ground-rgb: 7, 10, 20;
+  --text-rgb: 229, 236, 247;
+  --text-hi: #e8eef8;
+  --accent-rgb: 255, 111, 125;
+  --hot-rgb: 255, 211, 214;
+  background: var(--ground);
+}
+[data-theme="light"] .blk.space {
+  --ground: var(--light);
+  --ground-rgb: var(--light-rgb);
+  --text-rgb: var(--ink-rgb);
+  --text-hi: var(--ink);
+  --accent-rgb: var(--second-ink-rgb);
+  --hot-rgb: var(--second-deep-rgb);
+}
+
+/* ── title and text ── */
+.research-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.research-desc {
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--ink-mid);
+  max-width: 58ch;
+  margin-top: 0.9rem;
+}
+.blk .research-title {
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  color: var(--text-hi);
+  text-wrap: balance;
+}
+.blk .research-desc {
+  color: rgba(var(--text-rgb), 0.76);
+  text-wrap: pretty;
+}
+.blk h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-hi);
+}
+.blk p {
+  text-wrap: pretty;
+}
+.logos + .research-desc {
+  margin-top: 1.5rem;
+}
+@media (min-width: 1000px) {
+  .blk .research-desc {
+    text-align: justify;
+    text-wrap: wrap;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 3;
+    -webkit-hyphenate-limit-lines: 2;
+  }
+}
+
+/* ── logos of partners and funders ── */
+[data-theme="light"] .on-dark,
+:root:not([data-theme="light"]) .on-light {
+  display: none;
+}
+.logos {
+  margin-top: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.logos .with {
+  display: block;
+  height: var(--h, 36px); /* from _data/partners.yml */
+  width: auto;
+  margin: 0;
+}
+[data-theme="light"] .logos .on-dark,
+:root:not([data-theme="light"]) .logos .on-light {
+  display: none;
+}
+.with-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--text-hi);
+}
+.paper .logos .on-dark {
+  display: none !important;
+}
+.paper .logos .on-light {
+  display: block !important;
+}
+.eu-fund {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font:
+    400 0.82rem/1.25 Arial,
+    sans-serif;
+  color: var(--text-hi);
+}
+
+/* ── links between theory and application ── */
+.glyph {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ties {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1.3rem;
+  margin-top: 1.6rem;
+  font-size: 0.92rem;
+  color: rgba(var(--text-rgb), 0.7);
+}
+.ties > span {
+  margin-right: 0.1rem;
+}
+.lnk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  text-decoration: none;
+  font-weight: 500;
+  --t: var(--accent);
+  color: var(--t);
+}
+.lnk.ap {
+  --t: var(--second);
+}
+.paper .lnk {
+  --t: var(--tool-ink);
+}
+.paper .lnk.ap {
+  --t: var(--second-ink);
+}
+.lnk .glyph {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.lnk span {
+  border-bottom: 1px solid transparent;
+}
+.blk .lnk,
+.blk .lnk.ap {
+  --t: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lnk:hover span {
+    border-bottom-color: currentColor;
+  }
+}
+@media (max-width: 899px) {
+  .lnk {
+    min-height: 44px;
+  }
+}
+
+/* ── drawings ── */
+#applications .research-fig {
+  --accent-rgb: var(--second-rgb);
+  --hot-rgb: var(--second-hot-rgb);
+}
+.research-fig {
+  margin-left: auto;
+  width: 320px;
+  flex: none;
+  background: var(--ground);
+  align-self: center;
+}
+.research-fig canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 420 / 280;
+}
+.blk canvas.live {
+  display: block;
+  width: 100%;
+  touch-action: manipulation;
+}
+.hint {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(var(--text-rgb), 0.7);
+}
+@media (max-width: 1079px) {
+  .research-fig {
+    margin: 0.6rem 0 0;
+    width: 100%;
+    max-width: 420px;
+  }
+}
+@media (max-width: 620px) {
+  .research-fig {
+    margin-top: 1.8rem;
+  }
+}
+
+/* ── other ── */
+#applications {
+  --ink-accent: var(--second-ink);
+  --ink-accent-rgb: var(--second-ink-rgb);
+}
+.one .blk:not(.me, .out) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .one .blk.me {
+    animation: item-in 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 999px) {
+  #pde-control.blk {
+    padding-top: 73.6px;
+  }
+}

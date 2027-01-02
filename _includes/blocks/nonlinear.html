@@ -1,0 +1,17 @@
+<section class="blk night f-dial" id="nonlinear">
+  <div class="container dial-top">
+    <div>
+      <h2 class="research-title">Nonlinear <br>Frequency-Domain Tools</h2>
+      {% include parts/logos.html block="nonlinear" %}
+      {% include parts/grants.html block="nonlinear" %}
+    </div>
+    <div>
+      <p class="research-desc">Scaled relative graphs (SRGs) extend the Nyquist diagram to nonlinear systems. Based on SRGs, a bandwidth and an amplitude-dependent Bode diagram are defined for nonlinear feedback systems.</p>
+      {% include parts/links.html block="nonlinear" %}
+    </div>
+  </div>
+  <canvas class="live" data-form="bode" role="img" aria-label="Bode diagram for a chosen input amplitude, and the scaled relative graph. The resonance peak decreases with increasing input amplitude."></canvas>
+  <div class="container">
+    <label class="dial"><span>small</span><input id="amp" type="range" min="0" max="100" value="0" step="0.5" aria-label="Input amplitude"><span>large</span><b>input amplitude</b></label>
+  </div>
+</section>

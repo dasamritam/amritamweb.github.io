@@ -1,0 +1,39 @@
+<section class="blk paper alt f-try" id="physics-learning">
+  <div class="container try-top">
+    <div>
+      <h2 class="research-title">Data-Enabled and Physics-Guided <br>Surrogate Modeling</h2>
+      {% include parts/logos.html block="physics-learning" %}
+      {% include parts/grants.html block="physics-learning" %}
+    </div>
+    <div>
+      <p class="research-desc">Neural operators, flow functions and linear parameter-varying (LPV) models are identified from data and known physics. These surrogate models are used for simulation, estimation and control.</p>
+      {% include parts/links.html block="physics-learning" %}
+    </div>
+  </div>
+  <canvas class="live" data-form="fit" role="img" aria-label="Two models are fitted to the same measurements. The physics-guided model needs fewer measurements than the black-box model."></canvas>
+  <div class="container">
+    <div class="try-bar">
+      <ul class="key">
+        <li class="k-a">physics-guided, error <output data-out="physics">0.00</output></li>
+        <li class="k-b">black box, error <output data-out="box">0.00</output></li>
+        <li class="k-c">system</li>
+      </ul>
+      <div class="acts"><button type="button" data-act="add">Add a measurement</button><button type="button" class="quiet" data-act="again">New system</button>
+      </div>
+    </div>
+    <ul class="rows">
+      <li>
+        <h3>Neural operators</h3>
+        <p>The flow map of a partial integro-differential equation is learned, continuous in time.</p>
+      </li>
+      <li>
+        <h3>Local linearizations</h3>
+        <p>The nonlinear dynamics are reconstructed from linearizations at a finite number of points.</p>
+      </li>
+      <li>
+        <h3>LPV models</h3>
+        <p>Nonlinear models are converted to linear parameter-varying form without approximation, learned from input-output data with confidence bounds, and reduced by tensor decomposition.</p>
+      </li>
+    </ul>
+  </div>
+</section>

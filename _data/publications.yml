@@ -1,0 +1,531 @@
+# PUBLICATIONS, newest first. The order of this file is the order on the page.
+#
+# A new paper: copy the lines below to the right place in the list, fill them in and remove the "# " in front.
+#
+# - title: Title of the Paper
+#   authors: Das, Krebbekx, Tóth            # family names only, separated by a comma and a space
+#   kind: conference                        # journal, conference, preprint, book, phd or msc
+#   venue: IEEE CDC 2027                    # where and when
+#   accepted: true                          # only as long as the paper is accepted but not yet published
+#   link: https://doi.org/...               # page of the publisher, if there is one; the title leads there
+#   arxiv: https://arxiv.org/abs/...        # if there is a preprint
+#   pdf: https://...                        # for a thesis or a book, instead of arxiv
+#   blocks: [nonlinear, app-tech]           # the blocks of the research programme that show it
+#
+# Blocks:  pde-control  physics-learning  nonlinear  prescriptive
+#          app-nets  app-fusion  app-print  app-aero  app-tech  app-clin
+#
+# Rarely needed:
+#   prize: Young Author Prize               # shown while a block is chosen
+#   promotors: Weiland, Peet                # for a PhD thesis
+#   more: { text: "User manual", link: https://... }    # one more link
+#   network: Das                            # who counts in the network of coauthors, if not all authors
+#   only_in_block: true                     # shown with its block, not in the complete list
+#
+# A title with a colon followed by a space needs quotation marks: "PIETOOLS: A MATLAB Toolbox".
+# The network of coauthors is drawn from this list; a new coauthor appears in it automatically.
+
+# ── 2026 ──
+
+- title: Fault Localisation in Infinite-Dimensional Linear Electrical Networks
+  authors: Selvaratnam, Moreschini, Das, Parisini, Sandberg
+  kind: journal
+  venue: IEEE TAC 2026
+  accepted: true
+  arxiv: https://arxiv.org/abs/2504.04910
+  blocks: [pde-control, app-nets]
+
+- title: Moving-Boundary Port-Hamiltonian Systems
+  authors: Meijer, Das, Weiland
+  kind: journal
+  venue: Automatica 2026
+  accepted: true
+  arxiv: https://arxiv.org/abs/2501.14930
+  blocks: [pde-control]
+
+- title: Mixed-Monotone Clocks and Switches for Self-Oscillating Relay Feedback Circuits
+  authors: Das, van de Beek, Krebbekx
+  kind: conference
+  venue: IEEE CDC 2026
+  arxiv: https://arxiv.org/abs/2612.36823
+  blocks: [nonlinear, prescriptive]
+
+- title: Learning Surrogate LPV State-Space Models with Uncertainty Quantification
+  authors: Olucha, Das, Tóth
+  kind: conference
+  venue: IEEE CDC 2026
+  arxiv: https://arxiv.org/abs/2603.29532
+  blocks: [physics-learning, app-aero]
+
+- title: Computing the Hard Scaled Relative Graph of LTI Systems
+  authors: Krebbekx, Baron-Prada, Tóth, Das
+  kind: conference
+  venue: IEEE CDC 2026
+  arxiv: https://arxiv.org/abs/2511.17297
+  blocks: [nonlinear]
+
+- title: Tensor-Based Reduction of Linear Parameter-Varying State-Space Models
+  authors: Terzin, Olucha, Das, Weiland, Tóth
+  kind: journal
+  venue: Int. J. Robust Nonlinear Control 2026
+  link: https://doi.org/10.1002/rnc.70786
+  arxiv: https://arxiv.org/abs/2507.23591
+  blocks: [physics-learning, app-aero]
+
+- title: A Digital Twin of the Evaporative Thermo-Fluidic Process in the Fixation Unit of DoD Inkjet Printers
+  authors: Toolhally, Roelofs, Weiland, Das
+  kind: journal
+  venue: Mechatronics 2026
+  link: https://doi.org/10.1016/j.mechatronics.2026.103558
+  arxiv: https://arxiv.org/abs/2511.03379
+  blocks: [pde-control, app-print]
+
+- title: Structural Thermal Optical Performance Analysis of High-Power Electron Cyclotron Mirrors
+  authors: Veenendaal, Slief, van Berkel, Westerhof, Das, Lauret, Verhoosel
+  kind: journal
+  venue: Fusion Eng. Des. 2026
+  link: https://doi.org/10.1016/j.fusengdes.2026.115901
+  blocks: [app-fusion]
+
+- title: Amplitude-Dependent Bode Diagrams via Scaled Relative Graphs
+  authors: Krebbekx, Tóth, Das, Chaffey
+  kind: journal
+  venue: IEEE L-CSS 2026
+  link: https://doi.org/10.1109/LCSYS.2026.3730522
+  arxiv: https://arxiv.org/abs/2603.09382
+  blocks: [nonlinear]
+
+- title: The Effect of Latent Representation Choice on Consensus-Based Unsupervised Validation of Anomaly Detection Models
+  authors: de Bruin
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2026
+  link: https://research.tue.nl/p/en/studenttheses/the-effect-of-latent-representation-choice-on-consensus-based-uns
+  blocks: [app-nets]
+
+- title: "From System Identification to Observer-Based Modal Control: Improving the Performance of Over-Actuated Motion Systems"
+  authors: Jans
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2026
+  link: https://research.tue.nl/p/en/studenttheses/from-system-identification-to-observer-based-modal-control
+  pdf: https://pure.tue.nl/ws/files/425934582/2048477_FromSysIDtoObserverBasedControl.pdf
+  blocks: [app-tech]
+
+- title: Observer-Based Control of Flexible Modes for Over-Actuated Motion Systems
+  authors: Jans, Bloemers, Groothuijsen
+  kind: conference
+  venue: euspen 2026
+  blocks: [app-tech]
+  only_in_block: true
+
+- title: Expert-in-the-Loop Tracing of Fault Propagation in Network Systems Using a Transformer Model
+  authors: Gan
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2026
+  link: https://research.tue.nl/p/en/studenttheses/expert-in-the-loop-tracing-of-fault-propagation-in-network-system
+  pdf: https://pure.tue.nl/ws/files/421725890/2160188_-_Gan_T._-_Thesis_-_AI_ES.pdf
+  blocks: [app-nets]
+
+- title: Dual Representations and H∞-Optimal Control of Partial Differential Equations
+  authors: Shivakumar, Das, Peet
+  kind: journal
+  venue: IEEE TAC 2026
+  link: https://doi.org/10.1109/TAC.2026.3666695
+  arxiv: https://arxiv.org/abs/2208.13104
+  blocks: [pde-control]
+
+- title: Frequency-Domain Bounds for the Multiconductor Telegrapher’s Equation
+  authors: Selvaratnam, Moreschini, Das, Parisini, Sandberg
+  kind: journal
+  venue: IEEE TCAS-I 2026
+  link: https://doi.org/10.1109/TCSI.2026.3661865
+  arxiv: https://arxiv.org/abs/2504.01599
+  blocks: [pde-control, app-nets]
+
+- title: A μ-Analysis and Synthesis Framework for Partial Integral Equations using IQCs
+  authors: Lenssen, Talitckii, Peet, Das
+  kind: conference
+  venue: ECC 2026
+  arxiv: https://arxiv.org/abs/2511.14896
+  blocks: [pde-control]
+
+- title: Learning Differentiable Simulation Models of Control Systems
+  authors: Aguiar
+  promotors: Johansson, Borges de Sousa, Das
+  kind: phd
+  venue: PhD thesis, KTH Stockholm 2026
+  link: https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-381004
+  pdf: https://kth.diva-portal.org/smash/get/diva2:2058649/FULLTEXT01.pdf
+  blocks: [physics-learning, app-clin]
+
+- title: Data-Driven Learning of LPV Surrogate Models of Fuel Sloshing
+  authors: Olucha, Preda, Das, Tóth
+  kind: conference
+  venue: EuroGNC 2026
+  arxiv: https://arxiv.org/abs/2604.12505
+  blocks: [physics-learning, app-aero]
+
+- title: "RHYME-XT: A Neural Operator for Spatiotemporal Control Systems"
+  authors: Ruiter, Aguiar, Rap, Johansson, Das
+  kind: preprint
+  venue: arXiv 2026
+  arxiv: https://arxiv.org/abs/2603.17867
+  blocks: [physics-learning, app-clin]
+
+- title: Data-Driven Health Monitoring of Networked Systems
+  authors: Savant
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2026
+  link: https://research.tue.nl/p/en/studenttheses/data-driven-health-monitoring-of-networked-systems
+  blocks: [app-nets]
+
+
+# ── 2025 ──
+
+- title: Nonlinear Bandwidth and Bode Diagrams based on Scaled Relative Graphs
+  authors: Krebbekx, Tóth, Das
+  kind: conference
+  venue: IEEE CDC 2025
+  link: https://doi.org/10.1109/CDC57313.2025.11312491
+  arxiv: https://arxiv.org/abs/2504.01585
+  blocks: [nonlinear, app-tech]
+
+- title: On-the-fly Surrogation for Complex Nonlinear Dynamics
+  authors: Olucha, Singh, Das, Tóth
+  kind: conference
+  venue: IEEE CDC 2025
+  link: https://doi.org/10.1109/CDC57313.2025.11312842
+  arxiv: https://arxiv.org/abs/2504.00276
+  blocks: [physics-learning, app-aero]
+
+- title: "Mixed Dissipativity Characteristics of Limit Cycles: A Port-Based Modelling Approach"
+  authors: van den Akker
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2025
+  link: https://research.tue.nl/p/en/studenttheses/mixed-dissipativity-characteristics-of-limit-cycles
+  pdf: https://pure.tue.nl/ws/files/378299537/1899422_Thesis_PimvandenAkker.pdf
+  blocks: [nonlinear]
+
+- title: "RHYME-XT: A Neural Operator for Modelling Excitable Spatio-Temporal Rhythms"
+  authors: Ruiter
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2025
+  link: https://research.tue.nl/p/en/studenttheses/rhyme-xt
+  pdf: https://pure.tue.nl/ws/files/372294650/1489496_-_Ruiter_M.J.J._Marijn_-_Thesis_-_AI_ES.pdf
+  blocks: [physics-learning, app-clin]
+
+- title: Automated Linear Parameter-Varying Modeling of Nonlinear Systems
+  authors: Olucha, Koelewijn, Das, Tóth
+  kind: conference
+  venue: IFAC 2025
+  link: https://doi.org/10.1016/j.ifacol.2025.10.056
+  arxiv: https://arxiv.org/abs/2502.13082
+  prize: Young Author Prize
+  blocks: [physics-learning, app-aero]
+
+- title: Scaled Relative Graph Analysis of Lur’e Systems and the Generalized Circle Criterion
+  authors: Krebbekx, Tóth, Das
+  kind: conference
+  venue: ECC 2025
+  link: https://doi.org/10.23919/ECC65951.2025.11187068
+  arxiv: https://arxiv.org/abs/2411.18318
+  prize: Outstanding Paper Award
+  blocks: [nonlinear]
+
+- title: Extension of the Partial Integral Equation Representation to GPDE Input-Output Systems
+  authors: Shivakumar, Das, Weiland, Peet
+  kind: journal
+  venue: IEEE TAC 2025
+  link: https://doi.org/10.1109/TAC.2024.3505954
+  arxiv: https://arxiv.org/abs/2205.03735
+  blocks: [pde-control]
+
+
+# ── 2024 ──
+
+- title: Analysis and Synthesis of Oscillating Relay Feedback Circuits
+  authors: van de Beek
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2024
+  link: https://research.tue.nl/p/en/studenttheses/analysis-and-synthesis-of-oscillating-relay-feedback-circuits
+  pdf: https://pure.tue.nl/ws/files/345124542/1256769-Graduationreport-AnalysisandSynthesisofOscillatingRelayFeedbackCircuits.pdf
+  blocks: [nonlinear, prescriptive]
+
+- title: Physics-Informed Learning of Neural Activity in a Brain-on-Chip Device
+  authors: Passet
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2024
+  link: https://research.tue.nl/p/en/studenttheses/physics-informed-learning-of-neural-activity-in-a-brain-on-chip-d
+  pdf: https://pure.tue.nl/ws/files/344988737/1367889_Master_thesis_Paula_Passet_08_10_2024.pdf
+  blocks: [physics-learning, app-clin]
+
+- title: A Digital Twin of Evaporative Thermo-Fluidic Process in Fixation Unit of DoD Inkjet Printers
+  authors: Toolhally
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2024
+  link: https://research.tue.nl/p/en/studenttheses/a-digital-twin-of-evaporative-thermo-fluidic-process-in-fixation-
+  pdf: https://pure.tue.nl/ws/files/342357241/1831577-Graduation_project_report.pdf
+  blocks: [pde-control, app-print]
+
+- title: Physics-Informed Learning of the Inkjet Printer Fixation Process
+  authors: Yang
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2024
+  link: https://research.tue.nl/p/en/studenttheses/physics-informed-learning-of-the-inkjet-printer-fixation-process
+  pdf: https://pure.tue.nl/ws/files/340421207/Graduation_Report_-_Physics-Informed_Learning_of_the_Inkjet_Printer_Fixation_Process.pdf
+  blocks: [physics-learning, app-print]
+
+- title: Learning Flow Functions of Spiking Systems
+  authors: Aguiar, Das, Johansson
+  kind: conference
+  venue: L4DC 2024
+  link: https://proceedings.mlr.press/v242/aguiar24a.html
+  arxiv: https://arxiv.org/abs/2312.11913
+  blocks: [physics-learning, prescriptive, app-clin]
+
+- title: Low-Order Linear Parameter Varying Approximations for Nonlinear Controller Design for Flows
+  authors: Das, Heiland
+  kind: conference
+  venue: ECC 2024
+  link: https://doi.org/10.23919/ECC64448.2024.10591292
+  arxiv: https://arxiv.org/abs/2311.05305
+  blocks: [physics-learning]
+
+- title: Effect of Weight Distribution and Active Safety Systems on Electric Vehicle Performance
+  authors: Gori, Hendrix, Das, Z. Sun
+  kind: journal
+  venue: Sensors 2024
+  link: https://doi.org/10.3390/s24113557
+  blocks: [app-tech]
+
+- title: On the Reduction of Linear Parameter-Varying State-Space Models
+  authors: Olucha, Terzin, Das, Tóth
+  kind: preprint
+  venue: arXiv 2024
+  arxiv: https://arxiv.org/abs/2404.01871
+  blocks: [physics-learning]
+
+
+# ── 2023 ──
+
+- title: Universal Approximation of Flows of Control Systems by Recurrent Neural Networks
+  authors: Aguiar, Das, Johansson
+  kind: conference
+  venue: IEEE CDC 2023
+  link: https://doi.org/10.1109/CDC49753.2023.10383457
+  arxiv: https://arxiv.org/abs/2304.00352
+  blocks: [physics-learning]
+
+- title: Electrical Fault Localisation over a Distributed Parameter Transmission Line
+  authors: Selvaratnam, Das, Sandberg
+  kind: conference
+  venue: IEEE CDC 2023
+  link: https://doi.org/10.1109/CDC49753.2023.10383452
+  arxiv: https://arxiv.org/abs/2310.13359
+  blocks: [pde-control, app-nets]
+
+- title: Data Industry
+  authors: Das, Kolluri, Mareels
+  kind: book
+  venue: Wiley–IEEE Press 2023
+  link: https://doi.org/10.1002/9781119983644.ch2
+  blocks: [physics-learning]
+
+- title: Structural Thermal Optical Performance Analysis on the ITER Upper Launcher Mirrors
+  authors: Veenendaal
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2023
+  link: https://research.tue.nl/p/en/studenttheses/structural-thermal-optical-performance-analysis-on-the-iter-upper
+  blocks: [app-fusion]
+
+- title: Learning Flow Functions from Data with Applications to Nonlinear Oscillators
+  authors: Aguiar, Das, Johansson
+  kind: conference
+  venue: IFAC 2023
+  link: https://doi.org/10.1016/j.ifacol.2023.10.1738
+  arxiv: https://arxiv.org/abs/2303.16656
+  blocks: [physics-learning, prescriptive, app-clin]
+
+- title: Learning-Based Design of Luenberger Observers for Autonomous Nonlinear Systems
+  authors: Niazi, Cao, X. Sun, Das, Johansson
+  kind: conference
+  venue: ACC 2023
+  link: https://doi.org/10.23919/ACC55779.2023.10156294
+  arxiv: https://arxiv.org/abs/2210.01476
+  blocks: [physics-learning]
+
+- title: Representation of Linear PDEs with Spatial Integral Terms as Partial Integral Equations
+  authors: Shivakumar, Das, Peet
+  kind: conference
+  venue: ACC 2023
+  link: https://doi.org/10.23919/ACC55779.2023.10156465
+  arxiv: https://arxiv.org/abs/2212.08119
+  blocks: [pde-control]
+
+- title: "Control for Societal-Scale Challenges: Road Map 2030"
+  authors: Alleyne, Allgöwer, …, Das, …, Zeilinger
+  kind: book
+  venue: IEEE Control Systems Society 2023
+  link: https://ieeecss.org/control-societal-scale-challenges-roadmap-2030
+  pdf: https://ieeecss.org/sites/ieeecss/files/2023-05/CSS_Roadmap_2023_Cover_8x10_FINAL_REV5.pdf
+  network: Das
+
+
+# ── 2022 ──
+
+- title: Oscillations in Mixed-Feedback Systems
+  authors: Das, Chaffey, Sepulchre
+  kind: journal
+  venue: SCL 2022
+  link: https://doi.org/10.1016/j.sysconle.2022.105289
+  arxiv: https://arxiv.org/abs/2103.16379
+  blocks: [nonlinear, prescriptive, app-clin]
+
+- title: Splitting Algorithms and Circuit Analysis
+  authors: Chaffey, Das, Sepulchre
+  kind: preprint
+  venue: arXiv 2022
+  arxiv: https://arxiv.org/abs/2208.04765
+  blocks: [nonlinear]
+
+
+# ── 2021 ──
+
+- title: Soft Sensing-Based In Situ Control of Thermofluidic Processes in DoD Inkjet Printing
+  authors: Das, Princen, Shokrpour Roudbari, Khalate, Weiland
+  kind: journal
+  venue: IEEE TCST 2021
+  link: https://doi.org/10.1109/TCST.2021.3087576
+  blocks: [app-print]
+
+
+# ── 2020 ──
+
+- title: Robust Analysis of Uncertain ODE-PDE Systems Using PI Multipliers, PIEs and LPIs
+  authors: Das, Shivakumar, Peet, Weiland
+  kind: conference
+  venue: IEEE CDC 2020
+  link: https://doi.org/10.1109/CDC42340.2020.9303892
+  blocks: [pde-control]
+
+- title: Duality and H∞-Optimal Control of Coupled ODE-PDE Systems
+  authors: Shivakumar, Das, Weiland, Peet
+  kind: conference
+  venue: IEEE CDC 2020
+  link: https://doi.org/10.1109/CDC42340.2020.9303989
+  arxiv: https://arxiv.org/abs/2004.03638
+  blocks: [pde-control]
+
+- title: A Digital Twin for Controlling Thermo-Fluidic Processes
+  authors: Das
+  promotors: Weiland, Peet
+  kind: phd
+  venue: PhD thesis, TU Eindhoven 2020
+  link: https://research.tue.nl/p/en/research-outputs/a-digital-twin-for-controlling-thermo-fluidic-processes
+  pdf: https://pure.tue.nl/ws/files/163401102/20201102_Das.pdf
+  blocks: [pde-control, app-print]
+
+- title: A Closed-Form Solution to Estimate Spatially Varying Parameters in Heat and Mass Transport
+  authors: van Kampen, Das, Weiland, van Berkel
+  kind: journal
+  venue: IEEE L-CSS 2020
+  link: https://doi.org/10.1109/LCSYS.2020.3042933
+  blocks: [pde-control, app-fusion]
+
+- title: "PIETOOLS: A MATLAB Toolbox for Manipulation and Optimization of Partial Integral Operators"
+  authors: Shivakumar, Das, Peet
+  kind: conference
+  venue: ACC 2020
+  link: https://doi.org/10.23919/ACC45564.2020.9147712
+  arxiv: https://arxiv.org/abs/1910.01338
+  more: { text: "User manual, release 2025", link: https://doi.org/10.48550/arXiv.2101.02050 }
+  blocks: [pde-control]
+
+
+# ── 2019 ──
+
+- title: H∞ Optimal Estimation for Linear Coupled PDE Systems
+  authors: Das, Shivakumar, Weiland, Peet
+  kind: conference
+  venue: IEEE CDC 2019
+  link: https://doi.org/10.1109/CDC40024.2019.9029595
+  blocks: [pde-control]
+
+- title: A Generalized LMI Formulation for Input-Output Analysis of Linear Systems of ODEs Coupled with PDEs
+  authors: Shivakumar, Das, Weiland, Peet
+  kind: conference
+  venue: IEEE CDC 2019
+  link: https://doi.org/10.1109/CDC40024.2019.9030224
+  arxiv: https://arxiv.org/abs/1904.10091
+  blocks: [pde-control]
+
+- title: Sensorless Field-Oriented Estimation of Hybrid Stepper Motors in High-Performance Paper Handling
+  authors: Hoang, Das, Koekebakker, Weiland
+  kind: conference
+  venue: IEEE CCTA 2019
+  link: https://doi.org/10.1109/CCTA.2019.8920549
+  blocks: [app-tech]
+
+- title: Frequency Domain Estimation of Spatially Varying Parameters in Heat and Mass Transport
+  authors: Das, Weiland, van Berkel
+  kind: conference
+  venue: ACC 2019
+  link: https://doi.org/10.23919/ACC.2019.8814465
+  blocks: [pde-control, app-fusion]
+
+- title: "Discussion Paper: A New Mathematical Framework for Representation and Analysis of Coupled PDEs"
+  authors: Peet, Shivakumar, Das, Weiland
+  kind: conference
+  venue: IFAC 2019
+  link: https://doi.org/10.1016/j.ifacol.2019.08.023
+  blocks: [pde-control]
+
+
+# ── 2018 ──
+
+- title: Representation and Stability Analysis of PDE-ODE Coupled Systems
+  authors: Das, Shivakumar, Weiland, Peet
+  kind: preprint
+  venue: arXiv 2018
+  arxiv: https://arxiv.org/abs/1812.07186
+  blocks: [pde-control]
+
+- title: Linear Quadratic Control of Temperature in a One-Dimensional Beam
+  authors: Chen
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2018
+  link: https://research.tue.nl/p/en/studenttheses/linear-quadratic-control-of-temperature-in-a-one-dimensional-beam
+  pdf: https://pure.tue.nl/ws/files/200316036/1034251_Chen.pdf
+  blocks: [pde-control]
+
+- title: Model Approximation of Thermo-Fluidic Diffusion Processes in Spatially Interconnected Structures
+  authors: Das, Weiland, Iapichino
+  kind: conference
+  venue: ECC 2018
+  link: https://doi.org/10.23919/ECC.2018.8550146
+  blocks: [physics-learning, app-print]
+
+- title: Sensorless Field-Oriented Control of Hybrid Stepper Motors in High-Performance Paper Handling
+  authors: Hoang
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2018
+  link: https://research.tue.nl/p/en/studenttheses/sensorless-field-oriented-control-of-hybrid-stepper-motors-in-hig
+  blocks: [app-tech]
+
+
+# ── 2017 ──
+
+- title: Optimal Trajectory Tracking Control for Automated Guided Vehicles
+  authors: Das, Kasemsinsup, Weiland
+  kind: conference
+  venue: IFAC 2017
+  link: https://doi.org/10.1016/j.ifacol.2017.08.050
+  blocks: [app-tech]
+
+
+# ── 2016 ──
+
+- title: Vehicle Dynamics Simulation & Control
+  authors: Das
+  kind: msc
+  venue: MSc thesis, TU Eindhoven 2016
+  blocks: [app-tech]

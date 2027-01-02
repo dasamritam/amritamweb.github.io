@@ -1,0 +1,59 @@
+<section class="manifesto" id="manifesto">
+  <div class="container">
+    <h2 class="sec-name reveal">Research manifesto</h2>
+    <div class="box-wrap" aria-hidden="true"><canvas id="box"></canvas></div>
+    <div class="manifesto-inner">
+      <span class="label reveal">Nonlinear multi-scale and multi-physics systems</span>
+      <h3 class="manifesto-heading reveal">
+        A guarantee <span class="nb">on<br class="big"> the</span> approximation<br class="big"> <span style="color:var(--accent)">is no guarantee<br class="big"> <span class="nb">on the</span> system.</span>
+      </h3>
+      <blockquote class="manifesto-pull reveal">
+        The objective is control design on the partial differential equation and the nonlinear dynamics, with stability and performance <em>proved for the system</em>.
+      </blockquote>
+    </div>
+    <h3 class="news-heading whole reveal">The same beam under two designs</h3>
+    <figure class="research-fig full reveal"><canvas data-drawing="guarantee" role="img" aria-label="Three clamped beams in 3D, released from a bent position. The approximation with a controller designed on two bending modes comes to rest. The beam itself with the same controller becomes unstable. The beam with a controller designed on the beam equation comes to rest. An outline shows the same beam without a controller, which keeps swinging."></canvas></figure>
+    <div class="manifesto-thrusts four">
+      <a href="#pde-control">
+        <div class="manifesto-thrust reveal">
+          <span class="mthrust-num">1</span>
+          <div class="mthrust-text">
+            <div class="mthrust-title">Guarantee on the PDE</div>
+            <div class="mthrust-desc">H∞-optimal control without discretization</div>
+          </div>
+          {% include icons/pde-control.svg %}
+        </div>
+      </a>
+      <a href="#physics-learning">
+        <div class="manifesto-thrust reveal d1">
+          <span class="mthrust-num">2</span>
+          <div class="mthrust-text">
+            <div class="mthrust-title">Uncertainty of the learned model</div>
+            <div class="mthrust-desc">Quantified together with the surrogate model</div>
+          </div>
+          {% include icons/physics-learning.svg %}
+        </div>
+      </a>
+      <a href="#nonlinear">
+        <div class="manifesto-thrust reveal d2">
+          <span class="mthrust-num">3</span>
+          <div class="mthrust-text">
+            <div class="mthrust-title">Guarantee on the nonlinear system</div>
+            <div class="mthrust-desc">Bode diagram and bandwidth without linearization</div>
+          </div>
+          {% include icons/nonlinear.svg %}
+        </div>
+      </a>
+      <a href="#prescriptive">
+        <div class="manifesto-thrust reveal d3">
+          <span class="mthrust-num">4</span>
+          <div class="mthrust-text">
+            <div class="mthrust-title">Guarantee on the prescribed input</div>
+            <div class="mthrust-desc">Objective: the input is computed by control theory</div>
+          </div>
+          {% include icons/prescriptive.svg %}
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

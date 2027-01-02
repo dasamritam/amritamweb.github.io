@@ -1,0 +1,26 @@
+<!-- the papers, from _data/publications.yml; assets/js/publications.js draws the network and selects -->
+{% assign me = site.data.network.me %}<section class="recent" id="recent" aria-label="Publications">
+  <div class="container rec">
+    <div class="rec-top">
+      <h2 class="sec-name reveal">Publications</h2>
+      <div class="rec-pick" role="group" aria-label="Which papers" hidden></div>
+    </div>
+    <i class="rec-vh" aria-hidden="true"></i>
+    {% include icons/paper-kinds.svg %}
+    <div class="net-grid">
+      <div class="net-side"><svg class="net" id="net" role="group" aria-label="Network of coauthors"></svg></div>
+      <div class="net-papers">
+        <p class="rec-say" hidden></p>
+        <p class="net-who" id="net-who" aria-live="polite"></p>
+        <div class="net-kind" role="group" aria-label="Kind of paper">
+          <button type="button" aria-pressed="true" data-kind="">All</button>
+          {%- for k in site.data.paper_kinds %}<button type="button" aria-pressed="false" data-kind="{{ k.id }}"><svg class="net-k" aria-hidden="true"><use href="#k-{{ k.id }}"/></svg>{{ k.name }}</button>{% endfor -%}
+        </div>
+        <ol class="net-list" id="net-list" tabindex="0" aria-label="Papers, newest first">
+          {%- for p in site.data.publications %}{% include parts/paper.html paper=p %}{% endfor %}
+        </ol>
+      </div>
+    </div>
+    <script type="application/json" id="net-data">{{ site.data.network | jsonify }}</script>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+{%- comment -%} One entry of _data/publications.yml {%- endcomment -%}
+{%- assign p = include.paper -%}{%- assign kind = site.data.paper_kinds | where: "id", p.kind | first -%}
+{%- unless kind -%}{%- include STOP-unknown-kind-in-publications.yml -%}{%- endunless -%}
+{%- for id in p.blocks -%}{%- assign b = site.data.blocks | where: "id", id | first -%}{%- unless b -%}{%- include STOP-unknown-block-in-publications.yml -%}{%- endunless -%}{%- endfor -%}
+{%- comment -%} who counts in the network: the authors; for a thesis also the promotors or the supervisor {%- endcomment -%}
+{%- assign people = p.authors -%}{%- if p.promotors -%}{%- assign people = p.authors | append: ", " | append: p.promotors -%}{%- elsif p.kind == "msc" and p.authors != site.data.network.me -%}{%- assign people = p.authors | append: ", " | append: site.data.network.me -%}{%- endif -%}
+{%- if p.network -%}{%- assign people = p.network -%}{%- endif -%}
+{%- assign title = p.title | escape -%}{%- assign page = p.link | default: p.arxiv %}
+          <li data-kind="{{ p.kind }}" data-people="{{ people | replace: ', ', '|' | escape }}" data-blocks="{{ p.blocks | join: ' ' }}"{% if p.only_in_block %} hidden{% endif %}>
+            <div>
+              <svg class="net-k" role="img" aria-label="{{ kind.name }}"><use href="#k-{{ p.kind }}"/></svg>
+              {% if page %}<a class="net-t" href="{{ page }}" target="_blank" rel="noopener">{{ title }}</a>{% else %}<span class="net-t">{{ title }}</span>{% endif %}
+              <span class="net-a">{{ p.authors }}</span>
+              {%- if p.promotors %}<span class="net-a">Promotors: {{ p.promotors }}</span>{% endif %}
+              <span class="net-v">{{ p.venue | escape }}{% if p.accepted %}, accepted{% endif %}
+              {%- if p.prize %}<b>{{ p.prize }}</b>{% endif -%}
+              {%- if p.arxiv and p.kind != "preprint" %}<a class="net-x" href="{{ p.arxiv }}" target="_blank" rel="noopener" aria-label="arXiv preprint of {{ title }}">arXiv</a>
+              {%- elsif p.pdf %}<a class="net-x" href="{{ p.pdf }}" target="_blank" rel="noopener" aria-label="PDF of {{ title }}">PDF</a>{% endif -%}
+              {%- if p.more %}<a class="net-x only-b" href="{{ p.more.link }}" target="_blank" rel="noopener">{{ p.more.text }}</a>{% endif -%}
+              </span>
+            </div>
+          </li>

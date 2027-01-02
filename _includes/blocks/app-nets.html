@@ -1,0 +1,17 @@
+<section class="blk night ap f-line" id="app-nets">
+  <div class="container line-top">
+    <div>
+      <h2 class="research-title">System Diagnostics</h2>
+      {% include parts/logos.html block="app-nets" %}
+      {% include parts/grants.html block="app-nets" %}
+    </div>
+    <div>
+      <p class="research-desc">Faults on a transmission line are localized from voltage and current measurements at one end of the line. The line is modeled by the telegrapher’s equation. The frequency-domain bounds hold for any number of coupled conductors.</p>
+      {% include parts/links.html block="app-nets" %}
+    </div>
+  </div>
+  <canvas class="live tap" data-form="wire" role="img" aria-label="A transmission line with a fault. Voltage waves travel from the fault to both ends and are reflected. Time runs downwards; the voltage and the current at the left end are plotted beside it."></canvas>
+  <div class="container">
+    <p class="hint">Computed with the telegrapher’s equation; time runs downwards. Beside it, the voltage and the current at the measured end. Select a point on the line to move the fault.</p>
+  </div>
+</section>

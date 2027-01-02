@@ -1,0 +1,223 @@
+/* ABOUT: portrait, roles and the career as one drawing. The facts are in _data/career.yml */
+
+/* ── portrait and roles ── */
+.about {
+  background: var(--ground);
+  padding: 9rem 0;
+  padding-top: 6rem;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.about-photo-wrap {
+  position: relative;
+  isolation: isolate;
+  max-width: 380px;
+}
+.about-photo {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: contrast(1.04);
+}
+.about-photo-frame {
+  position: absolute;
+  bottom: -1.4rem;
+  right: -1.4rem;
+  width: 55%;
+  height: 55%;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  z-index: -1;
+}
+.about-heading {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-hi);
+  margin-bottom: 1.6rem;
+}
+.awards-list {
+  display: flex;
+  flex-direction: column;
+}
+.award-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(var(--lift-rgb), 0.05);
+  transition: background 0.2s;
+}
+.award-item:hover {
+  background: rgba(var(--lift-rgb), 0.02);
+  margin: 0 -2rem;
+  padding: 1.6rem 2rem;
+}
+.award-year {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  color: var(--text-lo);
+  letter-spacing: 0.08em;
+}
+.award-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-hi);
+  margin-bottom: 0.25rem;
+}
+.award-desc {
+  font-size: 0.78rem;
+  color: var(--text-lo);
+  line-height: 1.5;
+}
+.award-item.step {
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  padding: 1.1rem 0;
+  margin: 0;
+}
+.award-item.step:hover {
+  padding: 1.1rem 0;
+  margin: 0;
+}
+.step .award-year {
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.step .award-name {
+  margin: 0;
+}
+.step .award-desc {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 400;
+  font-size: 0.86rem;
+}
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+@media (max-width: 700px) {
+  .award-item {
+    grid-template-columns: 58px 1fr;
+  }
+  .award-year {
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 620px) {
+  .award-item.step {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 1rem;
+  }
+  .step .award-year {
+    grid-area: 1 / 1;
+  }
+  .step .award-name {
+    grid-area: 2 / 1;
+  }
+}
+
+/* ── the career drawing ── */
+.career {
+  margin-top: 6.5rem;
+}
+.career figcaption {
+  color: rgba(var(--text-rgb), 0.76);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+.car svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.car text {
+  fill: rgba(var(--text-rgb), 0.92);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  paint-order: stroke;
+  stroke: var(--ground);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+.car .s {
+  fill: var(--text-lo);
+  font-size: 12.5px;
+}
+.car .b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+}
+.car .t {
+  fill: var(--accent);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+}
+.car .edge {
+  stroke: rgba(var(--text-rgb), 0.2);
+  fill: none;
+}
+.car .l {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur) linear var(--at);
+}
+.car circle {
+  fill: var(--accent);
+}
+.car .g path,
+.car .g circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.car a:hover .t {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.car.in .l {
+  stroke-dashoffset: 0;
+}
+.car .e {
+  opacity: 0;
+  transition: opacity 0.7s ease var(--at);
+}
+.car.in .e {
+  opacity: 1;
+}
+@media (max-width: 899px) {
+  .career {
+    margin-top: 4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .car .l {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .car .e {
+    opacity: 1;
+    transition: none;
+  }
+}
