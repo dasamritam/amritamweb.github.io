@@ -1,0 +1,161 @@
+/* NEWS: one split-flap, its upper half says what, its lower half where and when. The news are in _data/news.yml */
+:root {
+  --flap-1: #22304f; /* upper half, from top to hinge */
+  --flap-2: #1a2540;
+  --flap-3: #1e2a47; /* lower half, from hinge to bottom */
+  --flap-4: #162038;
+  --flap-hinge: #050812;
+  --flap-text: #eef2ff;
+  --flap-soft: #b3bdd6;
+  --flap-date: var(--accent);
+}
+:root[data-theme="light"] {
+  --flap-1: #34343e;
+  --flap-2: #292932;
+  --flap-3: #2e2e37;
+  --flap-4: #24242c;
+  --flap-hinge: #0c0c10;
+  --flap-text: #fafaf5;
+  --flap-soft: #c9c9d0;
+  --flap-date: #ffb3b0;
+}
+.news {
+  padding: 6rem 0;
+  border-top: 1px solid rgba(var(--text-rgb), 0.1);
+}
+.news-list {
+  list-style: none;
+  color: var(--text-hi);
+  line-height: 1.5;
+}
+/* with the board, the list is there for screen readers only */
+.flaps:not([hidden]) + .news-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.flaps:not([hidden]) {
+  --h: 136px;
+  --pad: 30px;
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 8px;
+  width: 100%;
+  max-width: 940px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 2.15rem/1.12 var(--sans);
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: var(--flap-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.flap {
+  position: relative;
+  display: block;
+  height: var(--h);
+  perspective: 2600px;
+}
+.flap i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  font-style: normal;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flap .up {
+  top: 0;
+  border-radius: 9px 9px 0 0;
+  transform-origin: 50% 100%;
+  background:
+    linear-gradient(var(--flap-hinge), var(--flap-hinge)) 0 100% / 100% 1px no-repeat,
+    linear-gradient(var(--flap-1), var(--flap-2));
+}
+.flap .low {
+  bottom: 0;
+  border-radius: 0 0 9px 9px;
+  transform-origin: 50% 0;
+  background: linear-gradient(var(--flap-3), var(--flap-4));
+}
+/* the words of both halves; each half shows its own part */
+.flap b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--h);
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-rows: 50% 50%;
+  font-weight: 600;
+  font-size: calc(1em * var(--fit, 1));
+}
+.flap .up b {
+  top: 0;
+}
+.flap .low b {
+  bottom: 0;
+}
+.flap b > span:first-child {
+  align-self: end;
+  padding-bottom: 0.38em;
+  text-wrap: balance;
+}
+.flap b > span:last-child {
+  align-self: start;
+  padding-top: 0.62em;
+  font-weight: 400;
+  font-size: 0.6em;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--flap-soft);
+}
+.flap:first-child b {
+  padding: 0;
+  text-align: center;
+  color: var(--flap-date);
+}
+.flap:first-child b > span:last-child {
+  color: inherit;
+}
+/* the two notches at the hinge */
+.flap::before,
+.flap::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: calc(50% - 6px);
+  width: 4px;
+  height: 12px;
+  background: var(--ground);
+}
+.flap::before {
+  left: 0;
+  border-radius: 0 3px 3px 0;
+}
+.flap::after {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+@media (max-width: 699px) {
+  .news {
+    padding: 5rem 0;
+  }
+  .flaps:not([hidden]) {
+    --h: 128px;
+    --pad: 15px;
+    grid-template-columns: 76px 1fr;
+    gap: 5px;
+    font-size: 1.3rem;
+  }
+  .flap b > span:last-child {
+    font-size: 0.74em;
+    padding-top: 0.5em;
+  }
+}

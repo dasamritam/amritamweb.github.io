@@ -1,0 +1,18 @@
+# NEWS, newest first. The flap board before the footer shows the first four, one after the other.
+# To add news, put it on top; older news may stay in the list.
+#
+# - date: Jan 2027                  # month in three letters and year
+#   news: What has happened          # upper half of the flap, best under 40 characters
+#   detail: Where, when, with whom   # lower half of the flap, best under 50 characters
+
+- date: Dec 2026
+  news: New papers at IEEE CDC
+  detail: Honolulu, 15 to 18 December
+
+- date: Jun 2026
+  news: PhD defense of Miguel Aguiar
+  detail: KTH Stockholm, 5 June
+
+- date: Mar 2026
+  news: "Award finalist: Julius Krebbekx"
+  detail: Best Junior Presentation Award, Benelux Meeting

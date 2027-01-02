@@ -17,6 +17,7 @@ sections:
   - { id: recent, name: Publications }
   - { id: about, name: About }
   - { id: team, name: My team }
+  - { id: news, name: News }
 
 # the icons in the footer, after the email; the symbols are in _includes/icons/links/
 links:

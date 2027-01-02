@@ -6,6 +6,7 @@ The website of Amritam Das. GitHub builds it from the files in this repository: 
 
 | To change | Open |
 |---|---|
+| News | [`_data/news.yml`](_data/news.yml), newest on top |
 | A paper, a thesis, a prize | [`_data/publications.yml`](_data/publications.yml) |
 | A team member; somebody graduates | [`_data/team.yml`](_data/team.yml) |
 | A grant | [`_data/grants.yml`](_data/grants.yml) |
@@ -45,7 +46,7 @@ If something is wrong in a list, GitHub sends an email that the build failed, an
 
 ```
 index.html        the order of the sections
-_data/            the lists: papers, team, grants, partners, blocks, career
+_data/            the lists: news, papers, team, grants, partners, blocks, career
 _includes/        the sections, one file each
   blocks/         the ten theory and application blocks
   parts/          pieces that are used more than once: logos, stamps, links, one paper
