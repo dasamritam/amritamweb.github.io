@@ -130,7 +130,22 @@
 
   // ── the corners ──
   // the corners of the opening: pointing at a title or its point opens the card and plays the animation; on a touch screen the first tap opens the card, the next one leads to the item
-  document.querySelectorAll('.t-node').forEach(n => {
+  const corners = [...document.querySelectorAll('.t-node')],
+    hero = document.querySelector('.hero-id');
+  // the titles, and the name on a small screen, that the open card would cut
+  const cover = n => {
+    const c = n?.querySelector('.t-card'),
+      o = n?.getBoundingClientRect(),
+      x = c && o.left + c.offsetLeft,
+      y = c && o.top + c.offsetTop;
+    const cut = el => {
+      const r = el.getBoundingClientRect();
+      return r.left < x + c.offsetWidth && r.right > x && r.top < y + c.offsetHeight && r.bottom > y;
+    };
+    corners.forEach(m => m.classList.toggle('covered', !!n && m !== n && cut(m.querySelector('.t-node-inner'))));
+    hero.classList.toggle('covered', !!n && [...hero.children].some(cut));
+  };
+  corners.forEach(n => {
     const cv = n.querySelector('.t-card-img'),
       card = Drawings.mount(cv, cv.dataset.drawing, { playing: false });
     let was = true;
@@ -138,6 +153,7 @@
       if (n.classList.contains('up') === on) return;
       n.classList.toggle('up', on);
       card.play(on);
+      cover(corners.find(m => m.classList.contains('up')));
     };
     n.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') set(true);
